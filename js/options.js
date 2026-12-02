@@ -127,7 +127,7 @@
       const slider = createSlider($("#rate").get(0), {
           onChange(value) {
             const rate = Math.pow($("#rate").data("pow"), value)
-            updateSetting("rate" + $("#voices").val(), Number(rate.toFixed(3)))
+            savePlaybackRate(Number(rate.toFixed(3))).catch(handleError)
           }
         })
       $("#rate-edit-button")
@@ -141,10 +141,17 @@
           else if (val < .1) $(this).val(.1);
           else if (val > 10) $(this).val(10);
           else $("#rate-edit-button").hide();
-          updateSetting("rate" + $("#voices").val(), Number($(this).val()))
+          savePlaybackRate(Number($(this).val())).catch(handleError)
         });
       return slider
     })
+
+  async function savePlaybackRate(rate) {
+    const key = "rate" + $("#voices").val()
+    if (await getSetting(key) === rate) return
+    await bgPageInvoke("stop").catch(err => "OK")
+    await updateSetting(key, rate)
+  }
 
   const rateObservable = observeSetting("voiceName")
     .pipe(
@@ -294,6 +301,7 @@
       $("#test-voice").click(() => voiceTestSubject.next())
       $("#reset")
         .click(function() {
+          bgPageInvoke("stop").catch(err => "OK")
           clearSettings()
         });
     })
@@ -310,10 +318,10 @@
     .subscribe(changes => {
       showConfirmation()
       // Playback state, reader preferences, and voice discovery also write to
-      // storage. Only changes to speech settings should interrupt playback.
+      // storage. Rate edits stop playback in savePlaybackRate instead, so live
+      // player updates can persist their rate without interrupting speech.
       if (Object.keys(changes).some(key =>
-        (["voiceName", "pitch", "volume", "wordReplacements", "preferredVoices"].includes(key)
-          || key.startsWith("rate"))
+        ["voiceName", "pitch", "volume", "wordReplacements", "preferredVoices"].includes(key)
         && JSON.stringify(changes[key].oldValue) != JSON.stringify(changes[key].newValue)
       )) {
         bgPageInvoke("stop").catch(err => "OK")
