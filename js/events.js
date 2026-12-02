@@ -17,7 +17,9 @@ const audioPlayer = immediate(() => {
       return new Promise((fulfill, reject) => {
         current = {
           playbackState$,
-          playback: playAudio(Promise.resolve(url), opts, playbackState$).subscribe({
+          playback: rxjs.defer(() => getActiveSpeech()).pipe(
+            rxjs.switchMap(speech => playAudio(Promise.resolve(url), {...opts, rate$: speech?.rate$}, playbackState$))
+          ).subscribe({
             complete: fulfill,
             error: reject
           })
@@ -302,6 +304,7 @@ var handlers = {
   playTab: playTab,
   stop: stop,
   pause: pause,
+  setRate: setRate,
   getPlaybackState: getPlaybackState,
   forward: forward,
   rewind: rewind,
@@ -574,6 +577,19 @@ async function getReaderState() {
     playbackError: playbackError && errorToJson(playbackError),
     playbackCompleted: state == "STOPPED" && playbackCompleted,
   }
+}
+
+async function setRate(rate) {
+  if (typeof rate != "number" || !Number.isFinite(rate) || rate < 0.1 || rate > 10) {
+    throw new Error("Invalid playback rate")
+  }
+  const doc = activeDoc
+  if (!doc) return
+  const speech = await doc.getActiveSpeech()
+  if (!speech || doc !== activeDoc) return
+  if (await speech.setRate(rate) === false) return false
+  await updateSetting("rate", rate)
+  return true
 }
 
 function pause() {

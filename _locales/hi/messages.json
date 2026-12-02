@@ -334,5 +334,11 @@
         "example": "Jane Doe"
       }
     }
+  },
+  "playback_status_slower": {
+    "message": "धीमा"
+  },
+  "playback_status_faster": {
+    "message": "तेज़"
   }
 }

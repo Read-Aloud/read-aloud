@@ -31,7 +31,7 @@ async function openPopup(state, queryString) {
       }
       return chain
     },
-    document: {getElementById: () => element, body: element},
+    document: {getElementById: () => element, querySelector: () => element, body: element},
     getComputedStyle: () => ({lineHeight: '20px'}),
     ResizeObserver: class { observe() {} },
     setInterval() {},

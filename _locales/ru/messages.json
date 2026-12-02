@@ -331,5 +331,11 @@
         "example": "Jane Doe"
       }
     }
+  },
+  "playback_status_slower": {
+    "message": "Медленнее"
+  },
+  "playback_status_faster": {
+    "message": "Быстрее"
   }
 }

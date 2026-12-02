@@ -510,5 +510,11 @@
         "example": "Jane Doe"
       }
     }
+  },
+  "playback_status_slower": {
+    "message": "Slower"
+  },
+  "playback_status_faster": {
+    "message": "Faster"
   }
 }

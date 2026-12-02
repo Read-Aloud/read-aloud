@@ -334,5 +334,11 @@
         "example": "Jane Doe"
       }
     }
+  },
+  "playback_status_slower": {
+    "message": "Hitaammin"
+  },
+  "playback_status_faster": {
+    "message": "Nopeammin"
   }
 }
