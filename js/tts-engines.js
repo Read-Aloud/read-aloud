@@ -101,6 +101,11 @@ function BrowserTtsEngine() {
 
 function WebSpeechEngine() {
   var utter;
+  // Canceling an idle synthesizer restarts the macOS audio session, causing an
+  // audible click at every paragraph boundary. Only cancel when there's speech.
+  function cancelIfBusy() {
+    if (speechSynthesis.speaking || speechSynthesis.pending || speechSynthesis.paused) speechSynthesis.cancel();
+  }
   this.speak = function(text, options, onEvent) {
     utter = new SpeechSynthesisUtterance();
     utter.text = text;
@@ -115,12 +120,12 @@ function WebSpeechEngine() {
       if (event.error == "canceled" || event.error == "interrupted") return;
       onEvent({type: 'error', error: new Error(event.error)});
     };
-    speechSynthesis.cancel()
+    cancelIfBusy();
     speechSynthesis.speak(utter);
   }
   this.stop = function() {
     if (utter) utter.onend = null;
-    speechSynthesis.cancel();
+    cancelIfBusy();
   }
   this.pause = function() {
     speechSynthesis.pause();
