@@ -7,6 +7,8 @@ brapi.runtime.onInstalled.addListener(function() {
 
 brapi.runtime.onStartup.addListener(function() {
   syncActionPopup().catch(console.error)
+  // Session restore brings back pinned player tabs without loading them, so their autoclose never runs.
+  closePlayerTabs(tab => tab.discarded || tab.status == "unloaded").catch(console.error)
 })
 
 settingsChange$.pipe(rxjs.filter(changes => changes.showHighlighting))
@@ -559,12 +561,24 @@ function createPlayerFrame() {
 }
 
 async function createPlayerTab() {
+  // We only get here when no player answered, so any player tab left over is stale (e.g. restored by the
+  // browser but never loaded, or discarded). Our own tabs' URLs are visible without the "tabs" permission.
+  await closePlayerTabs().catch(err => console.warn("Cannot close stale player tabs", err))
   const tab = await brapi.tabs.create({
     url: "player.html?autoclose",
     index: 0,
     active: false,
   })
   await brapi.tabs.update(tab.id, {pinned: true})
+}
+
+async function closePlayerTabs(predicate) {
+  const tabs = await brapi.tabs.query({url: brapi.runtime.getURL("player.html*")})
+  const tabIds = tabs.filter(tab => !predicate || predicate(tab)).map(tab => tab.id)
+  if (tabIds.length) {
+    console.info("Closing stale player tabs", tabIds)
+    await brapi.tabs.remove(tabIds)
+  }
 }
 
 
