@@ -108,6 +108,47 @@ body.is-stopped #buttons {
 #playback-rate:focus-visible { outline: 2px solid var(--control-focus); outline-offset: 0; }
 .dark-mode #playback-rate { color-scheme: dark; }
 
+#search-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+}
+#search-input {
+  flex: 1;
+  min-width: 0;
+  height: 28px;
+  padding: 0 8px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 13px;
+  box-sizing: border-box;
+}
+#btnSearch {
+  flex: none;
+  height: 28px;
+  padding: 0 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  background-color: #f0f0f0;
+  color: #333;
+  font-size: 13px;
+  cursor: pointer;
+}
+#btnSearch:hover { background-color: #e4e4e4; }
+.dark-mode #search-input {
+  background-color: #2b2b2b;
+  border-color: #555;
+  color: #e0e0e0;
+}
+.dark-mode #btnSearch {
+  background-color: #3a3a3a;
+  border-color: #555;
+  color: #e0e0e0;
+}
+.dark-mode #btnSearch:hover { background-color: #4a4a4a; }
+body:not(.has-highlight) #search-bar { display: none; }
+
 body.is-popup #highlight {
   width: 350px;
   height: 300px;
@@ -133,6 +174,16 @@ body.is-popup #highlight {
 }
 .dark-mode #highlight span.active {
   background-color: #0c4e00;
+}
+#highlight > span.search-match {
+  background-color: rgba(255, 165, 0, 0.2);
+  border-radius: 2px;
+}
+#highlight > span.search-match.search-current {
+  outline: 2px solid #d97706;
+}
+.dark-mode #highlight > span.search-match.search-current {
+  outline-color: #fbbf24;
 }
 
 
@@ -298,7 +349,7 @@ body.is-stopped #status {
 }
 .dark-mode #playback-status { color: #bbb; }
 body:not(.is-popup) #highlight {
-  height: calc(100vh - 150px - 8px + var(--footer-line-height, 0px) - var(--playback-status-height, 0px) - var(--announcement-height, 0px));
+  height: calc(100vh - 150px - 8px - 36px + var(--footer-line-height, 0px) - var(--playback-status-height, 0px) - var(--announcement-height, 0px));
 }
 
 /* Keep the gear separate from the disclosure so each has its own action. */
