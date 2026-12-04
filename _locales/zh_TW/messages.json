@@ -355,5 +355,11 @@
   },
   "playback_status_faster": {
     "message": "加速"
+  },
+  "popup_search_placeholder": {
+    "message": "搜尋內容..."
+  },
+  "popup_search_button": {
+    "message": "搜尋"
   }
 }

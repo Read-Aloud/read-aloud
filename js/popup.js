@@ -60,6 +60,10 @@ async function init() {
   $("#btnSettings").click(onSettings);
   $("#btnForward").click(onForward);
   $("#btnRewind").click(onRewind);
+  const searchPlaceholder = brapi.i18n.getMessage("popup_search_placeholder") || "Search text..."
+  const searchButtonLabel = brapi.i18n.getMessage("popup_search_button") || "Search"
+  $("#search-input").attr({placeholder: searchPlaceholder, "aria-label": searchPlaceholder})
+  $("#btnSearch").text(searchButtonLabel)
   $("#btnSearch").click(onSearch);
   $("#search-input").on("keydown", function(e) {
     if (e.key == "Enter") {
