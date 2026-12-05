@@ -521,6 +521,7 @@ const voices$ = rxjs.combineLatest({
   supertonicVoices: observeSetting("supertonicVoices"),
   pocketTtsVoices: observeSetting("pocketTtsVoices"),
   nghiTtsVoices: observeSetting("nghiTtsVoices"),
+  premiumAccess: observeSetting("premiumAccess"),
   useSpeechDispatcher: observeSetting("useSpeechDispatcher"),
 }).pipe(
   rxjs.switchMap(settings => Promise.all([
@@ -530,7 +531,7 @@ const voices$ = rxjs.combineLatest({
         : voices.filter(voice => !isSpeechDispatcher(voice))
     ),
     googleTranslateTtsEngine.getVoices(),
-    premiumTtsEngine.getVoices(),
+    premiumTtsEngine.getVoices(settings.premiumAccess),
     settings.awsCreds ? amazonPollyTtsEngine.getVoices() : [],
     settings.gcpCreds
       ? googleWavenetTtsEngine.getVoices()
@@ -656,16 +657,15 @@ async function getSpeechVoice(voiceName, lang) {
     if (voiceName) voice = findVoiceByName(voices, voiceName);
   }
   //otherwise, auto-select in order: offline, native, free, any
+  //premium voices are never auto-selected, so auto-select never spends a user's credits
   if (!voice && lang) {
-    voices = voices.filter(voice => !isUseMyPhone(voice))    //do not auto-select "Use My Phone"
+    voices = voices.filter(voice => !isUseMyPhone(voice) && !isPremiumVoice(voice))    //do not auto-select "Use My Phone"
     voice = findVoiceByLang(voices.filter(isOfflineVoice), lang)
       || findVoiceByLang(voices.filter(isNativeVoice), lang)
       || findVoiceByLang(voices.filter(isReadAloudCloud), lang)
       || await googleTranslateTtsEngine.ready().then(() => true, err => false)
         && findVoiceByLang(voices.filter(isGoogleTranslate), lang)
-      || findVoiceByLang(voices.filter(isPremiumVoice), lang)
       || findVoiceByLang(voices, lang);
-    if (voice && isPremiumVoice(voice)) voice = Object.assign({autoSelect: true}, voice);
   }
   return voice;
 }
@@ -1301,13 +1301,17 @@ function getAuthToken(opts) {
       })
     })
   }
-  function saveToken(token) {
-    if (token) return updateSettings({authToken: token});
+  async function saveToken(token) {
+    if (token) {
+      await updateSettings({authToken: token})
+      await refreshPremiumAccess()
+    }
   }
 }
 
 function clearAuthToken() {
   return clearSettings(["authToken"])
+    .then(() => updateSetting("premiumAccess", {hasCredits: false, checked: Date.now()}))
     .then(function() {
       return new Promise(function(fulfill) {
         brapi.identity.launchWebAuthFlow({
@@ -1330,17 +1334,47 @@ function clearAuthToken() {
     })
 }
 
+/**
+ * Premium voices are sunset: no new purchases. Only accounts with a purchased
+ * (paid) balance can still use them. For those, account.totalBalance also
+ * counts the free balance left over from the retired monthly free tier.
+ */
 function getAccountInfo(authToken) {
   return ajaxGet(config.serviceUrl + "/read-aloud/get-account?t=" + authToken)
     .then(JSON.parse)
     .then(function(account) {
-      account.balance += account.freeBalance;
+      account.totalBalance = account.balance > 0 ? account.balance + (account.freeBalance || 0) : 0;
       return account;
     })
     .catch(function(err) {
       if (err.xhr && err.xhr.status == 401) return clearSettings(["authToken"]).then(function() {return null});
       else throw err;
     })
+}
+
+/**
+ * Caches in the "premiumAccess" setting whether the signed-in user still has
+ * purchased credits, so premium voices are listed only for them. Users who
+ * aren't signed in never trigger a network request.
+ */
+async function refreshPremiumAccess() {
+  const authToken = await getSetting("authToken")
+  if (!authToken) {
+    await updateSetting("premiumAccess", {hasCredits: false, checked: Date.now()})
+    return false
+  }
+  try {
+    const account = await getAccountInfo(authToken)
+    const hasCredits = !!account && account.balance > 0
+    await updateSetting("premiumAccess", {hasCredits, checked: Date.now()})
+    return hasCredits
+  }
+  catch (err) {
+    //server unavailable: keep the last known answer
+    console.error("Error refreshing premium access", err)
+    const premiumAccess = await getSetting("premiumAccess")
+    return !!premiumAccess?.hasCredits
+  }
 }
 
 function isMobileOS() {

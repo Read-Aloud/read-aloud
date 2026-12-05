@@ -300,6 +300,17 @@ input[type=checkbox], input[type=radio] {
   font-size: smaller;
 }
 
+#credits-sign-in {
+  display: none;
+  font-size: smaller;
+}
+#credits-sign-in a {
+  color: gray;
+}
+.dark-mode #credits-sign-in a {
+  color: #999;
+}
+
 #word-replacements-section {
   grid-column: 1 / -1;
   margin-top: 1.5rem;
