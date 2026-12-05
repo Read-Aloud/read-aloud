@@ -45,7 +45,16 @@
           clearAuthToken()
           return false;
         })
+      //premium voices are sunset; users who bought credits sign in here to use them
+      $("#credits-sign-in-link")
+        .click(function() {
+          getAuthToken({interactive: true})
+            .catch(handleError)
+          return false;
+        })
     })
+
+  refreshPremiumAccess().catch(console.error)
 
   rxjs.combineLatest([
       observeSetting("authToken").pipe(
@@ -81,7 +90,6 @@
           if (voiceName == "@custom") brapi.tabs.create({url: "custom-voices.html"});
           else if (voiceName == "@languages") brapi.tabs.create({url: "languages.html"});
           else if (voiceName == "@natural") brapi.tabs.create({url: "natural-voices.html"});
-          else if (voiceName == "@premium") brapi.tabs.create({url: "premium-voices.html"});
           else if (voiceName == "@piper") bgPageInvoke("managePiperVoices").catch(console.error)
           else if (voiceName == "@supertonic") bgPageInvoke("manageSupertonicVoices").catch(console.error)
           else if (voiceName == "@pockettts") bgPageInvoke("managePocketTtsVoices").catch(console.error)
@@ -106,7 +114,9 @@
 
   rxjs.combineLatest([observeSetting("voiceName"), voicesPopulatedObservable])
     .subscribe(([voiceName]) => {
-      $("#voices").val(voiceName || "")
+      //a saved voice may no longer be listed (e.g. a premium voice after credits run out)
+      const listed = voiceName && $("#voices option").filter((i, option) => option.value == voiceName).length
+      $("#voices").val(listed ? voiceName : "")
     })
 
   rxjs.combineLatest(
@@ -435,17 +445,19 @@
         .appendTo(standard);
     });
 
-    //create the premium optgroup
-    $("<optgroup>").appendTo($("#voices"));
-    var premium = $("<optgroup>")
-      .attr("label", brapi.i18n.getMessage("options_voicegroup_premium"))
-      .appendTo($("#voices"));
-    groups.premium.forEach(function(voice) {
-      $("<option>")
-        .val(voice.voiceName)
-        .text(voice.voiceName)
-        .appendTo(premium);
-    });
+    //create the premium optgroup (listed only for users who still have purchased credits)
+    if (groups.premium.length) {
+      $("<optgroup>").appendTo($("#voices"));
+      var premium = $("<optgroup>")
+        .attr("label", brapi.i18n.getMessage("options_voicegroup_premium"))
+        .appendTo($("#voices"));
+      groups.premium.forEach(function(voice) {
+        $("<option>")
+          .val(voice.voiceName)
+          .text(voice.voiceName)
+          .appendTo(premium);
+      });
+    }
 
     //create the additional optgroup
     $("<optgroup>").appendTo($("#voices"));
@@ -545,9 +557,11 @@
     if (account) {
       $("#account-email").text(account.email);
       $("#account-info").show();
+      $("#credits-sign-in").hide();
     }
     else {
       $("#account-info").hide();
+      $("#credits-sign-in").show();
     }
   }
 
