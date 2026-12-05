@@ -107,6 +107,9 @@
   "options_logout_button": {
     "message": "Logout"
   },
+  "options_credits_sign_in": {
+    "message": "Have premium voice credits? Sign in"
+  },
   "context_read_selection": {
     "message": "Read aloud selected text"
   },
@@ -141,7 +144,7 @@
     "message": "Voice unavailable, please pick another"
   },
   "error_payment_required": {
-    "message": "Out of credit"
+    "message": "Your premium voice credits are used up. Premium voices are no longer sold, so Read Aloud will choose another voice."
   },
   "error_wavenet_auth_required": {
     "message": "You need to grant additional [permissions](auth-wavenet) to enable Google Wavenet voices"
