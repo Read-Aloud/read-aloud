@@ -217,7 +217,11 @@ function PremiumTtsEngine(serviceUrl) {
         if (!authToken) throw new Error(JSON.stringify({code: "error_login_required"}));
         const account = await getAccountInfo(authToken)
         if (!account) throw new Error(JSON.stringify({code: "error_login_required"}));
-        if (!account.balance) throw new Error(JSON.stringify({code: "error_payment_required"}));
+        if (!(account.balance > 0)) {
+          //out of purchased credits: stop listing premium voices
+          await updateSetting("premiumAccess", {hasCredits: false, checked: Date.now()})
+          throw new Error(JSON.stringify({code: "error_payment_required"}));
+        }
       }
       return {
         authToken,
@@ -238,13 +242,20 @@ function PremiumTtsEngine(serviceUrl) {
     getAudioUrl(utterance, options)
       .catch(console.error)
   }
-  this.getVoices = async function() {
+  /**
+   * Premium voices are sunset: they're listed only for users who still have
+   * purchased credits (see refreshPremiumAccess). ReadAloud Generic Voice is
+   * the free fallback for browsers with few voices, and is always listed.
+   */
+  this.getVoices = async function(premiumAccess) {
+    if (!premiumAccess || premiumAccess.checked < Date.now() - 24*3600*1000) {
+      refreshPremiumAccess().catch(console.error)
+    }
+    const genericVoices = [{voiceName: "ReadAloud Generic Voice", autoSelect: true}]
+    if (!premiumAccess?.hasCredits) return genericVoices
     const premiumVoiceList = await getSetting("premiumVoiceList")
     if (!premiumVoiceList || premiumVoiceList.expire < Date.now()) refreshVoiceList()
-    return (premiumVoiceList ? premiumVoiceList.items : voices)
-      .concat(
-        {voiceName: "ReadAloud Generic Voice", autoSelect: true},
-      )
+    return (premiumVoiceList ? premiumVoiceList.items : voices).concat(genericVoices)
   }
   async function refreshVoiceList() {
     try {
