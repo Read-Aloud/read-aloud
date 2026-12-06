@@ -74,8 +74,8 @@ function refreshAccountInfo() {
   return ajaxGet(config.serviceUrl + "/read-aloud/get-account?t=" + authToken)
     .then(JSON.parse)
     .then(function(res) {
-      //premium voices are sunset: leftover free characters count only alongside purchased ones
-      res.remaining = res.balance > 0 ? res.balance + res.freeBalance : 0;
+      //premium voices are sunset: purchased and leftover free characters can be used up
+      res.remaining = res.balance + res.freeBalance;
       account = res;
     })
     .catch(function(err) {error = err})

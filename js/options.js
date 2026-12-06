@@ -445,7 +445,7 @@
         .appendTo(standard);
     });
 
-    //create the premium optgroup (listed only for users who still have purchased credits)
+    //create the premium optgroup (listed only for users who still have credits)
     if (groups.premium.length) {
       $("<optgroup>").appendTo($("#voices"));
       var premium = $("<optgroup>")

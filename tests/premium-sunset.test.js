@@ -3,7 +3,7 @@ const {test} = require('node:test')
 const {readFileSync} = require('node:fs')
 const vm = require('node:vm')
 
-// Premium voices are sunset: they're listed only for users with purchased
+// Premium voices are sunset: they're listed only for users with remaining
 // credits, never auto-selected, and ReadAloud Generic Voice stays for everyone.
 
 const defaults = readFileSync(require.resolve('../js/defaults.js'), 'utf8')
@@ -33,7 +33,7 @@ function makeContext({settings = {}, voices = []} = {}) {
   return context
 }
 
-test('users without purchased credits see only ReadAloud Generic Voice', async () => {
+test('users without credits see only ReadAloud Generic Voice', async () => {
   const context = makeContext({settings: {premiumVoiceList: {items: [amazon], expire: Date.now() + 1e6}}})
   const engine = new context.PremiumTtsEngine('https://service.example')
   const fresh = {hasCredits: false, checked: Date.now()}
@@ -41,7 +41,7 @@ test('users without purchased credits see only ReadAloud Generic Voice', async (
   assert.equal(context.refreshCalls, 0)
 })
 
-test('users with purchased credits see premium voices plus Generic Voice', async () => {
+test('users with credits see premium voices plus Generic Voice', async () => {
   const context = makeContext({settings: {premiumVoiceList: {items: [amazon], expire: Date.now() + 1e6}}})
   const engine = new context.PremiumTtsEngine('https://service.example')
   const voices = await engine.getVoices({hasCredits: true, checked: Date.now()})

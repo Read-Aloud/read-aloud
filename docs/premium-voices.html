@@ -16,12 +16,12 @@
     <h2>Premium Voices</h2>
     <div class="alert alert-info main-message">
       Premium voice purchases have ended.
-      Credits you already bought keep working until they're used up.
+      Credits you already have, bought or free, keep working until they're used up.
       The ReadAloud Generic Voice stays free for everyone.
     </div>
     <div class="alert alert-danger" bind-statement-1="$(thisElem).toggle(!!#error)">{{#error.message}}</div>
 
-    <div class="card test-voices" bind-repeater-if="#account && #account.balance > 0 ? 1 : 0">
+    <div class="card test-voices" bind-repeater-if="#account && #account.remaining > 0 ? 1 : 0">
       <div class="card-header">
         <i class="material-icons">graphic_eq</i>
         <strong>Voices</strong>
@@ -121,7 +121,8 @@
             The premium voices disappear from your voice list, and Read Aloud picks another voice for you.
             New credits can't be bought. The ReadAloud Generic Voice, your browser's own voices,
             and voices you add yourself (such as Piper voices, or cloud voices with your own API key) keep working.
-            Free characters left over from the retired monthly free tier are used first, as before.
+            Free characters left over from the retired monthly free tier are used first, as before,
+            but they are no longer topped up each month.
           </div>
         </div>
       </div>
