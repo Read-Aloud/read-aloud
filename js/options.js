@@ -16,7 +16,7 @@ rxjs.combineLatest([
   observeSetting("voiceName"),
   voicesPopulated$
 ]).subscribe(([voiceName]) => {
-  //a saved voice may no longer be listed (e.g. a premium voice after credits run out)
+  //a saved voice may no longer be listed (e.g. a premium voice after signing out)
   const listed = voiceName && $("#voices option").filter((i, option) => option.value == voiceName).length
   $("#voices").val(listed ? voiceName : "")
 })
@@ -77,25 +77,13 @@ Promise.all([
       return false;
     })
 
-  //premium voices are sunset; users who bought credits sign in here to use them
+  //premium voices are no longer sold; users who still have credits sign in here to use them
   $("#credits-sign-in-link")
     .click(function() {
       getAuthToken({interactive: true})
-        .then(function(token) {
-          return token ? getAccountInfo(token) : null;
-        })
-        .then(showAccountInfo)
         .catch(handleError)
       return false;
     })
-
-  getAuthToken()
-    .then(function(token) {
-      return token ? getAccountInfo(token) : null;
-    })
-    .then(showAccountInfo)
-    .catch(console.error)
-  refreshPremiumAccess().catch(console.error)
 
 
   //rate slider
@@ -346,7 +334,7 @@ function populateVoices(allVoices, settings, acceptLangs) {
       $("<option>").val(voiceName).text(voiceName).appendTo(googlecloud)
   }
 
-  //create the premium optgroup (listed only for users who still have credits)
+  //create the premium optgroup
   if (groups.premium.length) {
     $("<optgroup>").appendTo($("#voices"));
     var premium = $("<optgroup>")
@@ -359,6 +347,17 @@ function populateVoices(allVoices, settings, acceptLangs) {
         .appendTo(premium);
     });
   }
+  getAuthToken()
+    .then(function(token) {
+      return token ? getAccountInfo(token) : null;
+    })
+    .then(function(account) {
+      showAccountInfo(account);
+      if (account && !account.balance) {
+        premium.prev().remove();
+        premium.remove();
+      }
+    })
 
   //create the additional optgroup
   $("<optgroup>").appendTo($("#voices"));
