@@ -45,13 +45,6 @@
           clearAuthToken()
           return false;
         })
-      //premium voices are no longer sold; users who still have credits sign in here to use them
-      $("#credits-sign-in-link")
-        .click(function() {
-          getAuthToken({interactive: true})
-            .catch(handleError)
-          return false;
-        })
     })
 
   rxjs.combineLatest([
@@ -88,6 +81,7 @@
           if (voiceName == "@custom") brapi.tabs.create({url: "custom-voices.html"});
           else if (voiceName == "@languages") brapi.tabs.create({url: "languages.html"});
           else if (voiceName == "@natural") brapi.tabs.create({url: "natural-voices.html"});
+          else if (voiceName == "@premium") signInForPremiumVoices()
           else if (voiceName == "@piper") bgPageInvoke("managePiperVoices").catch(console.error)
           else if (voiceName == "@supertonic") bgPageInvoke("manageSupertonicVoices").catch(console.error)
           else if (voiceName == "@pockettts") bgPageInvoke("managePocketTtsVoices").catch(console.error)
@@ -470,6 +464,23 @@
       .val("@custom")
       .text(brapi.i18n.getMessage("options_enable_custom_voices"))
       .appendTo(additional)
+    //premium voices are no longer sold, and are listed only for signed-in users;
+    //users who still have credits sign in here to use them
+    if (!groups.premium.length) {
+      $("<option>")
+        .val("@premium")
+        .text(brapi.i18n.getMessage("options_enable_premium_voices"))
+        .appendTo(additional)
+    }
+  }
+
+  function signInForPremiumVoices() {
+    getAuthToken({interactive: true})
+      .catch(handleError)
+      .finally(async () => {
+        //once signed in, the voice list refreshes and shows the premium voices
+        $("#voices").val(await getSetting("voiceName") || "")
+      })
   }
 
   function canEnableGoogleNaturalVoices() {
@@ -555,11 +566,9 @@
     if (account) {
       $("#account-email").text(account.email);
       $("#account-info").show();
-      $("#credits-sign-in").hide();
     }
     else {
       $("#account-info").hide();
-      $("#credits-sign-in").show();
     }
   }
 

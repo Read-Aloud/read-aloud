@@ -254,8 +254,8 @@
   "options_logout_button": {
     "message": "Logout"
   },
-  "options_credits_sign_in": {
-    "message": "Have premium voice credits? Sign in"
+  "options_enable_premium_voices": {
+    "message": "💎 Enable premium voices (existing credits)..."
   },
   "player_tab_explanation": {
     "message": "Read Aloud uses this tab for audio playback. This tab will automatically close after 5 minutes of no activity."
