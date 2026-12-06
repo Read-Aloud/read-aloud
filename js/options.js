@@ -77,14 +77,6 @@ Promise.all([
       return false;
     })
 
-  //premium voices are no longer sold; users who still have credits sign in here to use them
-  $("#credits-sign-in-link")
-    .click(function() {
-      getAuthToken({interactive: true})
-        .catch(handleError)
-      return false;
-    })
-
 
   //rate slider
   createSlider($("#rate").get(0), Math.log(settings.rate || defaults.rate) / Math.log($("#rate").data("pow")), function(value) {
@@ -110,6 +102,7 @@ Promise.all([
       var voiceName = $(this).val();
       if (voiceName == "@custom") createTabAndClosePopup("custom-voices.html")
       else if (voiceName == "@languages") createTabAndClosePopup("languages.html")
+      else if (voiceName == "@premium") signInForPremiumVoices()
       else if (voiceName == "@piper") bgPageInvoke("managePiperVoices")
       else if (voiceName == "@supertonic") bgPageInvoke("manageSupertonicVoices")
       else if (voiceName == "@pockettts") bgPageInvoke("managePocketTtsVoices")
@@ -372,6 +365,23 @@ function populateVoices(allVoices, settings, acceptLangs) {
     .val("@custom")
     .text(brapi.i18n.getMessage("options_enable_custom_voices"))
     .appendTo(additional)
+  //premium voices are no longer sold, and are listed only for signed-in users;
+  //users who still have credits sign in here (needs identity.launchWebAuthFlow, which Firefox for Android lacks)
+  if (!groups.premium.length && brapi.identity && brapi.identity.launchWebAuthFlow) {
+    $("<option>")
+      .val("@premium")
+      .text(brapi.i18n.getMessage("options_enable_premium_voices"))
+      .appendTo(additional)
+  }
+}
+
+function signInForPremiumVoices() {
+  getAuthToken({interactive: true})
+    .catch(handleError)
+    .finally(async () => {
+      //once signed in, the voice list refreshes and shows the premium voices
+      $("#voices").val(await getSetting("voiceName") || "")
+    })
 }
 
 function voiceSorter(a, b) {
@@ -459,12 +469,9 @@ function showAccountInfo(account) {
   if (account) {
     $("#account-email").text(account.email);
     $("#account-info").show();
-    $("#credits-sign-in").hide();
   }
   else {
     $("#account-info").hide();
-    //sign-in needs identity.launchWebAuthFlow, which Firefox for Android lacks
-    $("#credits-sign-in").toggle(!!(brapi.identity && brapi.identity.launchWebAuthFlow));
   }
 }
 

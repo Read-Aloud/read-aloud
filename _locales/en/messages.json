@@ -107,8 +107,8 @@
   "options_logout_button": {
     "message": "Logout"
   },
-  "options_credits_sign_in": {
-    "message": "Have premium voice credits? Sign in"
+  "options_enable_premium_voices": {
+    "message": "💎 Enable premium voices (existing credits)..."
   },
   "context_read_selection": {
     "message": "Read aloud selected text"
