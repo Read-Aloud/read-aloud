@@ -161,6 +161,7 @@ const voices$ = rxjs.combineLatest({
   supertonicVoices: observeSetting("supertonicVoices"),
   pocketTtsVoices: observeSetting("pocketTtsVoices"),
   nghiTtsVoices: observeSetting("nghiTtsVoices"),
+  authToken: observeSetting("authToken"),
   ttsVoicesChanged: brapi.tts?.onVoicesChanged
     ? rxjs.fromEventPattern(h => brapi.tts.onVoicesChanged.addListener(h), h => brapi.tts.onVoicesChanged.removeListener(h))
       .pipe(rxjs.debounceTime(500), rxjs.startWith(null))
@@ -179,7 +180,7 @@ const voices$ = rxjs.combineLatest({
     settings.gcpCreds ? googleWavenetTtsEngine.getVoices() : googleWavenetTtsEngine.getFreeVoices(),
     settings.ibmCreds ? ibmWatsonTtsEngine.getVoices() : [],
     settings.azureCreds ? azureTtsEngine.getVoices() : [],
-    premiumTtsEngine.getVoices(),
+    premiumTtsEngine.getVoices(settings.authToken),
   ])),
   rxjs.map(arr => arr.flat()),
   rxjs.shareReplay(1)

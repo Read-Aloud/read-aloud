@@ -81,7 +81,7 @@
           if (voiceName == "@custom") brapi.tabs.create({url: "custom-voices.html"});
           else if (voiceName == "@languages") brapi.tabs.create({url: "languages.html"});
           else if (voiceName == "@natural") brapi.tabs.create({url: "natural-voices.html"});
-          else if (voiceName == "@premium") brapi.tabs.create({url: "premium-voices.html"});
+          else if (voiceName == "@premium") signInForPremiumVoices()
           else if (voiceName == "@piper") bgPageInvoke("managePiperVoices").catch(console.error)
           else if (voiceName == "@supertonic") bgPageInvoke("manageSupertonicVoices").catch(console.error)
           else if (voiceName == "@pockettts") bgPageInvoke("managePocketTtsVoices").catch(console.error)
@@ -106,7 +106,9 @@
 
   rxjs.combineLatest([observeSetting("voiceName"), voicesPopulatedObservable])
     .subscribe(([voiceName]) => {
-      $("#voices").val(voiceName || "")
+      //a saved voice may no longer be listed (e.g. a premium voice after credits run out)
+      const listed = voiceName && $("#voices option").filter((i, option) => option.value == voiceName).length
+      $("#voices").val(listed ? voiceName : "")
     })
 
   rxjs.combineLatest(
@@ -435,17 +437,19 @@
         .appendTo(standard);
     });
 
-    //create the premium optgroup
-    $("<optgroup>").appendTo($("#voices"));
-    var premium = $("<optgroup>")
-      .attr("label", brapi.i18n.getMessage("options_voicegroup_premium"))
-      .appendTo($("#voices"));
-    groups.premium.forEach(function(voice) {
-      $("<option>")
-        .val(voice.voiceName)
-        .text(voice.voiceName)
-        .appendTo(premium);
-    });
+    //create the premium optgroup (listed only for signed-in users)
+    if (groups.premium.length) {
+      $("<optgroup>").appendTo($("#voices"));
+      var premium = $("<optgroup>")
+        .attr("label", brapi.i18n.getMessage("options_voicegroup_premium"))
+        .appendTo($("#voices"));
+      groups.premium.forEach(function(voice) {
+        $("<option>")
+          .val(voice.voiceName)
+          .text(voice.voiceName)
+          .appendTo(premium);
+      });
+    }
 
     //create the additional optgroup
     $("<optgroup>").appendTo($("#voices"));
@@ -460,6 +464,23 @@
       .val("@custom")
       .text(brapi.i18n.getMessage("options_enable_custom_voices"))
       .appendTo(additional)
+    //premium voices are no longer sold, and are listed only for signed-in users;
+    //users who still have credits sign in here to use them
+    if (!groups.premium.length) {
+      $("<option>")
+        .val("@premium")
+        .text(brapi.i18n.getMessage("options_enable_premium_voices"))
+        .appendTo(additional)
+    }
+  }
+
+  function signInForPremiumVoices() {
+    getAuthToken({interactive: true})
+      .catch(handleError)
+      .finally(async () => {
+        //once signed in, the voice list refreshes and shows the premium voices
+        $("#voices").val(await getSetting("voiceName") || "")
+      })
   }
 
   function canEnableGoogleNaturalVoices() {

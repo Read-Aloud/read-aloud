@@ -238,13 +238,13 @@ function PremiumTtsEngine(serviceUrl) {
     getAudioUrl(utterance, options)
       .catch(console.error)
   }
-  this.getVoices = async function() {
+  this.getVoices = async function(authToken) {
+    const genericVoices = [{voiceName: "ReadAloud Generic Voice", autoSelect: true}]
+    //premium voices are no longer sold: list them only for signed-in users, who may still have credits
+    if (!authToken) return genericVoices
     const premiumVoiceList = await getSetting("premiumVoiceList")
     if (!premiumVoiceList || premiumVoiceList.expire < Date.now()) refreshVoiceList()
-    return (premiumVoiceList ? premiumVoiceList.items : voices)
-      .concat(
-        {voiceName: "ReadAloud Generic Voice", autoSelect: true},
-      )
+    return (premiumVoiceList ? premiumVoiceList.items : voices).concat(genericVoices)
   }
   async function refreshVoiceList() {
     try {

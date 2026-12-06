@@ -8,18 +8,20 @@
 
   <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
   <script src="https://assets.lsdsoftware.com/lib/databind.js"></script>
-  <script src="https://js.stripe.com/v3/"></script>
   <script src="js/utils.js"></script>
   <script src="js/premium-voices.js"></script>
 </head>
 <body>
   <div class="container">
-    <h2>Enable Premium Voices</h2>
-    <div class="text-secondary main-message">
-      Please <a target="_blank" href="https://blog.readaloud.app/2018/10/the-state-of-text-to-speech-technology.html">read our blog</a> to understand why we're charging money for these voices.
+    <h2>Premium Voices</h2>
+    <div class="alert alert-info main-message">
+      Premium voice purchases have ended.
+      Credits you already have, bought or free, keep working until they're used up.
+      The ReadAloud Generic Voice stays free for everyone.
     </div>
+    <div class="alert alert-danger" bind-statement-1="$(thisElem).toggle(!!#error)">{{#error.message}}</div>
 
-    <div class="card test-voices">
+    <div class="card test-voices" bind-repeater-if="#account && #account.remaining > 0 ? 1 : 0">
       <div class="card-header">
         <i class="material-icons">graphic_eq</i>
         <strong>Voices</strong>
@@ -48,55 +50,11 @@
           You're logged in as <strong>{{#account.email}}</strong>
         </div>
         <div class="remaining-line">
-          Total Characters Remaining: <span class="remaining">{{Number(#account.balance).toLocaleString()}}</span>
+          Total Characters Remaining: <span class="remaining">{{Number(#account.remaining).toLocaleString()}}</span>
         </div>
-        <div class="free-tier-line">
-          Your account includes 100,000 free characters per month.
-        </div>
-        <div class="last-purchase-line" bind-repeater-if="!#purchasePending && #account.lastPurchaseDate ? 1 : 0">
+        <div class="last-purchase-line" bind-repeater-if="#account.lastPurchaseDate ? 1 : 0">
           Last purchase made on {{this.formatLastPurchaseDate(#account.lastPurchaseDate)}}
         </div>
-        <div class="purchase-status-line" bind-repeater-if="#purchasePending ? 1 : 0">
-          A new purchase is PENDING <span class="spinner-border text-secondary"></span>
-        </div>
-      </div>
-    </div>
-
-    <div class="card purchase-subscription">
-      <div class="card-header">
-        <i class="material-icons">shopping_cart</i>
-        <strong>Purchase</strong>
-      </div>
-      <div class="card-body">
-        <div class="alert alert-danger" bind-statement-1="$(thisElem).toggle(!!#error)">{{#error.message}}</div>
-        <table class="table items">
-          <tbody>
-            <tr>
-              <th>Item</th>
-              <th>Description</th>
-              <th>Price</th>
-              <th></th>
-            </tr>
-            <tr>
-              <td>Read Aloud Premium Voices - 2M</td>
-              <td>2,000,000 characters</td>
-              <td>1.00 USD</td>
-              <td>
-                <form class="form-inline" bind-repeater-if="#account && !#purchasePending ? 1 : 0" bind-event-submit="this.onBuy(thisElem.qty.value); return false">
-                  <span class="input-group ml-auto">
-                    <span class="input-group-prepend">
-                      <span class="input-group-text">Qty:</span>
-                    </span>
-                    <input type="number" value="1" min="1" max="10" class="form-control" name="qty">
-                    <span class="input-group-append">
-                      <button type="submit" class="btn btn-primary">Buy</button>
-                    </span>
-                  </span>
-                </form>
-              </td>
-            </tr>
-          </tbody>
-        </table>
       </div>
     </div>
 
@@ -158,12 +116,13 @@
           </div>
         </div>
         <div>
-          <a href data-toggle="collapse" data-target="#faq-6">How does the free tier work?</a>
+          <a href data-toggle="collapse" data-target="#faq-6">What happens when my credits run out?</a>
           <div id="faq-6" class="collapse" data-parent="#faq">
-            The free characters will always be used <i>before</i> the purchased characters are used.
-            So let's say you have purchased 2M characters and you have 100,000 free characters,
-            the 100,000 free characters will be used up first before the 2M is used.
-            At the start of each month, the balance of free characters will be reset back to 100,000.
+            The premium voices disappear from your voice list, and Read Aloud picks another voice for you.
+            New credits can't be bought. The ReadAloud Generic Voice, your browser's own voices,
+            and voices you add yourself (such as Piper voices, or cloud voices with your own API key) keep working.
+            Free characters left over from the retired monthly free tier are used first, as before,
+            but they are no longer topped up each month.
           </div>
         </div>
       </div>
