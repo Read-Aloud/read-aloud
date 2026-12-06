@@ -45,7 +45,7 @@
           clearAuthToken()
           return false;
         })
-      //premium voices are sunset; users who bought credits sign in here to use them
+      //premium voices are no longer sold; users who still have credits sign in here to use them
       $("#credits-sign-in-link")
         .click(function() {
           getAuthToken({interactive: true})
@@ -53,8 +53,6 @@
           return false;
         })
     })
-
-  refreshPremiumAccess().catch(console.error)
 
   rxjs.combineLatest([
       observeSetting("authToken").pipe(
@@ -445,7 +443,7 @@
         .appendTo(standard);
     });
 
-    //create the premium optgroup (listed only for users who still have credits)
+    //create the premium optgroup (listed only for signed-in users)
     if (groups.premium.length) {
       $("<optgroup>").appendTo($("#voices"));
       var premium = $("<optgroup>")

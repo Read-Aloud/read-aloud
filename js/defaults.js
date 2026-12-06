@@ -161,7 +161,7 @@ const voices$ = rxjs.combineLatest({
   supertonicVoices: observeSetting("supertonicVoices"),
   pocketTtsVoices: observeSetting("pocketTtsVoices"),
   nghiTtsVoices: observeSetting("nghiTtsVoices"),
-  premiumAccess: observeSetting("premiumAccess"),
+  authToken: observeSetting("authToken"),
   ttsVoicesChanged: brapi.tts?.onVoicesChanged
     ? rxjs.fromEventPattern(h => brapi.tts.onVoicesChanged.addListener(h), h => brapi.tts.onVoicesChanged.removeListener(h))
       .pipe(rxjs.debounceTime(500), rxjs.startWith(null))
@@ -180,7 +180,7 @@ const voices$ = rxjs.combineLatest({
     settings.gcpCreds ? googleWavenetTtsEngine.getVoices() : googleWavenetTtsEngine.getFreeVoices(),
     settings.ibmCreds ? ibmWatsonTtsEngine.getVoices() : [],
     settings.azureCreds ? azureTtsEngine.getVoices() : [],
-    premiumTtsEngine.getVoices(settings.premiumAccess),
+    premiumTtsEngine.getVoices(settings.authToken),
   ])),
   rxjs.map(arr => arr.flat()),
   rxjs.shareReplay(1)
@@ -327,9 +327,8 @@ async function getSpeechVoice(voiceName, lang) {
     if (voiceName) voice = findVoiceByName(voices, voiceName);
   }
   //otherwise, auto-select in order: Google Natural, offline, native, free, any
-  //premium voices are never auto-selected, so auto-select never spends a user's credits
   if (!voice && lang) {
-    voices = voices.filter(voice => !isUseMyPhone(voice) && !isPremiumVoice(voice))
+    voices = voices.filter(voice => !isUseMyPhone(voice))
     voice = findVoiceByLang(voices.filter(isGoogleNaturalVoice), lang)
       || findVoiceByLang(voices.filter(isOfflineVoice), lang)
       || findVoiceByLang(voices.filter(isGoogleNetworkVoice), lang)
@@ -337,10 +336,11 @@ async function getSpeechVoice(voiceName, lang) {
 
     if (!voice) {
       if (!await googleTranslateTtsEngine.ready()) voices = voices.filter(voice => !isGoogleTranslate(voice))
-      //ReadAloud Generic Voice declares no language, so it is the fallback for any language
       voice = findVoiceByLang(voices.filter(isGoogleTranslate), lang)
+        || findVoiceByLang(voices.filter(isPremiumVoice), lang)
         || findVoiceByLang(voices, lang);
     }
+    if (voice && isPremiumVoice(voice)) voice = Object.assign({autoSelect: true}, voice);
   }
   return voice;
 }
@@ -800,17 +800,13 @@ function getAuthToken(opts) {
       })
     })
   }
-  async function saveToken(token) {
-    if (token) {
-      await updateSettings({authToken: token})
-      await refreshPremiumAccess()
-    }
+  function saveToken(token) {
+    if (token) return updateSettings({authToken: token});
   }
 }
 
 function clearAuthToken() {
   return clearSettings(["authToken"])
-    .then(() => updateSetting("premiumAccess", {hasCredits: false, checked: Date.now()}))
     .then(function() {
       return new Promise(function(fulfill) {
         brapi.identity.launchWebAuthFlow({
@@ -833,16 +829,11 @@ function clearAuthToken() {
     })
 }
 
-/**
- * Premium voices are sunset: no new purchases, and the monthly free tier is no
- * longer replenished. Accounts can use up what's left of either balance;
- * account.totalBalance is the sum.
- */
 async function getAccountInfo(authToken) {
   const res = await fetch(config.serviceUrl + "/read-aloud/get-account?t=" + authToken)
   if (res.ok) {
     const account = await res.json()
-    account.totalBalance = account.balance + (account.freeBalance || 0)
+    account.balance += account.freeBalance;
     return account;
   }
   else {
@@ -853,31 +844,6 @@ async function getAccountInfo(authToken) {
     else {
       throw new Error("Can't fetch account info, server returns " + res.status)
     }
-  }
-}
-
-/**
- * Caches in the "premiumAccess" setting whether the signed-in user still has
- * credits (purchased or leftover free), so premium voices are listed only for them. Users who
- * aren't signed in never trigger a network request.
- */
-async function refreshPremiumAccess() {
-  const authToken = await getSetting("authToken")
-  if (!authToken) {
-    await updateSetting("premiumAccess", {hasCredits: false, checked: Date.now()})
-    return false
-  }
-  try {
-    const account = await getAccountInfo(authToken)
-    const hasCredits = !!account && account.totalBalance > 0
-    await updateSetting("premiumAccess", {hasCredits, checked: Date.now()})
-    return hasCredits
-  }
-  catch (err) {
-    //server unavailable: keep the last known answer
-    console.error("Error refreshing premium access", err)
-    const premiumAccess = await getSetting("premiumAccess")
-    return !!premiumAccess?.hasCredits
   }
 }
 
