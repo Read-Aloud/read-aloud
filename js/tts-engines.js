@@ -164,8 +164,9 @@ function PremiumTtsEngine(serviceUrl) {
     getAudioUrl(utterance, options)
       .catch(console.error)
   }
-  this.getVoices = async function() {
-    const premiumVoices = brapi.identity && brapi.identity.launchWebAuthFlow ? await getPremiumVoices() : []
+  this.getVoices = async function(authToken) {
+    //premium voices are no longer sold: list them only for signed-in users, who may still have credits
+    const premiumVoices = authToken && brapi.identity && brapi.identity.launchWebAuthFlow ? await getPremiumVoices() : []
     return premiumVoices.concat(freeVoices)
   }
   async function getPremiumVoices() {

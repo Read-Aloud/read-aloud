@@ -521,6 +521,7 @@ const voices$ = rxjs.combineLatest({
   supertonicVoices: observeSetting("supertonicVoices"),
   pocketTtsVoices: observeSetting("pocketTtsVoices"),
   nghiTtsVoices: observeSetting("nghiTtsVoices"),
+  authToken: observeSetting("authToken"),
   useSpeechDispatcher: observeSetting("useSpeechDispatcher"),
 }).pipe(
   rxjs.switchMap(settings => Promise.all([
@@ -530,7 +531,7 @@ const voices$ = rxjs.combineLatest({
         : voices.filter(voice => !isSpeechDispatcher(voice))
     ),
     googleTranslateTtsEngine.getVoices(),
-    premiumTtsEngine.getVoices(),
+    premiumTtsEngine.getVoices(settings.authToken),
     settings.awsCreds ? amazonPollyTtsEngine.getVoices() : [],
     settings.gcpCreds
       ? googleWavenetTtsEngine.getVoices()
