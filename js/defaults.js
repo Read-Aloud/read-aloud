@@ -1335,15 +1335,15 @@ function clearAuthToken() {
 }
 
 /**
- * Premium voices are sunset: no new purchases. Only accounts with a purchased
- * (paid) balance can still use them. For those, account.totalBalance also
- * counts the free balance left over from the retired monthly free tier.
+ * Premium voices are sunset: no new purchases, and the monthly free tier is no
+ * longer replenished. Accounts can use up what's left of either balance;
+ * account.totalBalance is the sum.
  */
 function getAccountInfo(authToken) {
   return ajaxGet(config.serviceUrl + "/read-aloud/get-account?t=" + authToken)
     .then(JSON.parse)
     .then(function(account) {
-      account.totalBalance = account.balance > 0 ? account.balance + (account.freeBalance || 0) : 0;
+      account.totalBalance = account.balance + (account.freeBalance || 0);
       return account;
     })
     .catch(function(err) {
@@ -1354,7 +1354,7 @@ function getAccountInfo(authToken) {
 
 /**
  * Caches in the "premiumAccess" setting whether the signed-in user still has
- * purchased credits, so premium voices are listed only for them. Users who
+ * credits (purchased or leftover free), so premium voices are listed only for them. Users who
  * aren't signed in never trigger a network request.
  */
 async function refreshPremiumAccess() {
@@ -1365,7 +1365,7 @@ async function refreshPremiumAccess() {
   }
   try {
     const account = await getAccountInfo(authToken)
-    const hasCredits = !!account && account.balance > 0
+    const hasCredits = !!account && account.totalBalance > 0
     await updateSetting("premiumAccess", {hasCredits, checked: Date.now()})
     return hasCredits
   }

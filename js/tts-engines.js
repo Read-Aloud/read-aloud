@@ -143,8 +143,8 @@ function PremiumTtsEngine(serviceUrl) {
         if (!authToken) throw new Error(JSON.stringify({code: "error_login_required"}));
         const account = await getAccountInfo(authToken)
         if (!account) throw new Error(JSON.stringify({code: "error_login_required"}));
-        if (!(account.balance > 0)) {
-          //out of purchased credits: stop listing premium voices
+        if (!(account.totalBalance > 0)) {
+          //out of credits: stop listing premium voices
           await updateSetting("premiumAccess", {hasCredits: false, checked: Date.now()})
           throw new Error(JSON.stringify({code: "error_payment_required"}));
         }
@@ -170,7 +170,7 @@ function PremiumTtsEngine(serviceUrl) {
   }
   /**
    * Premium voices are sunset: they're listed only for users who still have
-   * purchased credits (see refreshPremiumAccess). ReadAloud Generic Voice is
+   * credits (see refreshPremiumAccess). ReadAloud Generic Voice is
    * the free fallback for browsers with few voices, and is always listed.
    */
   this.getVoices = async function(premiumAccess) {
