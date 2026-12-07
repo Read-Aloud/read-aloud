@@ -32,9 +32,6 @@
   "options_voicegroup_additional": {
     "message": "Additional Voices"
   },
-  "options_enable_premium_voices": {
-    "message": "Enable Premium Voices"
-  },
   "options_premium_voices_enabled": {
     "message": "Premium voices are enabled"
   },
