@@ -254,6 +254,9 @@
   "options_logout_button": {
     "message": "Logout"
   },
+  "options_enable_premium_voices": {
+    "message": "💎 Enable premium voices (existing credits)..."
+  },
   "player_tab_explanation": {
     "message": "Read Aloud uses this tab for audio playback. This tab will automatically close after 5 minutes of no activity."
   },
@@ -312,7 +315,7 @@
     "message": "Voice unavailable, please pick another"
   },
   "error_payment_required": {
-    "message": "Out of credits"
+    "message": "Your premium voice credits are used up. Premium voices are no longer sold, so Read Aloud will choose another voice."
   },
   "error_wavenet_auth_required": {
     "message": "You need to grant additional [permissions](auth-wavenet) to enable Google Wavenet voices"
@@ -436,5 +439,11 @@
   },
   "playback_status_toggle_dark_mode": {
     "message": "Toggle dark mode"
+  },
+  "playback_status_slower": {
+    "message": "Slower"
+  },
+  "playback_status_faster": {
+    "message": "Faster"
   }
 }

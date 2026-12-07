@@ -12,10 +12,20 @@
             }
             else {
                 if (queryString.code) {
-                    ajaxGet("https://support.readaloud.app/read-aloud/login?code=" + queryString.code + "&redirect_uri=" + encodeURIComponent(redirectUri))
-                        .then(JSON.parse)
+                    fetch("https://support.readaloud.app/read-aloud/login?code=" + queryString.code + "&redirect_uri=" + encodeURIComponent(redirectUri))
+                        .then(function(res) {
+                            if (res.ok) return res.json()
+                            //premium voices are no longer sold: the server refuses accounts with no credits left
+                            if (res.status == 403) throw new Error("This account has no premium voice credits. Premium voices are no longer sold.")
+                            throw new Error("Sign-in failed, server returned " + res.status)
+                        })
                         .then(function(token) {
                             location.href = queryString.state + "?token=" + token;
+                        })
+                        .catch(function(err) {
+                            if (validateReturnUrl(queryString.state)) {
+                                location.href = queryString.state + "?error=login_failed&error_description=" + encodeURIComponent(err.message);
+                            }
                         })
                 }
                 else {

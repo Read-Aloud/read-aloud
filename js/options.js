@@ -81,7 +81,7 @@
           if (voiceName == "@custom") brapi.tabs.create({url: "custom-voices.html"});
           else if (voiceName == "@languages") brapi.tabs.create({url: "languages.html"});
           else if (voiceName == "@natural") brapi.tabs.create({url: "natural-voices.html"});
-          else if (voiceName == "@premium") brapi.tabs.create({url: "premium-voices.html"});
+          else if (voiceName == "@premium") signInForPremiumVoices()
           else if (voiceName == "@piper") bgPageInvoke("managePiperVoices").catch(console.error)
           else if (voiceName == "@supertonic") bgPageInvoke("manageSupertonicVoices").catch(console.error)
           else if (voiceName == "@pockettts") bgPageInvoke("managePocketTtsVoices").catch(console.error)
@@ -106,7 +106,9 @@
 
   rxjs.combineLatest([observeSetting("voiceName"), voicesPopulatedObservable])
     .subscribe(([voiceName]) => {
-      $("#voices").val(voiceName || "")
+      //a saved voice may no longer be listed (e.g. a premium voice after credits run out)
+      const listed = voiceName && $("#voices option").filter((i, option) => option.value == voiceName).length
+      $("#voices").val(listed ? voiceName : "")
     })
 
   rxjs.combineLatest(
@@ -127,7 +129,7 @@
       const slider = createSlider($("#rate").get(0), {
           onChange(value) {
             const rate = Math.pow($("#rate").data("pow"), value)
-            updateSetting("rate" + $("#voices").val(), Number(rate.toFixed(3)))
+            savePlaybackRate(Number(rate.toFixed(3))).catch(handleError)
           }
         })
       $("#rate-edit-button")
@@ -141,10 +143,17 @@
           else if (val < .1) $(this).val(.1);
           else if (val > 10) $(this).val(10);
           else $("#rate-edit-button").hide();
-          updateSetting("rate" + $("#voices").val(), Number($(this).val()))
+          savePlaybackRate(Number($(this).val())).catch(handleError)
         });
       return slider
     })
+
+  async function savePlaybackRate(rate) {
+    const key = "rate" + $("#voices").val()
+    if (await getSetting(key) === rate) return
+    await bgPageInvoke("stop").catch(err => "OK")
+    await updateSetting(key, rate)
+  }
 
   const rateObservable = observeSetting("voiceName")
     .pipe(
@@ -294,6 +303,7 @@
       $("#test-voice").click(() => voiceTestSubject.next())
       $("#reset")
         .click(function() {
+          bgPageInvoke("stop").catch(err => "OK")
           clearSettings()
         });
     })
@@ -310,10 +320,10 @@
     .subscribe(changes => {
       showConfirmation()
       // Playback state, reader preferences, and voice discovery also write to
-      // storage. Only changes to speech settings should interrupt playback.
+      // storage. Rate edits stop playback in savePlaybackRate instead, so live
+      // player updates can persist their rate without interrupting speech.
       if (Object.keys(changes).some(key =>
-        (["voiceName", "pitch", "volume", "wordReplacements", "preferredVoices"].includes(key)
-          || key.startsWith("rate"))
+        ["voiceName", "pitch", "volume", "wordReplacements", "preferredVoices"].includes(key)
         && JSON.stringify(changes[key].oldValue) != JSON.stringify(changes[key].newValue)
       )) {
         bgPageInvoke("stop").catch(err => "OK")
@@ -427,17 +437,19 @@
         .appendTo(standard);
     });
 
-    //create the premium optgroup
-    $("<optgroup>").appendTo($("#voices"));
-    var premium = $("<optgroup>")
-      .attr("label", brapi.i18n.getMessage("options_voicegroup_premium"))
-      .appendTo($("#voices"));
-    groups.premium.forEach(function(voice) {
-      $("<option>")
-        .val(voice.voiceName)
-        .text(voice.voiceName)
-        .appendTo(premium);
-    });
+    //create the premium optgroup (listed only for signed-in users)
+    if (groups.premium.length) {
+      $("<optgroup>").appendTo($("#voices"));
+      var premium = $("<optgroup>")
+        .attr("label", brapi.i18n.getMessage("options_voicegroup_premium"))
+        .appendTo($("#voices"));
+      groups.premium.forEach(function(voice) {
+        $("<option>")
+          .val(voice.voiceName)
+          .text(voice.voiceName)
+          .appendTo(premium);
+      });
+    }
 
     //create the additional optgroup
     $("<optgroup>").appendTo($("#voices"));
@@ -452,6 +464,23 @@
       .val("@custom")
       .text(brapi.i18n.getMessage("options_enable_custom_voices"))
       .appendTo(additional)
+    //premium voices are no longer sold, and are listed only for signed-in users;
+    //users who still have credits sign in here to use them
+    if (!groups.premium.length) {
+      $("<option>")
+        .val("@premium")
+        .text(brapi.i18n.getMessage("options_enable_premium_voices"))
+        .appendTo(additional)
+    }
+  }
+
+  function signInForPremiumVoices() {
+    getAuthToken({interactive: true})
+      .catch(handleError)
+      .finally(async () => {
+        //once signed in, the voice list refreshes and shows the premium voices
+        $("#voices").val(await getSetting("voiceName") || "")
+      })
   }
 
   function canEnableGoogleNaturalVoices() {

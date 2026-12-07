@@ -161,6 +161,7 @@ const voices$ = rxjs.combineLatest({
   supertonicVoices: observeSetting("supertonicVoices"),
   pocketTtsVoices: observeSetting("pocketTtsVoices"),
   nghiTtsVoices: observeSetting("nghiTtsVoices"),
+  authToken: observeSetting("authToken"),
   ttsVoicesChanged: brapi.tts?.onVoicesChanged
     ? rxjs.fromEventPattern(h => brapi.tts.onVoicesChanged.addListener(h), h => brapi.tts.onVoicesChanged.removeListener(h))
       .pipe(rxjs.debounceTime(500), rxjs.startWith(null))
@@ -179,7 +180,7 @@ const voices$ = rxjs.combineLatest({
     settings.gcpCreds ? googleWavenetTtsEngine.getVoices() : googleWavenetTtsEngine.getFreeVoices(),
     settings.ibmCreds ? ibmWatsonTtsEngine.getVoices() : [],
     settings.azureCreds ? azureTtsEngine.getVoices() : [],
-    premiumTtsEngine.getVoices(),
+    premiumTtsEngine.getVoices(settings.authToken),
   ])),
   rxjs.map(arr => arr.flat()),
   rxjs.shareReplay(1)
@@ -914,17 +915,21 @@ function truncateRepeatedChars(text, max) {
   return result
 }
 
-function playAudioHere(urlPromise, options, playbackState$) {
+function playAudioHere(urlPromise, options, playbackState$, rate$ = rxjs.of(options.rate || 1)) {
   const audio = getSingletonAudio()
   const silenceTrack = getSilenceTrack()
   return rxjs.from(urlPromise).pipe(
     rxjs.exhaustMap(url =>
       new rxjs.Observable(observer => {
-        audio.defaultPlaybackRate = (options.rate || 1) * (options.rateAdjust || 1)
+        const rateSubscription = rate$.subscribe(rate => {
+          audio.defaultPlaybackRate = rate * (options.rateAdjust || 1)
+          audio.playbackRate = audio.defaultPlaybackRate
+        })
         audio.volume = options.volume || 1
         audio.oncanplay = () => observer.next()
         audio.onerror = () => observer.error(new Error(audio.error.message || audio.error.code))
         audio.src = url
+        return () => rateSubscription.unsubscribe()
       })
     ),
     rxjs.exhaustMap(() =>
