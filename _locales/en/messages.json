@@ -445,5 +445,11 @@
   },
   "playback_status_faster": {
     "message": "Faster"
+  },
+  "popup_search_placeholder": {
+    "message": "Search text..."
+  },
+  "popup_search_button": {
+    "message": "Search"
   }
 }
