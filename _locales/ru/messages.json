@@ -1,4 +1,109 @@
 {
+  "advanced_back_to_options": {
+    "message": "← Назад к параметрам"
+  },
+  "wr_help_order_body": {
+    "message": "Правила типа «Текст» применяются вместе за один проход, и более длинные совпадения имеют приоритет. Правила Regex применяются после них, сверху вниз. Для захваченных групп используйте в замене $$1, $$2 и т. д."
+  },
+  "wr_help_patterns_body": {
+    "message": "Попросите ИИ написать регулярное выражение JavaScript для вашей задачи, без обрамляющих косых черт и флагов. Приведите примеры текста, который нужно найти, и текста, который нужно оставить, а затем проверьте выражение на коротком отрывке."
+  },
+  "wr_help_matching_body": {
+    "message": "Текст ищет целые слова или фразы без учёта регистра. Regex (регулярное выражение) ищет по шаблону с учётом регистра. Вводите шаблоны без обрамляющих /косых черт/ и флагов."
+  },
+  "wr_example_capture": {
+    "message": "$$1 килограммов"
+  },
+  "wr_example_result": {
+    "message": "«5kg» читается как «5 килограммов»."
+  },
+  "wr_example_empty": {
+    "message": "Оставить пустым"
+  },
+  "wr_example_units": {
+    "message": "Раскрыть единицу измерения после числа"
+  },
+  "wr_example_references": {
+    "message": "Убрать ссылки вида [12]"
+  },
+  "wr_example_abbreviation": {
+    "message": "Раскрыть сокращение"
+  },
+  "wr_example_pronunciation": {
+    "message": "Изменить произношение"
+  },
+  "wr_help_examples": {
+    "message": "Примеры"
+  },
+  "wr_help_order": {
+    "message": "Порядок обработки"
+  },
+  "wr_help_patterns": {
+    "message": "Как писать шаблоны"
+  },
+  "wr_help_matching": {
+    "message": "Поиск совпадений"
+  },
+  "wr_existing_invalid": {
+    "message": "Это правило некорректно или повторяется, поэтому не применяется. Измените или удалите его."
+  },
+  "wr_remove": {
+    "message": "(пусто)"
+  },
+  "wr_delete": {
+    "message": "Удалить правило"
+  },
+  "wr_edit": {
+    "message": "Изменить правило"
+  },
+  "wr_cancel": {
+    "message": "Отмена"
+  },
+  "wr_add": {
+    "message": "Создать"
+  },
+  "wr_save": {
+    "message": "Готово"
+  },
+  "wr_required": {
+    "message": "Введите текст или шаблон для поиска."
+  },
+  "wr_invalid": {
+    "message": "Некорректное регулярное выражение. Проверьте шаблон."
+  },
+  "wr_duplicate": {
+    "message": "Правило с таким типом поиска и таким же значением «Найти» уже есть."
+  },
+  "wr_empty": {
+    "message": "Оставьте поле «Заменить на» пустым, чтобы удалить найденный текст."
+  },
+  "wr_retry": {
+    "message": "Повторить"
+  },
+  "wr_undo": {
+    "message": "Отменить"
+  },
+  "wr_deleted": {
+    "message": "Правило удалено."
+  },
+  "wr_regex": {
+    "message": "Regex"
+  },
+  "wr_text": {
+    "message": "Текст"
+  },
+  "wr_actions": {
+    "message": "Действия"
+  },
+  "wr_replace": {
+    "message": "Заменить на"
+  },
+  "wr_find": {
+    "message": "Найти"
+  },
+  "wr_type": {
+    "message": "Тип поиска"
+  },
   "extension_name": {
     "message": "Read Aloud: Преобразование текста в речь"
   },
@@ -43,6 +148,12 @@
   },
   "options_enable_pockettts_voices": {
     "message": "Установить голоса Pocket TTS..."
+  },
+  "options_enable_natural_voices": {
+    "message": "Включить голоса Google Natural..."
+  },
+  "options_enable_nghitts_voices": {
+    "message": "Установить голоса NghiTTS..."
   },
   "options_rate_label": {
     "message": "Скорость"
@@ -146,6 +257,65 @@
   "options_audio_playback_embedded": {
     "message": "На странице"
   },
+  "advanced_word_replacements_help": {
+    "message": "Как пользоваться заменой слов"
+  },
+  "advanced_word_replacements_error_regex": {
+    "message": "Строка $LINE$: некорректное регулярное выражение",
+    "placeholders": {
+      "line": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "advanced_word_replacements_title": {
+    "message": "Замена слов"
+  },
+  "advanced_word_replacements_saving": {
+    "message": "Сохранение…"
+  },
+  "advanced_word_replacements_saved": {
+    "message": "Сохранено"
+  },
+  "advanced_word_replacements_save_failed": {
+    "message": "Не удалось сохранить"
+  },
+  "advanced_word_replacements_error_separator": {
+    "message": "Строка $LINE$: нет знака «=»",
+    "placeholders": {
+      "line": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "advanced_word_replacements_error_missing_word": {
+    "message": "Строка $LINE$: добавьте слово перед «=»",
+    "placeholders": {
+      "line": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "advanced_word_replacements_error_duplicate": {
+    "message": "Строка $LINE$: «$WORD$» уже заменяется в строке $FIRST_LINE$",
+    "placeholders": {
+      "line": {
+        "content": "$1",
+        "example": "5"
+      },
+      "word": {
+        "content": "$2",
+        "example": "GIF"
+      },
+      "first_line": {
+        "content": "$3",
+        "example": "2"
+      }
+    }
+  },
   "options_hotkeys_link": {
     "message": "Изменить сочетания клавиш"
   },
@@ -166,6 +336,9 @@
   },
   "options_logout_button": {
     "message": "Выйти"
+  },
+  "options_enable_premium_voices": {
+    "message": "Включить премиум-голоса (оставшиеся кредиты)..."
   },
   "player_tab_explanation": {
     "message": "Функция «Чтение вслух» использует эту вкладку для воспроизведения звука. Эта вкладка автоматически закроется через 5 минут бездействия."
