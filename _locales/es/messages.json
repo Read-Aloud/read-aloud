@@ -1,4 +1,109 @@
 {
+  "advanced_back_to_options": {
+    "message": "← Volver a la configuración"
+  },
+  "wr_help_order_body": {
+    "message": "Las reglas de texto se aplican juntas en una sola pasada y dan prioridad a las coincidencias más largas. Las reglas Regex se aplican después, de arriba abajo. Use $$1, $$2, etc. en los reemplazos Regex para los grupos capturados."
+  },
+  "wr_help_patterns_body": {
+    "message": "Pida a una IA un patrón de expresión regular de JavaScript para su caso, sin barras ni indicadores alrededor. Dé ejemplos del texto que debe encontrar y del que debe conservar, y pruébelo en un fragmento corto."
+  },
+  "wr_help_matching_body": {
+    "message": "Texto busca palabras o frases completas sin distinguir mayúsculas y minúsculas. Regex busca patrones y distingue mayúsculas y minúsculas. Escriba los patrones sin /barras/ ni indicadores alrededor."
+  },
+  "wr_example_capture": {
+    "message": "$$1 kilogramos"
+  },
+  "wr_example_result": {
+    "message": "Lee «5kg» como «5 kilogramos»."
+  },
+  "wr_example_empty": {
+    "message": "Dejar vacío"
+  },
+  "wr_example_units": {
+    "message": "Expandir una unidad tras un número"
+  },
+  "wr_example_references": {
+    "message": "Quitar referencias como [12]"
+  },
+  "wr_example_abbreviation": {
+    "message": "Expandir una abreviatura"
+  },
+  "wr_example_pronunciation": {
+    "message": "Cambiar la pronunciación"
+  },
+  "wr_help_examples": {
+    "message": "Ejemplos"
+  },
+  "wr_help_order": {
+    "message": "Orden de aplicación"
+  },
+  "wr_help_patterns": {
+    "message": "Cómo escribir patrones"
+  },
+  "wr_help_matching": {
+    "message": "Coincidencias"
+  },
+  "wr_existing_invalid": {
+    "message": "Esta regla no es válida o está repetida, así que se ignora. Edítela o elimínela."
+  },
+  "wr_remove": {
+    "message": "(vacío)"
+  },
+  "wr_delete": {
+    "message": "Eliminar regla"
+  },
+  "wr_edit": {
+    "message": "Editar regla"
+  },
+  "wr_cancel": {
+    "message": "Volver"
+  },
+  "wr_add": {
+    "message": "Añadir"
+  },
+  "wr_save": {
+    "message": "Listo"
+  },
+  "wr_required": {
+    "message": "Escriba un texto o un patrón para buscar."
+  },
+  "wr_invalid": {
+    "message": "Expresión regular no válida. Revise el patrón."
+  },
+  "wr_duplicate": {
+    "message": "Ya existe una regla con este tipo y esta búsqueda."
+  },
+  "wr_empty": {
+    "message": "Deje «Reemplazar por» vacío para quitar el texto encontrado."
+  },
+  "wr_retry": {
+    "message": "Reintentar"
+  },
+  "wr_undo": {
+    "message": "Deshacer"
+  },
+  "wr_deleted": {
+    "message": "Regla eliminada."
+  },
+  "wr_regex": {
+    "message": "Regex"
+  },
+  "wr_text": {
+    "message": "Texto"
+  },
+  "wr_actions": {
+    "message": "Acciones"
+  },
+  "wr_replace": {
+    "message": "Reemplazar por"
+  },
+  "wr_find": {
+    "message": "Buscar"
+  },
+  "wr_type": {
+    "message": "Tipo"
+  },
   "extension_name": {
     "message": "Read Aloud: Texto A Voz"
   },
@@ -43,6 +148,12 @@
   },
   "options_enable_pockettts_voices": {
     "message": "Instalar voces Pocket TTS..."
+  },
+  "options_enable_natural_voices": {
+    "message": "Activar voces Google Natural..."
+  },
+  "options_enable_nghitts_voices": {
+    "message": "Instalar voces NghiTTS..."
   },
   "options_rate_label": {
     "message": "Velocidad"
@@ -146,6 +257,21 @@
   "options_audio_playback_embedded": {
     "message": "En pagina"
   },
+  "advanced_word_replacements_help": {
+    "message": "Cómo usar los reemplazos de palabras"
+  },
+  "advanced_word_replacements_title": {
+    "message": "Reemplazos de palabras"
+  },
+  "advanced_word_replacements_saving": {
+    "message": "Guardando…"
+  },
+  "advanced_word_replacements_saved": {
+    "message": "Guardado"
+  },
+  "advanced_word_replacements_save_failed": {
+    "message": "No se pudo guardar"
+  },
   "options_hotkeys_link": {
     "message": "Editar teclas de acceso directo"
   },
@@ -166,6 +292,9 @@
   },
   "options_logout_button": {
     "message": "Cerrar sesión"
+  },
+  "options_enable_premium_voices": {
+    "message": "Activar voces premium (créditos restantes)..."
   },
   "player_tab_explanation": {
     "message": "Leer en voz alta utiliza esta pestaña para la reproducción de audio. Esta pestaña se cerrará automáticamente después de 5 minutos sin actividad."

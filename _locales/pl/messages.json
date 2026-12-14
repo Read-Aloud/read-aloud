@@ -1,4 +1,109 @@
 {
+  "advanced_back_to_options": {
+    "message": "← Wróć do opcji"
+  },
+  "wr_help_order_body": {
+    "message": "Reguły tekstowe są stosowane razem w jednym przebiegu, a dłuższe dopasowania mają pierwszeństwo. Reguły Regex są stosowane potem, od góry do dołu. W zamianach Regex używaj $$1, $$2 itd. dla przechwyconych grup."
+  },
+  "wr_help_patterns_body": {
+    "message": "Poproś AI o wyrażenie regularne JavaScript do swojego zadania, bez otaczających ukośników i flag. Podaj przykłady tekstu do znalezienia i tekstu do zachowania, a potem wypróbuj je na krótkim fragmencie."
+  },
+  "wr_help_matching_body": {
+    "message": "Tekst wyszukuje całe słowa lub frazy bez rozróżniania wielkości liter. Regex wyszukuje wzorce i rozróżnia wielkość liter. Wpisuj wzorce bez otaczających /ukośników/ i flag."
+  },
+  "wr_example_capture": {
+    "message": "$$1 kilogramów"
+  },
+  "wr_example_result": {
+    "message": "Czyta „5kg” jako „5 kilogramów”."
+  },
+  "wr_example_empty": {
+    "message": "Zostaw puste"
+  },
+  "wr_example_units": {
+    "message": "Rozwiń jednostkę po liczbie"
+  },
+  "wr_example_references": {
+    "message": "Usuń przypisy typu [12]"
+  },
+  "wr_example_abbreviation": {
+    "message": "Rozwiń skrót"
+  },
+  "wr_example_pronunciation": {
+    "message": "Zmień wymowę"
+  },
+  "wr_help_examples": {
+    "message": "Przykłady"
+  },
+  "wr_help_order": {
+    "message": "Kolejność"
+  },
+  "wr_help_patterns": {
+    "message": "Pisanie wzorców"
+  },
+  "wr_help_matching": {
+    "message": "Dopasowanie"
+  },
+  "wr_existing_invalid": {
+    "message": "Ta reguła jest nieprawidłowa lub powtórzona, więc jest pomijana. Edytuj ją lub usuń."
+  },
+  "wr_remove": {
+    "message": "(puste)"
+  },
+  "wr_delete": {
+    "message": "Usuń regułę"
+  },
+  "wr_edit": {
+    "message": "Edytuj regułę"
+  },
+  "wr_cancel": {
+    "message": "Anuluj"
+  },
+  "wr_add": {
+    "message": "Dodaj"
+  },
+  "wr_save": {
+    "message": "Gotowe"
+  },
+  "wr_required": {
+    "message": "Wpisz tekst lub wzorzec do znalezienia."
+  },
+  "wr_invalid": {
+    "message": "Nieprawidłowe wyrażenie regularne. Sprawdź wzorzec."
+  },
+  "wr_duplicate": {
+    "message": "Reguła z tym typem i tym wyszukiwaniem już istnieje."
+  },
+  "wr_empty": {
+    "message": "Zostaw pole „Zamień na” puste, aby usunąć znaleziony tekst."
+  },
+  "wr_retry": {
+    "message": "Ponów"
+  },
+  "wr_undo": {
+    "message": "Cofnij"
+  },
+  "wr_deleted": {
+    "message": "Reguła usunięta."
+  },
+  "wr_regex": {
+    "message": "Regex"
+  },
+  "wr_text": {
+    "message": "Tekst"
+  },
+  "wr_actions": {
+    "message": "Akcje"
+  },
+  "wr_replace": {
+    "message": "Zamień na"
+  },
+  "wr_find": {
+    "message": "Znajdź"
+  },
+  "wr_type": {
+    "message": "Typ"
+  },
   "extension_name": {
     "message": "Read Aloud: Czytnik tekstu na mowę"
   },
@@ -43,6 +148,12 @@
   },
   "options_enable_pockettts_voices": {
     "message": "Zainstaluj głosy Pocket TTS..."
+  },
+  "options_enable_natural_voices": {
+    "message": "Włącz głosy Google Natural..."
+  },
+  "options_enable_nghitts_voices": {
+    "message": "Zainstaluj głosy NghiTTS..."
   },
   "options_rate_label": {
     "message": "Prędkość"
@@ -146,6 +257,21 @@
   "options_audio_playback_embedded": {
     "message": "Na stronie"
   },
+  "advanced_word_replacements_help": {
+    "message": "Jak używać zamiany słów"
+  },
+  "advanced_word_replacements_title": {
+    "message": "Zamiana słów"
+  },
+  "advanced_word_replacements_saving": {
+    "message": "Zapisywanie…"
+  },
+  "advanced_word_replacements_saved": {
+    "message": "Zapisano"
+  },
+  "advanced_word_replacements_save_failed": {
+    "message": "Nie udało się zapisać"
+  },
   "options_hotkeys_link": {
     "message": "Edytuj skróty klawiaturowe"
   },
@@ -166,6 +292,9 @@
   },
   "options_logout_button": {
     "message": "Wyloguj"
+  },
+  "options_enable_premium_voices": {
+    "message": "Włącz głosy premium (pozostałe kredyty)..."
   },
   "player_tab_explanation": {
     "message": "Read Aloud używa tej karty do odtwarzania dźwięku. Ta karta zostanie automatycznie zamknięta po 5 minutach braku aktywności."

@@ -1,4 +1,109 @@
 {
+  "advanced_back_to_options": {
+    "message": "← 返回選項"
+  },
+  "wr_help_order_body": {
+    "message": "文字規則會在一次處理中一起套用，較長的相符項目優先。規則運算式規則隨後由上而下套用。在規則運算式取代中用 $$1、$$2 等引用擷取的群組。"
+  },
+  "wr_help_patterns_body": {
+    "message": "請 AI 為你的需求寫一個 JavaScript 規則運算式，不要加上兩側的斜線或旗標。提供要比對的文字和要保留的文字範例，然後在一小段文字上試試看。"
+  },
+  "wr_help_matching_body": {
+    "message": "文字會比對完整的字詞或片語，不分大小寫。規則運算式會比對模式，區分大小寫。輸入模式時不要加上兩側的 /斜線/ 或旗標。"
+  },
+  "wr_example_capture": {
+    "message": "$$1 公斤"
+  },
+  "wr_example_result": {
+    "message": "把「5kg」讀作「5 公斤」。"
+  },
+  "wr_example_empty": {
+    "message": "留白"
+  },
+  "wr_example_units": {
+    "message": "展開數字後的單位"
+  },
+  "wr_example_references": {
+    "message": "移除 [12] 這類參照"
+  },
+  "wr_example_abbreviation": {
+    "message": "展開縮寫"
+  },
+  "wr_example_pronunciation": {
+    "message": "變更讀音"
+  },
+  "wr_help_examples": {
+    "message": "範例"
+  },
+  "wr_help_order": {
+    "message": "處理順序"
+  },
+  "wr_help_patterns": {
+    "message": "撰寫模式"
+  },
+  "wr_help_matching": {
+    "message": "比對方式"
+  },
+  "wr_existing_invalid": {
+    "message": "此規則無效或重複，因此不會套用。請編輯或刪除它。"
+  },
+  "wr_remove": {
+    "message": "(空白)"
+  },
+  "wr_delete": {
+    "message": "刪除規則"
+  },
+  "wr_edit": {
+    "message": "編輯規則"
+  },
+  "wr_cancel": {
+    "message": "取消"
+  },
+  "wr_add": {
+    "message": "新增"
+  },
+  "wr_save": {
+    "message": "儲存"
+  },
+  "wr_required": {
+    "message": "請輸入要尋找的文字或模式。"
+  },
+  "wr_invalid": {
+    "message": "規則運算式無效。請檢查模式。"
+  },
+  "wr_duplicate": {
+    "message": "已有相同比對類型和搜尋內容的規則。"
+  },
+  "wr_empty": {
+    "message": "將「取代為」留白即可刪除相符的文字。"
+  },
+  "wr_retry": {
+    "message": "重試"
+  },
+  "wr_undo": {
+    "message": "復原"
+  },
+  "wr_deleted": {
+    "message": "規則已刪除。"
+  },
+  "wr_regex": {
+    "message": "Regex"
+  },
+  "wr_text": {
+    "message": "文字"
+  },
+  "wr_actions": {
+    "message": "動作"
+  },
+  "wr_replace": {
+    "message": "取代為"
+  },
+  "wr_find": {
+    "message": "尋找"
+  },
+  "wr_type": {
+    "message": "比對類型"
+  },
   "extension_name": {
     "message": "Read Aloud: 文字語音朗讀助理"
   },
@@ -43,6 +148,12 @@
   },
   "options_enable_pockettts_voices": {
     "message": "安裝Pocket TTS語音..."
+  },
+  "options_enable_natural_voices": {
+    "message": "啟用 Google Natural 語音..."
+  },
+  "options_enable_nghitts_voices": {
+    "message": "安裝 NghiTTS 語音..."
   },
   "options_rate_label": {
     "message": "朗讀速度"
@@ -146,6 +257,21 @@
   "options_audio_playback_embedded": {
     "message": "在頁面中"
   },
+  "advanced_word_replacements_help": {
+    "message": "如何使用字詞取代"
+  },
+  "advanced_word_replacements_title": {
+    "message": "字詞取代"
+  },
+  "advanced_word_replacements_saving": {
+    "message": "正在儲存…"
+  },
+  "advanced_word_replacements_saved": {
+    "message": "已儲存"
+  },
+  "advanced_word_replacements_save_failed": {
+    "message": "無法儲存"
+  },
   "options_hotkeys_link": {
     "message": "編輯快捷鍵"
   },
@@ -166,6 +292,9 @@
   },
   "options_logout_button": {
     "message": "登出"
+  },
+  "options_enable_premium_voices": {
+    "message": "啟用高級語音（剩餘點數）..."
   },
   "player_tab_explanation": {
     "message": "大聲朗讀使用此選項卡進行音頻播放。此選項卡將在 5 分鐘無活動後自動關閉。"

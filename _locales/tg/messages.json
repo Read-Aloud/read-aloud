@@ -1,4 +1,109 @@
 {
+  "advanced_back_to_options": {
+    "message": "← Бозгашт ба имконот"
+  },
+  "wr_help_order_body": {
+    "message": "Қоидаҳои матнӣ якҷоя дар як гузариш истифода мешаванд ва мувофиқатҳои дарозтар бартарӣ доранд. Қоидаҳои Regex баъд аз онҳо, аз боло ба поён истифода мешаванд. Барои гурӯҳҳои гирифташуда дар ивазкунии Regex $$1, $$2 ва ғайраро истифода баред."
+  },
+  "wr_help_patterns_body": {
+    "message": "Аз зеҳни сунъӣ хоҳиш кунед, ки барои кори шумо ифодаи муқаррарии JavaScript нависад, бе хатҳои моил ва байрақчаҳо дар атроф. Мисолҳои матне, ки бояд ёфт шавад, ва матне, ки бояд боқӣ монад, диҳед ва онро дар порчаи кӯтоҳ санҷед."
+  },
+  "wr_help_matching_body": {
+    "message": "Матн калимаҳо ё ибораҳои пурраро бе фарқ кардани ҳарфҳои калону хурд меёбад. Regex қолибҳоро меёбад ва ҳарфҳои калону хурдро фарқ мекунад. Қолибҳоро бе /хатҳои моил/ ва байрақчаҳо ворид кунед."
+  },
+  "wr_example_capture": {
+    "message": "$$1 килограмм"
+  },
+  "wr_example_result": {
+    "message": "«5kg»-ро ҳамчун «5 килограмм» мехонад."
+  },
+  "wr_example_empty": {
+    "message": "Холӣ гузоред"
+  },
+  "wr_example_units": {
+    "message": "Воҳиди баъд аз рақамро пурра хондан"
+  },
+  "wr_example_references": {
+    "message": "Ҳаволаҳои монанди [12]-ро нест кардан"
+  },
+  "wr_example_abbreviation": {
+    "message": "Ихтисораро пурра хондан"
+  },
+  "wr_example_pronunciation": {
+    "message": "Талаффузро иваз кардан"
+  },
+  "wr_help_examples": {
+    "message": "Мисолҳо"
+  },
+  "wr_help_order": {
+    "message": "Тартиби коркард"
+  },
+  "wr_help_patterns": {
+    "message": "Навиштани қолибҳо"
+  },
+  "wr_help_matching": {
+    "message": "Мувофиқат"
+  },
+  "wr_existing_invalid": {
+    "message": "Ин қоида нодуруст ё такрорӣ аст, бинобар ин истифода намешавад. Онро таҳрир ё нест кунед."
+  },
+  "wr_remove": {
+    "message": "(холӣ)"
+  },
+  "wr_delete": {
+    "message": "Нест кардани қоида"
+  },
+  "wr_edit": {
+    "message": "Таҳрири қоида"
+  },
+  "wr_cancel": {
+    "message": "Бекор"
+  },
+  "wr_add": {
+    "message": "Илова"
+  },
+  "wr_save": {
+    "message": "Захира"
+  },
+  "wr_required": {
+    "message": "Матн ё қолиби ҷустуҷӯро ворид кунед."
+  },
+  "wr_invalid": {
+    "message": "Ифодаи муқаррарӣ нодуруст аст. Қолибро санҷед."
+  },
+  "wr_duplicate": {
+    "message": "Қоида бо ҳамин навъ ва ҳамин ҷустуҷӯ аллакай вуҷуд дорад."
+  },
+  "wr_empty": {
+    "message": "Барои нест кардани матни ёфтшуда «Иваз ба»-ро холӣ гузоред."
+  },
+  "wr_retry": {
+    "message": "Аз нав"
+  },
+  "wr_undo": {
+    "message": "Бекор кардан"
+  },
+  "wr_deleted": {
+    "message": "Қоида нест карда шуд."
+  },
+  "wr_regex": {
+    "message": "Regex"
+  },
+  "wr_text": {
+    "message": "Матн"
+  },
+  "wr_actions": {
+    "message": "Амалҳо"
+  },
+  "wr_replace": {
+    "message": "Иваз ба"
+  },
+  "wr_find": {
+    "message": "Ҷустуҷӯ"
+  },
+  "wr_type": {
+    "message": "Навъ"
+  },
   "extension_name": {
     "message": "Барномаи «Баланд хонед»: Табдили матн ба нутқ"
   },
@@ -43,6 +148,12 @@
   },
   "options_enable_pockettts_voices": {
     "message": "Насб кардани овозҳои Pocket TTS..."
+  },
+  "options_enable_natural_voices": {
+    "message": "Фаъол кардани овозҳои Google Natural..."
+  },
+  "options_enable_nghitts_voices": {
+    "message": "Насб кардани овозҳои NghiTTS..."
   },
   "options_rate_label": {
     "message": "Суръат"
@@ -146,6 +257,21 @@
   "options_audio_playback_embedded": {
     "message": "Дар ҳудуди саҳифа"
   },
+  "advanced_word_replacements_help": {
+    "message": "Чӣ тавр ивазкунии калимаҳоро истифода бурдан"
+  },
+  "advanced_word_replacements_title": {
+    "message": "Ивазкунии калимаҳо"
+  },
+  "advanced_word_replacements_saving": {
+    "message": "Захира шуда истодааст…"
+  },
+  "advanced_word_replacements_saved": {
+    "message": "Захира шуд"
+  },
+  "advanced_word_replacements_save_failed": {
+    "message": "Захира нашуд"
+  },
   "options_hotkeys_link": {
     "message": "Таҳрир кардани тугмаи миёнбур"
   },
@@ -166,6 +292,9 @@
   },
   "options_logout_button": {
     "message": "Баромад"
+  },
+  "options_enable_premium_voices": {
+    "message": "Фаъол кардани овозҳои премиум (кредитҳои боқимонда)..."
   },
   "player_tab_explanation": {
     "message": "Барномаи «Баланд хонед» барои пахши аудиоӣ аз ин варақа истифода мебарад. Ҳангоми бефаъолиятӣ ин варақа пас аз 5 дақиқа ба таври худкор пӯшида мешавад."

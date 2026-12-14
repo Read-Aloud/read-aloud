@@ -1,4 +1,109 @@
 {
+  "advanced_back_to_options": {
+    "message": "← Tilbake til innstillinger"
+  },
+  "wr_help_order_body": {
+    "message": "Tekstregler brukes samlet i én gjennomgang, og lengre treff går foran. Regex-regler brukes etterpå, ovenfra og ned. Bruk $$1, $$2 osv. i Regex-erstatninger for fangede grupper."
+  },
+  "wr_help_patterns_body": {
+    "message": "Be en KI om et JavaScript-regex-mønster for ditt behov, uten skråstreker eller flagg rundt. Gi eksempler på tekst som skal finnes, og tekst som skal beholdes, og test det deretter på et kort utdrag."
+  },
+  "wr_help_matching_body": {
+    "message": "Tekst finner hele ord eller fraser uten å skille mellom store og små bokstaver. Regex finner mønstre og skiller mellom store og små bokstaver. Skriv mønstre uten /skråstreker/ eller flagg rundt."
+  },
+  "wr_example_capture": {
+    "message": "$$1 kilogram"
+  },
+  "wr_example_result": {
+    "message": "Leser «5kg» som «5 kilogram»."
+  },
+  "wr_example_empty": {
+    "message": "La stå tomt"
+  },
+  "wr_example_units": {
+    "message": "Skriv ut en enhet etter et tall"
+  },
+  "wr_example_references": {
+    "message": "Fjern henvisninger som [12]"
+  },
+  "wr_example_abbreviation": {
+    "message": "Skriv ut en forkortelse"
+  },
+  "wr_example_pronunciation": {
+    "message": "Endre uttalen"
+  },
+  "wr_help_examples": {
+    "message": "Eksempler"
+  },
+  "wr_help_order": {
+    "message": "Rekkefølge"
+  },
+  "wr_help_patterns": {
+    "message": "Skrive mønstre"
+  },
+  "wr_help_matching": {
+    "message": "Treff"
+  },
+  "wr_existing_invalid": {
+    "message": "Denne regelen er ugyldig eller finnes fra før og blir ignorert. Rediger eller slett den."
+  },
+  "wr_remove": {
+    "message": "(tom)"
+  },
+  "wr_delete": {
+    "message": "Slett regel"
+  },
+  "wr_edit": {
+    "message": "Rediger regel"
+  },
+  "wr_cancel": {
+    "message": "Avbryt"
+  },
+  "wr_add": {
+    "message": "Legg til"
+  },
+  "wr_save": {
+    "message": "Lagre"
+  },
+  "wr_required": {
+    "message": "Skriv inn tekst eller et mønster som skal finnes."
+  },
+  "wr_invalid": {
+    "message": "Ugyldig regulært uttrykk. Kontroller mønsteret."
+  },
+  "wr_duplicate": {
+    "message": "Det finnes allerede en regel med denne typen og dette søket."
+  },
+  "wr_empty": {
+    "message": "La «Erstatt med» stå tomt for å fjerne teksten som blir funnet."
+  },
+  "wr_retry": {
+    "message": "Prøv igjen"
+  },
+  "wr_undo": {
+    "message": "Angre"
+  },
+  "wr_deleted": {
+    "message": "Regelen er slettet."
+  },
+  "wr_regex": {
+    "message": "Regex"
+  },
+  "wr_text": {
+    "message": "Tekst"
+  },
+  "wr_actions": {
+    "message": "Handlinger"
+  },
+  "wr_replace": {
+    "message": "Erstatt med"
+  },
+  "wr_find": {
+    "message": "Finn"
+  },
+  "wr_type": {
+    "message": "Type"
+  },
   "extension_name": {
     "message": "Read Aloud: Tekst til tale-oppleser"
   },
@@ -43,6 +148,12 @@
   },
   "options_enable_pockettts_voices": {
     "message": "Installer Pocket-TTS-stemmer..."
+  },
+  "options_enable_natural_voices": {
+    "message": "Aktiver Google Natural-stemmer..."
+  },
+  "options_enable_nghitts_voices": {
+    "message": "Installer NghiTTS-stemmer..."
   },
   "options_rate_label": {
     "message": "Hastighet"
@@ -146,6 +257,21 @@
   "options_audio_playback_embedded": {
     "message": "På siden"
   },
+  "advanced_word_replacements_help": {
+    "message": "Slik bruker du ordutskifting"
+  },
+  "advanced_word_replacements_title": {
+    "message": "Ordutskifting"
+  },
+  "advanced_word_replacements_saving": {
+    "message": "Lagrer…"
+  },
+  "advanced_word_replacements_saved": {
+    "message": "Lagret"
+  },
+  "advanced_word_replacements_save_failed": {
+    "message": "Kunne ikke lagre"
+  },
   "options_hotkeys_link": {
     "message": "Rediger hurtigtaster"
   },
@@ -166,6 +292,9 @@
   },
   "options_logout_button": {
     "message": "Logg ut"
+  },
+  "options_enable_premium_voices": {
+    "message": "Aktiver premium-stemmer (gjenværende kreditter)..."
   },
   "player_tab_explanation": {
     "message": "Read Aloud bruker denne fanen for lydavspilling. Denne fanen lukkes automatisk etter 5 minutters inaktivitet."

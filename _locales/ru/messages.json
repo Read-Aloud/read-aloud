@@ -260,15 +260,6 @@
   "advanced_word_replacements_help": {
     "message": "Как пользоваться заменой слов"
   },
-  "advanced_word_replacements_error_regex": {
-    "message": "Строка $LINE$: некорректное регулярное выражение",
-    "placeholders": {
-      "line": {
-        "content": "$1",
-        "example": "3"
-      }
-    }
-  },
   "advanced_word_replacements_title": {
     "message": "Замена слов"
   },
@@ -280,41 +271,6 @@
   },
   "advanced_word_replacements_save_failed": {
     "message": "Не удалось сохранить"
-  },
-  "advanced_word_replacements_error_separator": {
-    "message": "Строка $LINE$: нет знака «=»",
-    "placeholders": {
-      "line": {
-        "content": "$1",
-        "example": "3"
-      }
-    }
-  },
-  "advanced_word_replacements_error_missing_word": {
-    "message": "Строка $LINE$: добавьте слово перед «=»",
-    "placeholders": {
-      "line": {
-        "content": "$1",
-        "example": "3"
-      }
-    }
-  },
-  "advanced_word_replacements_error_duplicate": {
-    "message": "Строка $LINE$: «$WORD$» уже заменяется в строке $FIRST_LINE$",
-    "placeholders": {
-      "line": {
-        "content": "$1",
-        "example": "5"
-      },
-      "word": {
-        "content": "$2",
-        "example": "GIF"
-      },
-      "first_line": {
-        "content": "$3",
-        "example": "2"
-      }
-    }
   },
   "options_hotkeys_link": {
     "message": "Изменить сочетания клавиш"

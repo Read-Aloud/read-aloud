@@ -1,4 +1,109 @@
 {
+  "advanced_back_to_options": {
+    "message": "← Quay lại Tùy chọn"
+  },
+  "wr_help_order_body": {
+    "message": "Các quy tắc văn bản được áp dụng cùng nhau trong một lượt, ưu tiên các kết quả khớp dài hơn. Các quy tắc Regex được áp dụng sau đó, từ trên xuống dưới. Dùng $$1, $$2, v.v. trong phần thay thế Regex cho các nhóm đã bắt."
+  },
+  "wr_help_patterns_body": {
+    "message": "Hãy nhờ AI viết một biểu thức chính quy JavaScript cho nhu cầu của bạn, không có dấu gạch chéo hay cờ bao quanh. Đưa ra ví dụ về văn bản cần khớp và văn bản cần giữ lại, rồi thử trên một đoạn ngắn."
+  },
+  "wr_help_matching_body": {
+    "message": "Văn bản khớp nguyên từ hoặc cụm từ, không phân biệt chữ hoa chữ thường. Regex khớp theo mẫu và có phân biệt chữ hoa chữ thường. Nhập mẫu không có /dấu gạch chéo/ hay cờ bao quanh."
+  },
+  "wr_example_capture": {
+    "message": "$$1 ki-lô-gam"
+  },
+  "wr_example_result": {
+    "message": "Đọc “5kg” thành “5 ki-lô-gam”."
+  },
+  "wr_example_empty": {
+    "message": "Để trống"
+  },
+  "wr_example_units": {
+    "message": "Đọc đầy đủ đơn vị sau số"
+  },
+  "wr_example_references": {
+    "message": "Bỏ các chú thích như [12]"
+  },
+  "wr_example_abbreviation": {
+    "message": "Đọc đầy đủ chữ viết tắt"
+  },
+  "wr_example_pronunciation": {
+    "message": "Đổi cách phát âm"
+  },
+  "wr_help_examples": {
+    "message": "Ví dụ"
+  },
+  "wr_help_order": {
+    "message": "Thứ tự xử lý"
+  },
+  "wr_help_patterns": {
+    "message": "Cách viết mẫu"
+  },
+  "wr_help_matching": {
+    "message": "Cách khớp"
+  },
+  "wr_existing_invalid": {
+    "message": "Quy tắc này không hợp lệ hoặc bị trùng nên không được áp dụng. Hãy sửa hoặc xóa nó."
+  },
+  "wr_remove": {
+    "message": "(trống)"
+  },
+  "wr_delete": {
+    "message": "Xóa quy tắc"
+  },
+  "wr_edit": {
+    "message": "Sửa quy tắc"
+  },
+  "wr_cancel": {
+    "message": "Hủy"
+  },
+  "wr_add": {
+    "message": "Thêm"
+  },
+  "wr_save": {
+    "message": "Lưu"
+  },
+  "wr_required": {
+    "message": "Nhập văn bản hoặc mẫu cần tìm."
+  },
+  "wr_invalid": {
+    "message": "Biểu thức chính quy không hợp lệ. Hãy kiểm tra mẫu."
+  },
+  "wr_duplicate": {
+    "message": "Đã có quy tắc với cùng kiểu khớp và nội dung tìm này."
+  },
+  "wr_empty": {
+    "message": "Để trống ô “Thay bằng” để xóa văn bản khớp."
+  },
+  "wr_retry": {
+    "message": "Thử lại"
+  },
+  "wr_undo": {
+    "message": "Hoàn tác"
+  },
+  "wr_deleted": {
+    "message": "Đã xóa quy tắc."
+  },
+  "wr_regex": {
+    "message": "Regex"
+  },
+  "wr_text": {
+    "message": "Văn bản"
+  },
+  "wr_actions": {
+    "message": "Thao tác"
+  },
+  "wr_replace": {
+    "message": "Thay bằng"
+  },
+  "wr_find": {
+    "message": "Tìm"
+  },
+  "wr_type": {
+    "message": "Kiểu khớp"
+  },
   "extension_name": {
     "message": "Đọc Cho Tôi Nghe"
   },
@@ -43,6 +148,9 @@
   },
   "options_enable_pockettts_voices": {
     "message": "Cài đặt giọng Pocket TTS..."
+  },
+  "options_enable_natural_voices": {
+    "message": "Bật giọng Google Natural..."
   },
   "options_enable_nghitts_voices": {
     "message": "Cài đặt giọng NghiTTS..."
@@ -149,6 +257,21 @@
   "options_audio_playback_embedded": {
     "message": "trong trang"
   },
+  "advanced_word_replacements_help": {
+    "message": "Cách dùng thay thế từ"
+  },
+  "advanced_word_replacements_title": {
+    "message": "Thay thế từ"
+  },
+  "advanced_word_replacements_saving": {
+    "message": "Đang lưu…"
+  },
+  "advanced_word_replacements_saved": {
+    "message": "Đã lưu"
+  },
+  "advanced_word_replacements_save_failed": {
+    "message": "Không lưu được"
+  },
   "options_hotkeys_link": {
     "message": "Chỉnh sửa phím tắt"
   },
@@ -169,6 +292,9 @@
   },
   "options_logout_button": {
     "message": "Đăng xuất"
+  },
+  "options_enable_premium_voices": {
+    "message": "Bật giọng chất lượng cao (tín dụng còn lại)..."
   },
   "player_tab_explanation": {
     "message": "Đọc to sử dụng tab này để phát lại âm thanh. Tab này sẽ tự động đóng sau 5 phút không hoạt động."

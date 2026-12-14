@@ -1,4 +1,109 @@
 {
+  "advanced_back_to_options": {
+    "message": "← Terug naar opties"
+  },
+  "wr_help_order_body": {
+    "message": "Tekstregels worden samen in één keer toegepast, waarbij langere overeenkomsten voorgaan. Regex-regels worden daarna toegepast, van boven naar beneden. Gebruik $$1, $$2 enz. in Regex-vervangingen voor vastgelegde groepen."
+  },
+  "wr_help_patterns_body": {
+    "message": "Vraag een AI om een JavaScript-regex-patroon voor jouw situatie, zonder schuine strepen of vlaggen eromheen. Geef voorbeelden van tekst die moet worden gevonden en tekst die moet blijven, en test het daarna op een kort fragment."
+  },
+  "wr_help_matching_body": {
+    "message": "Tekst vindt hele woorden of zinsdelen, zonder op hoofdletters te letten. Regex vindt patronen en let wel op hoofdletters. Voer patronen in zonder /schuine strepen/ of vlaggen eromheen."
+  },
+  "wr_example_capture": {
+    "message": "$$1 kilogram"
+  },
+  "wr_example_result": {
+    "message": "Leest ‘5kg’ als ‘5 kilogram’."
+  },
+  "wr_example_empty": {
+    "message": "Leeg laten"
+  },
+  "wr_example_units": {
+    "message": "Eenheid na een getal uitschrijven"
+  },
+  "wr_example_references": {
+    "message": "Verwijzingen zoals [12] verwijderen"
+  },
+  "wr_example_abbreviation": {
+    "message": "Afkorting uitschrijven"
+  },
+  "wr_example_pronunciation": {
+    "message": "Uitspraak aanpassen"
+  },
+  "wr_help_examples": {
+    "message": "Voorbeelden"
+  },
+  "wr_help_order": {
+    "message": "Volgorde"
+  },
+  "wr_help_patterns": {
+    "message": "Patronen schrijven"
+  },
+  "wr_help_matching": {
+    "message": "Overeenkomsten"
+  },
+  "wr_existing_invalid": {
+    "message": "Deze regel is ongeldig of dubbel en wordt genegeerd. Bewerk of verwijder hem."
+  },
+  "wr_remove": {
+    "message": "(leeg)"
+  },
+  "wr_delete": {
+    "message": "Regel verwijderen"
+  },
+  "wr_edit": {
+    "message": "Regel bewerken"
+  },
+  "wr_cancel": {
+    "message": "Terug"
+  },
+  "wr_add": {
+    "message": "Nieuw"
+  },
+  "wr_save": {
+    "message": "Klaar"
+  },
+  "wr_required": {
+    "message": "Voer tekst of een patroon in om te zoeken."
+  },
+  "wr_invalid": {
+    "message": "Ongeldige reguliere expressie. Controleer het patroon."
+  },
+  "wr_duplicate": {
+    "message": "Er bestaat al een regel met dit type en deze zoekterm."
+  },
+  "wr_empty": {
+    "message": "Laat ‘Vervangen door’ leeg om de gevonden tekst te verwijderen."
+  },
+  "wr_retry": {
+    "message": "Opnieuw"
+  },
+  "wr_undo": {
+    "message": "Ongedaan maken"
+  },
+  "wr_deleted": {
+    "message": "Regel verwijderd."
+  },
+  "wr_regex": {
+    "message": "Regex"
+  },
+  "wr_text": {
+    "message": "Tekst"
+  },
+  "wr_actions": {
+    "message": "Acties"
+  },
+  "wr_replace": {
+    "message": "Vervangen door"
+  },
+  "wr_find": {
+    "message": "Zoeken"
+  },
+  "wr_type": {
+    "message": "Type"
+  },
   "extension_name": {
     "message": "Read Aloud: Tekst naar spraak voorlezer"
   },
@@ -43,6 +148,12 @@
   },
   "options_enable_pockettts_voices": {
     "message": "Pocket-TTS-stemmen installeren..."
+  },
+  "options_enable_natural_voices": {
+    "message": "Google Natural-stemmen inschakelen..."
+  },
+  "options_enable_nghitts_voices": {
+    "message": "NghiTTS-stemmen installeren..."
   },
   "options_rate_label": {
     "message": "Snelheid"
@@ -146,6 +257,21 @@
   "options_audio_playback_embedded": {
     "message": "Op de pagina"
   },
+  "advanced_word_replacements_help": {
+    "message": "Zo gebruik je woordvervangingen"
+  },
+  "advanced_word_replacements_title": {
+    "message": "Woordvervangingen"
+  },
+  "advanced_word_replacements_saving": {
+    "message": "Opslaan…"
+  },
+  "advanced_word_replacements_saved": {
+    "message": "Opgeslagen"
+  },
+  "advanced_word_replacements_save_failed": {
+    "message": "Opslaan mislukt"
+  },
   "options_hotkeys_link": {
     "message": "Sneltoetsen bewerken"
   },
@@ -166,6 +292,9 @@
   },
   "options_logout_button": {
     "message": "Uitloggen"
+  },
+  "options_enable_premium_voices": {
+    "message": "Premium stemmen inschakelen (resterend tegoed)..."
   },
   "player_tab_explanation": {
     "message": "Read Aloud gebruikt dit tabblad voor audio afspelen. Dit tabblad wordt automatisch gesloten na 5 minuten inactiviteit."

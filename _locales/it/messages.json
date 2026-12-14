@@ -1,4 +1,109 @@
 {
+  "advanced_back_to_options": {
+    "message": "← Torna alle opzioni"
+  },
+  "wr_help_order_body": {
+    "message": "Le regole di testo vengono applicate insieme in un unico passaggio, dando priorità alle corrispondenze più lunghe. Le regole Regex vengono applicate dopo, dall’alto verso il basso. Usa $$1, $$2 ecc. nelle sostituzioni Regex per i gruppi catturati."
+  },
+  "wr_help_patterns_body": {
+    "message": "Chiedi a un’IA un’espressione regolare JavaScript per il tuo caso, senza barre o flag intorno. Fornisci esempi del testo da trovare e di quello da mantenere, poi provala su un breve estratto."
+  },
+  "wr_help_matching_body": {
+    "message": "Testo trova parole o frasi intere, senza distinguere maiuscole e minuscole. Regex trova modelli e distingue maiuscole e minuscole. Inserisci i modelli senza /barre/ o flag intorno."
+  },
+  "wr_example_capture": {
+    "message": "$$1 chilogrammi"
+  },
+  "wr_example_result": {
+    "message": "Legge «5kg» come «5 chilogrammi»."
+  },
+  "wr_example_empty": {
+    "message": "Lascia vuoto"
+  },
+  "wr_example_units": {
+    "message": "Espandi un’unità dopo un numero"
+  },
+  "wr_example_references": {
+    "message": "Rimuovi riferimenti come [12]"
+  },
+  "wr_example_abbreviation": {
+    "message": "Espandi un’abbreviazione"
+  },
+  "wr_example_pronunciation": {
+    "message": "Cambia la pronuncia"
+  },
+  "wr_help_examples": {
+    "message": "Esempi"
+  },
+  "wr_help_order": {
+    "message": "Ordine di applicazione"
+  },
+  "wr_help_patterns": {
+    "message": "Scrivere i modelli"
+  },
+  "wr_help_matching": {
+    "message": "Corrispondenze"
+  },
+  "wr_existing_invalid": {
+    "message": "Questa regola non è valida o è duplicata e viene ignorata. Modificala o eliminala."
+  },
+  "wr_remove": {
+    "message": "(vuoto)"
+  },
+  "wr_delete": {
+    "message": "Elimina regola"
+  },
+  "wr_edit": {
+    "message": "Modifica regola"
+  },
+  "wr_cancel": {
+    "message": "Annulla"
+  },
+  "wr_add": {
+    "message": "Aggiungi"
+  },
+  "wr_save": {
+    "message": "Fatto"
+  },
+  "wr_required": {
+    "message": "Inserisci un testo o un modello da cercare."
+  },
+  "wr_invalid": {
+    "message": "Espressione regolare non valida. Controlla il modello."
+  },
+  "wr_duplicate": {
+    "message": "Esiste già una regola con questo tipo e questa ricerca."
+  },
+  "wr_empty": {
+    "message": "Lascia vuoto «Sostituisci con» per rimuovere il testo trovato."
+  },
+  "wr_retry": {
+    "message": "Riprova"
+  },
+  "wr_undo": {
+    "message": "Annulla"
+  },
+  "wr_deleted": {
+    "message": "Regola eliminata."
+  },
+  "wr_regex": {
+    "message": "Regex"
+  },
+  "wr_text": {
+    "message": "Testo"
+  },
+  "wr_actions": {
+    "message": "Azioni"
+  },
+  "wr_replace": {
+    "message": "Sostituisci con"
+  },
+  "wr_find": {
+    "message": "Trova"
+  },
+  "wr_type": {
+    "message": "Tipo"
+  },
   "extension_name": {
     "message": "Read Aloud: Un Lettore Vocale da Testo a Voce"
   },
@@ -43,6 +148,12 @@
   },
   "options_enable_pockettts_voices": {
     "message": "Installa voci Pocket TTS..."
+  },
+  "options_enable_natural_voices": {
+    "message": "Abilita voci Google Natural..."
+  },
+  "options_enable_nghitts_voices": {
+    "message": "Installa voci NghiTTS..."
   },
   "options_rate_label": {
     "message": "Velocità"
@@ -146,6 +257,21 @@
   "options_audio_playback_embedded": {
     "message": "A pag"
   },
+  "advanced_word_replacements_help": {
+    "message": "Come usare le sostituzioni di parole"
+  },
+  "advanced_word_replacements_title": {
+    "message": "Sostituzioni di parole"
+  },
+  "advanced_word_replacements_saving": {
+    "message": "Salvataggio…"
+  },
+  "advanced_word_replacements_saved": {
+    "message": "Salvato"
+  },
+  "advanced_word_replacements_save_failed": {
+    "message": "Salvataggio non riuscito"
+  },
   "options_hotkeys_link": {
     "message": "Modifica i tasti di scelta rapida"
   },
@@ -166,6 +292,9 @@
   },
   "options_logout_button": {
     "message": "Disconnettersi"
+  },
+  "options_enable_premium_voices": {
+    "message": "Abilita voci premium (crediti rimanenti)..."
   },
   "player_tab_explanation": {
     "message": "Leggi ad alta voce utilizza questa scheda per la riproduzione audio. Questa scheda si chiuderà automaticamente dopo 5 minuti di inattività."

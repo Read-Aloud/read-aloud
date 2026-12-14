@@ -406,22 +406,22 @@
     }
     $("<option>")
       .val("@piper")
-      .text(brapi.i18n.getMessage("options_enable_piper_voices"))
+      .text("⚡ " + (brapi.i18n.getMessage("options_enable_piper_voices") || "Install Piper voices..."))
       .appendTo(experimental)
     $("<option>")
       .val("@supertonic")
-      .text(brapi.i18n.getMessage("options_enable_supertonic_voices"))
+      .text("⚡ " + (brapi.i18n.getMessage("options_enable_supertonic_voices") || "Install Supertonic voices..."))
       .appendTo(experimental)
     if (!selectedLangs || selectedLangs.includes('en')) {
       $("<option>")
         .val("@pockettts")
-        .text(brapi.i18n.getMessage("options_enable_pockettts_voices") || "Install Pocket TTS voices...")
+        .text("⚡ " + (brapi.i18n.getMessage("options_enable_pockettts_voices") || "Install Pocket TTS voices..."))
         .appendTo(experimental)
     }
     if (!selectedLangs || selectedLangs.includes('vi')) {
       $("<option>")
         .val("@nghitts")
-        .text(brapi.i18n.getMessage("options_enable_nghitts_voices") || "Install NghiTTS voices...")
+        .text("⚡ " + (brapi.i18n.getMessage("options_enable_nghitts_voices") || "Install NghiTTS voices..."))
         .appendTo(experimental)
     }
 
@@ -458,18 +458,18 @@
       .appendTo($("#voices"));
     $("<option>")
       .val("@languages")
-      .text(brapi.i18n.getMessage("options_add_more_languages"))
+      .text("➕ " + (brapi.i18n.getMessage("options_add_more_languages") || "Add more languages..."))
       .appendTo(additional)
     $("<option>")
       .val("@custom")
-      .text(brapi.i18n.getMessage("options_enable_custom_voices"))
+      .text("🧩 " + (brapi.i18n.getMessage("options_enable_custom_voices") || "Enable custom voices..."))
       .appendTo(additional)
     //premium voices are no longer sold, and are listed only for signed-in users;
     //users who still have credits sign in here to use them
     if (!groups.premium.length) {
       $("<option>")
         .val("@premium")
-        .text(brapi.i18n.getMessage("options_enable_premium_voices"))
+        .text("💎 " + (brapi.i18n.getMessage("options_enable_premium_voices") || "Enable premium voices (existing credits)..."))
         .appendTo(additional)
     }
   }

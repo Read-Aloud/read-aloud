@@ -1,4 +1,109 @@
 {
+  "advanced_back_to_options": {
+    "message": "← Seçeneklere dön"
+  },
+  "wr_help_order_body": {
+    "message": "Metin kuralları tek geçişte birlikte uygulanır ve daha uzun eşleşmeler önceliklidir. Regex kuralları ardından yukarıdan aşağıya uygulanır. Yakalanan gruplar için Regex değiştirmelerinde $$1, $$2 vb. kullanın."
+  },
+  "wr_help_patterns_body": {
+    "message": "İhtiyacınıza uygun bir JavaScript regex deseni için bir yapay zekâya danışın; çevreleyen eğik çizgiler veya bayraklar olmadan. Bulunacak ve korunacak metin örnekleri verin, ardından kısa bir örnek üzerinde deneyin."
+  },
+  "wr_help_matching_body": {
+    "message": "Metin, büyük/küçük harf ayırt etmeden tam sözcükleri veya ifadeleri bulur. Regex desenleri bulur ve büyük/küçük harf ayırt eder. Desenleri çevreleyen /eğik çizgiler/ veya bayraklar olmadan girin."
+  },
+  "wr_example_capture": {
+    "message": "$$1 kilogram"
+  },
+  "wr_example_result": {
+    "message": "“5kg” ifadesini “5 kilogram” olarak okur."
+  },
+  "wr_example_empty": {
+    "message": "Boş bırakın"
+  },
+  "wr_example_units": {
+    "message": "Sayıdan sonraki birimi açın"
+  },
+  "wr_example_references": {
+    "message": "[12] gibi kaynak numaralarını kaldırın"
+  },
+  "wr_example_abbreviation": {
+    "message": "Kısaltmayı açın"
+  },
+  "wr_example_pronunciation": {
+    "message": "Telaffuzu değiştirin"
+  },
+  "wr_help_examples": {
+    "message": "Örnekler"
+  },
+  "wr_help_order": {
+    "message": "İşlem sırası"
+  },
+  "wr_help_patterns": {
+    "message": "Desen yazma"
+  },
+  "wr_help_matching": {
+    "message": "Eşleşme"
+  },
+  "wr_existing_invalid": {
+    "message": "Bu kural geçersiz veya yinelenmiş olduğu için yok sayılıyor. Düzenleyin veya silin."
+  },
+  "wr_remove": {
+    "message": "(boş)"
+  },
+  "wr_delete": {
+    "message": "Kuralı sil"
+  },
+  "wr_edit": {
+    "message": "Kuralı düzenle"
+  },
+  "wr_cancel": {
+    "message": "İptal"
+  },
+  "wr_add": {
+    "message": "Ekle"
+  },
+  "wr_save": {
+    "message": "Kaydet"
+  },
+  "wr_required": {
+    "message": "Aranacak metni veya deseni girin."
+  },
+  "wr_invalid": {
+    "message": "Geçersiz düzenli ifade. Deseni kontrol edin."
+  },
+  "wr_duplicate": {
+    "message": "Bu eşleşme türü ve aramayla bir kural zaten var."
+  },
+  "wr_empty": {
+    "message": "Bulunan metni silmek için “Yerine” alanını boş bırakın."
+  },
+  "wr_retry": {
+    "message": "Yeniden dene"
+  },
+  "wr_undo": {
+    "message": "Geri al"
+  },
+  "wr_deleted": {
+    "message": "Kural silindi."
+  },
+  "wr_regex": {
+    "message": "Regex"
+  },
+  "wr_text": {
+    "message": "Metin"
+  },
+  "wr_actions": {
+    "message": "İşlemler"
+  },
+  "wr_replace": {
+    "message": "Yerine"
+  },
+  "wr_find": {
+    "message": "Bul"
+  },
+  "wr_type": {
+    "message": "Tür"
+  },
   "extension_name": {
     "message": "Read Aloud: Bir Metni Sesli Okuyucu"
   },
@@ -43,6 +148,12 @@
   },
   "options_enable_pockettts_voices": {
     "message": "Pocket TTS seslerini yükle..."
+  },
+  "options_enable_natural_voices": {
+    "message": "Google Natural seslerini etkinleştir..."
+  },
+  "options_enable_nghitts_voices": {
+    "message": "NghiTTS seslerini yükle..."
   },
   "options_rate_label": {
     "message": "Hız"
@@ -146,6 +257,21 @@
   "options_audio_playback_embedded": {
     "message": "Sayfada"
   },
+  "advanced_word_replacements_help": {
+    "message": "Sözcük değiştirme nasıl kullanılır"
+  },
+  "advanced_word_replacements_title": {
+    "message": "Sözcük değiştirme"
+  },
+  "advanced_word_replacements_saving": {
+    "message": "Kaydediliyor…"
+  },
+  "advanced_word_replacements_saved": {
+    "message": "Kaydedildi"
+  },
+  "advanced_word_replacements_save_failed": {
+    "message": "Kaydedilemedi"
+  },
   "options_hotkeys_link": {
     "message": "Kısayol tuşlarını düzenle"
   },
@@ -166,6 +292,9 @@
   },
   "options_logout_button": {
     "message": "Çıkış Yap"
+  },
+  "options_enable_premium_voices": {
+    "message": "Premium sesleri etkinleştir (kalan krediler)..."
   },
   "player_tab_explanation": {
     "message": "Sesli Oku, ses çalmak için bu sekmeyi kullanır. Bu sekme, 5 dakika boyunca herhangi bir işlem yapılmadığında otomatik olarak kapanacaktır."

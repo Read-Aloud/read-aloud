@@ -1,4 +1,109 @@
 {
+  "advanced_back_to_options": {
+    "message": "← Назад до параметрів"
+  },
+  "wr_help_order_body": {
+    "message": "Правила типу «Текст» застосовуються разом за один прохід, і довші збіги мають пріоритет. Правила Regex застосовуються після них, згори донизу. Для захоплених груп використовуйте в заміні $$1, $$2 тощо."
+  },
+  "wr_help_patterns_body": {
+    "message": "Попросіть ШІ написати регулярний вираз JavaScript для вашого завдання, без обрамних скісних рисок і прапорців. Наведіть приклади тексту, який треба знайти, і тексту, який треба залишити, а потім перевірте вираз на короткому уривку."
+  },
+  "wr_help_matching_body": {
+    "message": "Текст шукає цілі слова або фрази без урахування регістру. Regex шукає за шаблоном з урахуванням регістру. Вводьте шаблони без обрамних /скісних рисок/ і прапорців."
+  },
+  "wr_example_capture": {
+    "message": "$$1 кілограмів"
+  },
+  "wr_example_result": {
+    "message": "«5kg» читається як «5 кілограмів»."
+  },
+  "wr_example_empty": {
+    "message": "Залишити порожнім"
+  },
+  "wr_example_units": {
+    "message": "Розкрити одиницю виміру після числа"
+  },
+  "wr_example_references": {
+    "message": "Прибрати посилання на зразок [12]"
+  },
+  "wr_example_abbreviation": {
+    "message": "Розкрити скорочення"
+  },
+  "wr_example_pronunciation": {
+    "message": "Змінити вимову"
+  },
+  "wr_help_examples": {
+    "message": "Приклади"
+  },
+  "wr_help_order": {
+    "message": "Порядок обробки"
+  },
+  "wr_help_patterns": {
+    "message": "Як писати шаблони"
+  },
+  "wr_help_matching": {
+    "message": "Пошук збігів"
+  },
+  "wr_existing_invalid": {
+    "message": "Це правило некоректне або повторюється, тому не застосовується. Змініть або видаліть його."
+  },
+  "wr_remove": {
+    "message": "(порожньо)"
+  },
+  "wr_delete": {
+    "message": "Видалити правило"
+  },
+  "wr_edit": {
+    "message": "Змінити правило"
+  },
+  "wr_cancel": {
+    "message": "Відміна"
+  },
+  "wr_add": {
+    "message": "Додати"
+  },
+  "wr_save": {
+    "message": "Готово"
+  },
+  "wr_required": {
+    "message": "Введіть текст або шаблон для пошуку."
+  },
+  "wr_invalid": {
+    "message": "Некоректний регулярний вираз. Перевірте шаблон."
+  },
+  "wr_duplicate": {
+    "message": "Правило з таким типом пошуку і таким самим значенням «Знайти» вже є."
+  },
+  "wr_empty": {
+    "message": "Залиште поле «Замінити на» порожнім, щоб видалити знайдений текст."
+  },
+  "wr_retry": {
+    "message": "Повторити"
+  },
+  "wr_undo": {
+    "message": "Повернути"
+  },
+  "wr_deleted": {
+    "message": "Правило видалено."
+  },
+  "wr_regex": {
+    "message": "Regex"
+  },
+  "wr_text": {
+    "message": "Текст"
+  },
+  "wr_actions": {
+    "message": "Дії"
+  },
+  "wr_replace": {
+    "message": "Замінити на"
+  },
+  "wr_find": {
+    "message": "Знайти"
+  },
+  "wr_type": {
+    "message": "Тип пошуку"
+  },
   "extension_name": {
     "message": "Read Aloud: Голосовий читач тексту"
   },
@@ -43,6 +148,12 @@
   },
   "options_enable_pockettts_voices": {
     "message": "Встановити голоси Pocket TTS..."
+  },
+  "options_enable_natural_voices": {
+    "message": "Увімкнути голоси Google Natural..."
+  },
+  "options_enable_nghitts_voices": {
+    "message": "Встановити голоси NghiTTS..."
   },
   "options_rate_label": {
     "message": "Швидкість"
@@ -146,6 +257,21 @@
   "options_audio_playback_embedded": {
     "message": "На сторінці"
   },
+  "advanced_word_replacements_help": {
+    "message": "Як користуватися заміною слів"
+  },
+  "advanced_word_replacements_title": {
+    "message": "Заміна слів"
+  },
+  "advanced_word_replacements_saving": {
+    "message": "Збереження…"
+  },
+  "advanced_word_replacements_saved": {
+    "message": "Збережено"
+  },
+  "advanced_word_replacements_save_failed": {
+    "message": "Не вдалося зберегти"
+  },
   "options_hotkeys_link": {
     "message": "Редагувати гарячі клавіші"
   },
@@ -166,6 +292,9 @@
   },
   "options_logout_button": {
     "message": "Вийти"
+  },
+  "options_enable_premium_voices": {
+    "message": "Увімкнути преміум-голоси (залишок кредитів)..."
   },
   "player_tab_explanation": {
     "message": "Read Aloud використовує цю вкладку для відтворення аудіо. Ця вкладка автоматично закриється через 5 хвилин бездіяльності."

@@ -65,25 +65,25 @@
     "message": "Additional Voices"
   },
   "options_add_more_languages": {
-    "message": "➕ Add more languages..."
+    "message": "Add more languages..."
   },
   "options_enable_custom_voices": {
-    "message": "🧩 Enable custom voices..."
+    "message": "Enable custom voices..."
   },
   "options_enable_piper_voices": {
-    "message": "⚡ Install Piper voices..."
+    "message": "Install Piper voices..."
   },
   "options_enable_supertonic_voices": {
-    "message": "⚡ Install Supertonic voices..."
+    "message": "Install Supertonic voices..."
   },
   "options_enable_pockettts_voices": {
-    "message": "⚡ Install Pocket TTS voices..."
+    "message": "Install Pocket TTS voices..."
   },
   "options_enable_natural_voices": {
     "message": "Enable Google Natural voices..."
   },
   "options_enable_nghitts_voices": {
-    "message": "⚡ Install NghiTTS voices..."
+    "message": "Install NghiTTS voices..."
   },
   "options_rate_label": {
     "message": "Speed"
@@ -191,15 +191,6 @@
     "message": "How to use word replacements"
   },
 
-  "advanced_word_replacements_error_regex": {
-    "message": "Line $LINE$: invalid regular expression",
-    "placeholders": {
-      "line": {
-        "content": "$1",
-        "example": "3"
-      }
-    }
-  },
   "advanced_word_replacements_title": {
     "message": "Word replacements"
   },
@@ -212,26 +203,6 @@
   },
   "advanced_word_replacements_save_failed": {
     "message": "Couldn’t save"
-  },
-  "advanced_word_replacements_error_separator": {
-    "message": "Line $LINE$: missing “=”",
-    "placeholders": {
-      "line": {"content": "$1", "example": "3"}
-    }
-  },
-  "advanced_word_replacements_error_missing_word": {
-    "message": "Line $LINE$: add a word before “=”",
-    "placeholders": {
-      "line": {"content": "$1", "example": "3"}
-    }
-  },
-  "advanced_word_replacements_error_duplicate": {
-    "message": "Line $LINE$: “$WORD$” is already replaced on line $FIRST_LINE$",
-    "placeholders": {
-      "line": {"content": "$1", "example": "5"},
-      "word": {"content": "$2", "example": "GIF"},
-      "first_line": {"content": "$3", "example": "2"}
-    }
   },
   "options_hotkeys_link": {
     "message": "Edit shortcut keys"
@@ -255,7 +226,7 @@
     "message": "Logout"
   },
   "options_enable_premium_voices": {
-    "message": "💎 Enable premium voices (existing credits)..."
+    "message": "Enable premium voices (existing credits)..."
   },
   "player_tab_explanation": {
     "message": "Read Aloud uses this tab for audio playback. This tab will automatically close after 5 minutes of no activity."

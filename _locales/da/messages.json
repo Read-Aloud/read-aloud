@@ -1,4 +1,109 @@
 {
+  "advanced_back_to_options": {
+    "message": "← Tilbage til indstillinger"
+  },
+  "wr_help_order_body": {
+    "message": "Tekstregler anvendes samlet i én gennemgang, og længere match har forrang. Regex-regler anvendes bagefter, oppefra og ned. Brug $$1, $$2 osv. i Regex-erstatninger til opfangede grupper."
+  },
+  "wr_help_patterns_body": {
+    "message": "Bed en AI om et JavaScript-regex-mønster til dit formål uden omgivende skråstreger eller flag. Giv eksempler på tekst, der skal findes, og tekst, der skal bevares, og test det derefter på et kort uddrag."
+  },
+  "wr_help_matching_body": {
+    "message": "Tekst finder hele ord eller sætninger uden hensyn til store og små bogstaver. Regex finder mønstre og skelner mellem store og små bogstaver. Skriv mønstre uden omgivende /skråstreger/ eller flag."
+  },
+  "wr_example_capture": {
+    "message": "$$1 kilogram"
+  },
+  "wr_example_result": {
+    "message": "Læser »5kg« som »5 kilogram«."
+  },
+  "wr_example_empty": {
+    "message": "Lad være tom"
+  },
+  "wr_example_units": {
+    "message": "Udskriv en enhed efter et tal"
+  },
+  "wr_example_references": {
+    "message": "Fjern henvisninger som [12]"
+  },
+  "wr_example_abbreviation": {
+    "message": "Udskriv en forkortelse"
+  },
+  "wr_example_pronunciation": {
+    "message": "Ændr udtalen"
+  },
+  "wr_help_examples": {
+    "message": "Eksempler"
+  },
+  "wr_help_order": {
+    "message": "Rækkefølge"
+  },
+  "wr_help_patterns": {
+    "message": "Skriv mønstre"
+  },
+  "wr_help_matching": {
+    "message": "Match"
+  },
+  "wr_existing_invalid": {
+    "message": "Denne regel er ugyldig eller findes allerede og ignoreres. Redigér eller slet den."
+  },
+  "wr_remove": {
+    "message": "(tom)"
+  },
+  "wr_delete": {
+    "message": "Slet regel"
+  },
+  "wr_edit": {
+    "message": "Redigér regel"
+  },
+  "wr_cancel": {
+    "message": "Annullér"
+  },
+  "wr_add": {
+    "message": "Tilføj"
+  },
+  "wr_save": {
+    "message": "Gem"
+  },
+  "wr_required": {
+    "message": "Indtast tekst eller et mønster, der skal findes."
+  },
+  "wr_invalid": {
+    "message": "Ugyldigt regulært udtryk. Kontrollér mønstret."
+  },
+  "wr_duplicate": {
+    "message": "Der findes allerede en regel med denne type og søgning."
+  },
+  "wr_empty": {
+    "message": "Lad »Erstat med« være tom for at fjerne den fundne tekst."
+  },
+  "wr_retry": {
+    "message": "Prøv igen"
+  },
+  "wr_undo": {
+    "message": "Fortryd"
+  },
+  "wr_deleted": {
+    "message": "Reglen er slettet."
+  },
+  "wr_regex": {
+    "message": "Regex"
+  },
+  "wr_text": {
+    "message": "Tekst"
+  },
+  "wr_actions": {
+    "message": "Handlinger"
+  },
+  "wr_replace": {
+    "message": "Erstat med"
+  },
+  "wr_find": {
+    "message": "Find"
+  },
+  "wr_type": {
+    "message": "Type"
+  },
   "extension_name": {
     "message": "Read Aloud: Tekst til tale-oplæser"
   },
@@ -43,6 +148,12 @@
   },
   "options_enable_pockettts_voices": {
     "message": "Installér Pocket-TTS-stemmer..."
+  },
+  "options_enable_natural_voices": {
+    "message": "Aktivér Google Natural-stemmer..."
+  },
+  "options_enable_nghitts_voices": {
+    "message": "Installér NghiTTS-stemmer..."
   },
   "options_rate_label": {
     "message": "Hastighed"
@@ -146,6 +257,21 @@
   "options_audio_playback_embedded": {
     "message": "På siden"
   },
+  "advanced_word_replacements_help": {
+    "message": "Sådan bruger du ordudskiftning"
+  },
+  "advanced_word_replacements_title": {
+    "message": "Ordudskiftning"
+  },
+  "advanced_word_replacements_saving": {
+    "message": "Gemmer…"
+  },
+  "advanced_word_replacements_saved": {
+    "message": "Gemt"
+  },
+  "advanced_word_replacements_save_failed": {
+    "message": "Kunne ikke gemme"
+  },
   "options_hotkeys_link": {
     "message": "Rediger genvejstaster"
   },
@@ -166,6 +292,9 @@
   },
   "options_logout_button": {
     "message": "Log ud"
+  },
+  "options_enable_premium_voices": {
+    "message": "Aktivér premium-stemmer (resterende kreditter)..."
   },
   "player_tab_explanation": {
     "message": "Read Aloud bruger denne fane til lydafspilning. Denne fane lukkes automatisk efter 5 minutters inaktivitet."

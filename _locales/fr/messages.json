@@ -1,4 +1,109 @@
 {
+  "advanced_back_to_options": {
+    "message": "← Retour aux options"
+  },
+  "wr_help_order_body": {
+    "message": "Les règles de texte s’appliquent ensemble en un seul passage, les correspondances les plus longues ayant la priorité. Les règles Regex s’appliquent ensuite, de haut en bas. Utilisez $$1, $$2, etc. dans les remplacements Regex pour les groupes capturés."
+  },
+  "wr_help_patterns_body": {
+    "message": "Demandez à une IA un motif d’expression régulière JavaScript adapté à votre besoin, sans barres obliques ni indicateurs. Donnez des exemples de texte à trouver et de texte à conserver, puis testez-le sur un court extrait."
+  },
+  "wr_help_matching_body": {
+    "message": "Texte trouve des mots ou des expressions entiers, sans tenir compte de la casse. Regex trouve des motifs et tient compte de la casse. Saisissez les motifs sans /barres obliques/ ni indicateurs."
+  },
+  "wr_example_capture": {
+    "message": "$$1 kilogrammes"
+  },
+  "wr_example_result": {
+    "message": "Lit « 5kg » comme « 5 kilogrammes »."
+  },
+  "wr_example_empty": {
+    "message": "Laisser vide"
+  },
+  "wr_example_units": {
+    "message": "Développer une unité après un nombre"
+  },
+  "wr_example_references": {
+    "message": "Supprimer les renvois comme [12]"
+  },
+  "wr_example_abbreviation": {
+    "message": "Développer une abréviation"
+  },
+  "wr_example_pronunciation": {
+    "message": "Modifier la prononciation"
+  },
+  "wr_help_examples": {
+    "message": "Exemples"
+  },
+  "wr_help_order": {
+    "message": "Ordre d’application"
+  },
+  "wr_help_patterns": {
+    "message": "Écrire des motifs"
+  },
+  "wr_help_matching": {
+    "message": "Correspondance"
+  },
+  "wr_existing_invalid": {
+    "message": "Cette règle est invalide ou en double, elle est donc ignorée. Modifiez-la ou supprimez-la."
+  },
+  "wr_remove": {
+    "message": "(vide)"
+  },
+  "wr_delete": {
+    "message": "Supprimer la règle"
+  },
+  "wr_edit": {
+    "message": "Modifier la règle"
+  },
+  "wr_cancel": {
+    "message": "Annuler"
+  },
+  "wr_add": {
+    "message": "Ajouter"
+  },
+  "wr_save": {
+    "message": "OK"
+  },
+  "wr_required": {
+    "message": "Saisissez un texte ou un motif à rechercher."
+  },
+  "wr_invalid": {
+    "message": "Expression régulière invalide. Vérifiez le motif."
+  },
+  "wr_duplicate": {
+    "message": "Une règle avec ce type et cette recherche existe déjà."
+  },
+  "wr_empty": {
+    "message": "Laissez « Remplacer par » vide pour supprimer le texte trouvé."
+  },
+  "wr_retry": {
+    "message": "Réessayer"
+  },
+  "wr_undo": {
+    "message": "Annuler"
+  },
+  "wr_deleted": {
+    "message": "Règle supprimée."
+  },
+  "wr_regex": {
+    "message": "Regex"
+  },
+  "wr_text": {
+    "message": "Texte"
+  },
+  "wr_actions": {
+    "message": "Actions"
+  },
+  "wr_replace": {
+    "message": "Remplacer par"
+  },
+  "wr_find": {
+    "message": "Rechercher"
+  },
+  "wr_type": {
+    "message": "Type"
+  },
   "extension_name": {
     "message": "Read Aloud: Lecteur vocal de texte"
   },
@@ -43,6 +148,12 @@
   },
   "options_enable_pockettts_voices": {
     "message": "Installer les voix Pocket TTS..."
+  },
+  "options_enable_natural_voices": {
+    "message": "Activer les voix Google Natural..."
+  },
+  "options_enable_nghitts_voices": {
+    "message": "Installer les voix NghiTTS..."
   },
   "options_rate_label": {
     "message": "Vitesse"
@@ -146,6 +257,21 @@
   "options_audio_playback_embedded": {
     "message": "Dans la page"
   },
+  "advanced_word_replacements_help": {
+    "message": "Utiliser les remplacements de mots"
+  },
+  "advanced_word_replacements_title": {
+    "message": "Remplacements de mots"
+  },
+  "advanced_word_replacements_saving": {
+    "message": "Enregistrement…"
+  },
+  "advanced_word_replacements_saved": {
+    "message": "Enregistré"
+  },
+  "advanced_word_replacements_save_failed": {
+    "message": "Échec de l’enregistrement"
+  },
   "options_hotkeys_link": {
     "message": "Modifier les raccourcis clavier"
   },
@@ -166,6 +292,9 @@
   },
   "options_logout_button": {
     "message": "Déconnexion"
+  },
+  "options_enable_premium_voices": {
+    "message": "Activer les voix premium (crédits restants)..."
   },
   "player_tab_explanation": {
     "message": "Read Aloud utilise cet onglet pour la lecture audio. Cet onglet se fermera automatiquement après 5 minutes d'inactivité."

@@ -1,4 +1,109 @@
 {
+  "advanced_back_to_options": {
+    "message": "← Zpět na možnosti"
+  },
+  "wr_help_order_body": {
+    "message": "Textová pravidla se uplatní společně v jednom průchodu a delší shody mají přednost. Pravidla Regex se uplatní potom, shora dolů. Pro zachycené skupiny použijte v náhradách Regex $$1, $$2 atd."
+  },
+  "wr_help_patterns_body": {
+    "message": "Požádejte AI o regulární výraz v JavaScriptu pro váš účel, bez okolních lomítek a příznaků. Uveďte příklady textu, který se má najít, a textu, který má zůstat, a pak ho vyzkoušejte na krátké ukázce."
+  },
+  "wr_help_matching_body": {
+    "message": "Text hledá celá slova nebo fráze bez ohledu na velikost písmen. Regex hledá vzory a rozlišuje velikost písmen. Zadávejte vzory bez okolních /lomítek/ a příznaků."
+  },
+  "wr_example_capture": {
+    "message": "$$1 kilogramů"
+  },
+  "wr_example_result": {
+    "message": "Čte „5kg“ jako „5 kilogramů“."
+  },
+  "wr_example_empty": {
+    "message": "Nechat prázdné"
+  },
+  "wr_example_units": {
+    "message": "Rozepsat jednotku za číslem"
+  },
+  "wr_example_references": {
+    "message": "Odstranit odkazy typu [12]"
+  },
+  "wr_example_abbreviation": {
+    "message": "Rozepsat zkratku"
+  },
+  "wr_example_pronunciation": {
+    "message": "Změnit výslovnost"
+  },
+  "wr_help_examples": {
+    "message": "Příklady"
+  },
+  "wr_help_order": {
+    "message": "Pořadí"
+  },
+  "wr_help_patterns": {
+    "message": "Psaní vzorů"
+  },
+  "wr_help_matching": {
+    "message": "Hledání shod"
+  },
+  "wr_existing_invalid": {
+    "message": "Toto pravidlo je neplatné nebo duplicitní, a proto se neuplatní. Upravte ho nebo ho smažte."
+  },
+  "wr_remove": {
+    "message": "(prázdné)"
+  },
+  "wr_delete": {
+    "message": "Smazat pravidlo"
+  },
+  "wr_edit": {
+    "message": "Upravit pravidlo"
+  },
+  "wr_cancel": {
+    "message": "Zrušit"
+  },
+  "wr_add": {
+    "message": "Přidat"
+  },
+  "wr_save": {
+    "message": "Hotovo"
+  },
+  "wr_required": {
+    "message": "Zadejte text nebo vzor, který se má najít."
+  },
+  "wr_invalid": {
+    "message": "Neplatný regulární výraz. Zkontrolujte vzor."
+  },
+  "wr_duplicate": {
+    "message": "Pravidlo s tímto typem a hledaným výrazem už existuje."
+  },
+  "wr_empty": {
+    "message": "Pokud chcete nalezený text odstranit, nechte pole „Nahradit za“ prázdné."
+  },
+  "wr_retry": {
+    "message": "Zkusit znovu"
+  },
+  "wr_undo": {
+    "message": "Vrátit"
+  },
+  "wr_deleted": {
+    "message": "Pravidlo smazáno."
+  },
+  "wr_regex": {
+    "message": "Regex"
+  },
+  "wr_text": {
+    "message": "Text"
+  },
+  "wr_actions": {
+    "message": "Akce"
+  },
+  "wr_replace": {
+    "message": "Nahradit za"
+  },
+  "wr_find": {
+    "message": "Najít"
+  },
+  "wr_type": {
+    "message": "Typ"
+  },
   "extension_name": {
     "message": "Read Aloud: Hlasová čtečka textu"
   },
@@ -43,6 +148,12 @@
   },
   "options_enable_pockettts_voices": {
     "message": "Nainstalovat hlasy Pocket TTS..."
+  },
+  "options_enable_natural_voices": {
+    "message": "Povolit hlasy Google Natural..."
+  },
+  "options_enable_nghitts_voices": {
+    "message": "Nainstalovat hlasy NghiTTS..."
   },
   "options_rate_label": {
     "message": "Rychlost"
@@ -146,6 +257,21 @@
   "options_audio_playback_embedded": {
     "message": "Na stránce"
   },
+  "advanced_word_replacements_help": {
+    "message": "Jak používat nahrazování slov"
+  },
+  "advanced_word_replacements_title": {
+    "message": "Nahrazování slov"
+  },
+  "advanced_word_replacements_saving": {
+    "message": "Ukládání…"
+  },
+  "advanced_word_replacements_saved": {
+    "message": "Uloženo"
+  },
+  "advanced_word_replacements_save_failed": {
+    "message": "Uložení se nezdařilo"
+  },
   "options_hotkeys_link": {
     "message": "Upravit klávesové zkratky"
   },
@@ -166,6 +292,9 @@
   },
   "options_logout_button": {
     "message": "Odhlásit"
+  },
+  "options_enable_premium_voices": {
+    "message": "Povolit prémiové hlasy (zbývající kredity)..."
   },
   "player_tab_explanation": {
     "message": "Read Aloud používá tuto kartu pro přehrávání zvuku. Tato karta se automaticky zavře po 5 minutách nečinnosti."
