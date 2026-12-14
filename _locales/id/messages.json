@@ -33,25 +33,28 @@
     "message": "Suara Tambahan"
   },
   "options_enable_premium_voices": {
-    "message": "Aktifkan Suara Premium"
+    "message": "Aktifkan suara premium (kredit tersisa)..."
   },
   "options_premium_voices_enabled": {
     "message": "Suara premium telah diaktifkan"
   },
   "options_add_more_languages": {
-    "message": "➕ Tambah lebih banyak bahasa..."
+    "message": "Tambah lebih banyak bahasa..."
   },
   "options_enable_custom_voices": {
-    "message": "🧩 Aktifkan suara kustom..."
+    "message": "Aktifkan suara kustom..."
   },
   "options_enable_piper_voices": {
-    "message": "⚡ Instal suara Piper..."
+    "message": "Instal suara Piper..."
   },
   "options_enable_supertonic_voices": {
-    "message": "⚡ Instal suara Supertonic..."
+    "message": "Instal suara Supertonic..."
   },
   "options_enable_pockettts_voices": {
-    "message": "⚡ Instal suara Pocket TTS..."
+    "message": "Instal suara Pocket TTS..."
+  },
+  "options_enable_nghitts_voices": {
+    "message": "Instal suara NghiTTS..."
   },
   "options_rate_label": {
     "message": "Kecepatan"
@@ -170,6 +173,27 @@
   "google_translate_keep_page_open": {
     "message": "Read Aloud menggunakan Google Translate untuk text-to-speech. Harap biarkan tab ini tetap terbuka."
   },
+  "advanced_word_replacements_title": {
+    "message": "Penggantian kata"
+  },
+  "advanced_word_replacements_help": {
+    "message": "Cara memakai penggantian kata"
+  },
+  "advanced_word_replacements_saving": {
+    "message": "Menyimpan…"
+  },
+  "advanced_word_replacements_saved": {
+    "message": "Tersimpan"
+  },
+  "advanced_word_replacements_save_failed": {
+    "message": "Gagal menyimpan"
+  },
+  "advanced_options_heading": {
+    "message": "Opsi Lanjutan"
+  },
+  "advanced_back_to_options": {
+    "message": "← Kembali ke Opsi"
+  },
   "playback_status_detected_language": {
     "message": "Bahasa terdeteksi: $value$",
     "placeholders": {
@@ -265,6 +289,108 @@
   },
   "options_rate_information": {
     "message": "Informasi kecepatan"
+  },
+  "wr_help_order_body": {
+    "message": "Aturan teks diterapkan bersama dalam satu kali proses, dengan kecocokan yang lebih panjang didahulukan. Aturan Regex diterapkan setelahnya, dari atas ke bawah. Gunakan $$1, $$2, dst. dalam penggantian Regex untuk grup yang ditangkap."
+  },
+  "wr_help_patterns_body": {
+    "message": "Minta AI membuat pola regex JavaScript untuk kebutuhan Anda, tanpa garis miring atau flag di sekelilingnya. Berikan contoh teks yang harus cocok dan teks yang harus dipertahankan, lalu coba pada cuplikan pendek."
+  },
+  "wr_help_matching_body": {
+    "message": "Teks mencocokkan kata atau frasa utuh tanpa membedakan huruf besar dan kecil. Regex mencocokkan pola dan membedakan huruf besar dan kecil. Masukkan pola tanpa /garis miring/ atau flag di sekelilingnya."
+  },
+  "wr_example_capture": {
+    "message": "$$1 kilogram"
+  },
+  "wr_example_result": {
+    "message": "Membaca “5kg” sebagai “5 kilogram”."
+  },
+  "wr_example_empty": {
+    "message": "Biarkan kosong"
+  },
+  "wr_example_units": {
+    "message": "Uraikan satuan setelah angka"
+  },
+  "wr_example_references": {
+    "message": "Hapus rujukan seperti [12]"
+  },
+  "wr_example_abbreviation": {
+    "message": "Uraikan singkatan"
+  },
+  "wr_example_pronunciation": {
+    "message": "Ubah pelafalan"
+  },
+  "wr_help_examples": {
+    "message": "Contoh"
+  },
+  "wr_help_order": {
+    "message": "Urutan proses"
+  },
+  "wr_help_patterns": {
+    "message": "Menulis pola"
+  },
+  "wr_help_matching": {
+    "message": "Pencocokan"
+  },
+  "wr_existing_invalid": {
+    "message": "Aturan ini tidak valid atau duplikat sehingga diabaikan. Edit atau hapus aturan ini."
+  },
+  "wr_remove": {
+    "message": "(kosong)"
+  },
+  "wr_delete": {
+    "message": "Hapus aturan"
+  },
+  "wr_edit": {
+    "message": "Edit aturan"
+  },
+  "wr_cancel": {
+    "message": "Batal"
+  },
+  "wr_add": {
+    "message": "Tambah"
+  },
+  "wr_save": {
+    "message": "Simpan"
+  },
+  "wr_required": {
+    "message": "Masukkan teks atau pola yang dicari."
+  },
+  "wr_invalid": {
+    "message": "Ekspresi reguler tidak valid. Periksa polanya."
+  },
+  "wr_duplicate": {
+    "message": "Aturan dengan jenis dan pencarian ini sudah ada."
+  },
+  "wr_empty": {
+    "message": "Biarkan “Ganti dengan” kosong untuk menghapus teks yang cocok."
+  },
+  "wr_retry": {
+    "message": "Coba lagi"
+  },
+  "wr_undo": {
+    "message": "Urungkan"
+  },
+  "wr_deleted": {
+    "message": "Aturan dihapus."
+  },
+  "wr_regex": {
+    "message": "Regex"
+  },
+  "wr_text": {
+    "message": "Teks"
+  },
+  "wr_actions": {
+    "message": "Tindakan"
+  },
+  "wr_replace": {
+    "message": "Ganti dengan"
+  },
+  "wr_find": {
+    "message": "Cari"
+  },
+  "wr_type": {
+    "message": "Jenis"
   },
   "options_highlighting_reader": {
     "message": "Tampilkan dalam mode baca"

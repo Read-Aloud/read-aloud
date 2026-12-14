@@ -33,25 +33,28 @@
     "message": "Zusätzliche Stimmen"
   },
   "options_enable_premium_voices": {
-    "message": "Premium-Stimmen aktivieren"
+    "message": "Premium-Stimmen aktivieren (vorhandenes Guthaben)..."
   },
   "options_premium_voices_enabled": {
     "message": "Premium-Stimmen sind aktiviert"
   },
   "options_add_more_languages": {
-    "message": "➕ Weitere Sprachen hinzufügen..."
+    "message": "Weitere Sprachen hinzufügen..."
   },
   "options_enable_custom_voices": {
-    "message": "🧩 Benutzerdefinierte Stimmen aktivieren..."
+    "message": "Benutzerdefinierte Stimmen aktivieren..."
   },
   "options_enable_piper_voices": {
-    "message": "⚡ Piper-Stimmen installieren..."
+    "message": "Piper-Stimmen installieren..."
   },
   "options_enable_supertonic_voices": {
-    "message": "⚡ Supertonic-Stimmen installieren..."
+    "message": "Supertonic-Stimmen installieren..."
   },
   "options_enable_pockettts_voices": {
-    "message": "⚡ Pocket-TTS-Stimmen installieren..."
+    "message": "Pocket-TTS-Stimmen installieren..."
+  },
+  "options_enable_nghitts_voices": {
+    "message": "NghiTTS-Stimmen installieren..."
   },
   "options_rate_label": {
     "message": "Geschwindigkeit"
@@ -170,6 +173,27 @@
   "google_translate_keep_page_open": {
     "message": "Read Aloud verwendet Google Translate für Text-zu-Sprache. Bitte lassen Sie diesen Tab geöffnet."
   },
+  "advanced_word_replacements_title": {
+    "message": "Wortersetzungen"
+  },
+  "advanced_word_replacements_help": {
+    "message": "So funktionieren Wortersetzungen"
+  },
+  "advanced_word_replacements_saving": {
+    "message": "Wird gespeichert…"
+  },
+  "advanced_word_replacements_saved": {
+    "message": "Gespeichert"
+  },
+  "advanced_word_replacements_save_failed": {
+    "message": "Speichern fehlgeschlagen"
+  },
+  "advanced_options_heading": {
+    "message": "Erweiterte Optionen"
+  },
+  "advanced_back_to_options": {
+    "message": "← Zurück zu den Optionen"
+  },
   "playback_status_detected_language": {
     "message": "Erkannte Sprache: $value$",
     "placeholders": {
@@ -265,6 +289,108 @@
   },
   "options_rate_information": {
     "message": "Informationen zur Geschwindigkeit"
+  },
+  "wr_help_order_body": {
+    "message": "Textregeln werden zusammen in einem Durchgang angewendet, wobei längere Treffer Vorrang haben. Regex-Regeln folgen danach, von oben nach unten. Verwenden Sie $$1, $$2 usw. in Regex-Ersetzungen für erfasste Gruppen."
+  },
+  "wr_help_patterns_body": {
+    "message": "Bitten Sie eine KI um ein JavaScript-Regex-Muster für Ihren Zweck, ohne umgebende Schrägstriche oder Flags. Geben Sie Beispiele für Text an, der gefunden, und Text, der beibehalten werden soll, und testen Sie es dann an einem kurzen Beispiel."
+  },
+  "wr_help_matching_body": {
+    "message": "Text findet ganze Wörter oder Wortgruppen ohne Beachtung der Groß- und Kleinschreibung. Regex findet Muster und beachtet die Groß- und Kleinschreibung. Geben Sie Muster ohne umgebende /Schrägstriche/ oder Flags ein."
+  },
+  "wr_example_capture": {
+    "message": "$$1 Kilogramm"
+  },
+  "wr_example_result": {
+    "message": "Liest „5kg“ als „5 Kilogramm“."
+  },
+  "wr_example_empty": {
+    "message": "Leer lassen"
+  },
+  "wr_example_units": {
+    "message": "Einheit nach einer Zahl ausschreiben"
+  },
+  "wr_example_references": {
+    "message": "Verweise wie [12] entfernen"
+  },
+  "wr_example_abbreviation": {
+    "message": "Abkürzung ausschreiben"
+  },
+  "wr_example_pronunciation": {
+    "message": "Aussprache ändern"
+  },
+  "wr_help_examples": {
+    "message": "Beispiele"
+  },
+  "wr_help_order": {
+    "message": "Reihenfolge"
+  },
+  "wr_help_patterns": {
+    "message": "Muster schreiben"
+  },
+  "wr_help_matching": {
+    "message": "Trefferregeln"
+  },
+  "wr_existing_invalid": {
+    "message": "Diese Regel ist ungültig oder doppelt und wird ignoriert. Bearbeiten oder löschen Sie sie."
+  },
+  "wr_remove": {
+    "message": "(leer)"
+  },
+  "wr_delete": {
+    "message": "Regel löschen"
+  },
+  "wr_edit": {
+    "message": "Regel bearbeiten"
+  },
+  "wr_cancel": {
+    "message": "Abbruch"
+  },
+  "wr_add": {
+    "message": "Neu"
+  },
+  "wr_save": {
+    "message": "OK"
+  },
+  "wr_required": {
+    "message": "Geben Sie einen Text oder ein Muster zum Suchen ein."
+  },
+  "wr_invalid": {
+    "message": "Ungültiger regulärer Ausdruck. Prüfen Sie das Muster."
+  },
+  "wr_duplicate": {
+    "message": "Eine Regel mit diesem Typ und diesem Suchbegriff gibt es bereits."
+  },
+  "wr_empty": {
+    "message": "Lassen Sie „Ersetzen durch“ leer, um den gefundenen Text zu entfernen."
+  },
+  "wr_retry": {
+    "message": "Wiederholen"
+  },
+  "wr_undo": {
+    "message": "Rückgängig"
+  },
+  "wr_deleted": {
+    "message": "Regel gelöscht."
+  },
+  "wr_regex": {
+    "message": "Regex"
+  },
+  "wr_text": {
+    "message": "Text"
+  },
+  "wr_actions": {
+    "message": "Aktionen"
+  },
+  "wr_replace": {
+    "message": "Ersetzen durch"
+  },
+  "wr_find": {
+    "message": "Suchen"
+  },
+  "wr_type": {
+    "message": "Typ"
   },
   "options_highlighting_reader": {
     "message": "Im Lesemodus anzeigen"

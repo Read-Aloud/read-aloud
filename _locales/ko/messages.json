@@ -33,25 +33,28 @@
     "message": "추가 음성"
   },
   "options_enable_premium_voices": {
-    "message": "프리미엄 음성 활성화"
+    "message": "프리미엄 음성 사용 (남은 크레딧)..."
   },
   "options_premium_voices_enabled": {
     "message": "프리미엄 음성이 활성화되었습니다"
   },
   "options_add_more_languages": {
-    "message": "➕ 더 많은 언어 추가..."
+    "message": "더 많은 언어 추가..."
   },
   "options_enable_custom_voices": {
-    "message": "🧩 사용자 정의 음성 활성화..."
+    "message": "사용자 정의 음성 활성화..."
   },
   "options_enable_piper_voices": {
-    "message": "⚡ Piper 음성 설치..."
+    "message": "Piper 음성 설치..."
   },
   "options_enable_supertonic_voices": {
-    "message": "⚡ Supertonic 음성 설치..."
+    "message": "Supertonic 음성 설치..."
   },
   "options_enable_pockettts_voices": {
-    "message": "⚡ Pocket TTS 음성 설치..."
+    "message": "Pocket TTS 음성 설치..."
+  },
+  "options_enable_nghitts_voices": {
+    "message": "NghiTTS 음성 설치..."
   },
   "options_rate_label": {
     "message": "속도"
@@ -170,6 +173,27 @@
   "google_translate_keep_page_open": {
     "message": "Read Aloud가 텍스트 음성 변환을 위해 Google 번역을 사용 중입니다. 이 탭을 열어 두세요."
   },
+  "advanced_word_replacements_title": {
+    "message": "단어 바꾸기"
+  },
+  "advanced_word_replacements_help": {
+    "message": "단어 바꾸기 사용법"
+  },
+  "advanced_word_replacements_saving": {
+    "message": "저장 중…"
+  },
+  "advanced_word_replacements_saved": {
+    "message": "저장됨"
+  },
+  "advanced_word_replacements_save_failed": {
+    "message": "저장하지 못했습니다"
+  },
+  "advanced_options_heading": {
+    "message": "고급 옵션"
+  },
+  "advanced_back_to_options": {
+    "message": "← 옵션으로 돌아가기"
+  },
   "playback_status_detected_language": {
     "message": "감지된 언어: $value$",
     "placeholders": {
@@ -265,6 +289,108 @@
   },
   "options_rate_information": {
     "message": "속도 정보"
+  },
+  "wr_help_order_body": {
+    "message": "텍스트 규칙은 한 번에 함께 적용되며 더 긴 일치가 우선합니다. 정규식 규칙은 그다음에 위에서 아래로 적용됩니다. 정규식 바꾸기에서 캡처한 그룹은 $$1, $$2 등으로 사용하세요."
+  },
+  "wr_help_patterns_body": {
+    "message": "용도에 맞는 JavaScript 정규식 패턴을 AI에게 요청하세요. 앞뒤 슬래시나 플래그는 넣지 않습니다. 찾을 텍스트와 그대로 둘 텍스트의 예를 알려 주고, 짧은 샘플로 시험해 보세요."
+  },
+  "wr_help_matching_body": {
+    "message": "텍스트는 대소문자를 구분하지 않고 단어나 구 전체를 찾습니다. 정규식은 패턴을 찾으며 대소문자를 구분합니다. 패턴은 앞뒤 /슬래시/나 플래그 없이 입력하세요."
+  },
+  "wr_example_capture": {
+    "message": "$$1 킬로그램"
+  },
+  "wr_example_result": {
+    "message": "“5kg”을 “5 킬로그램”으로 읽습니다."
+  },
+  "wr_example_empty": {
+    "message": "비워 두기"
+  },
+  "wr_example_units": {
+    "message": "숫자 뒤의 단위 풀어 읽기"
+  },
+  "wr_example_references": {
+    "message": "[12] 같은 참조 제거"
+  },
+  "wr_example_abbreviation": {
+    "message": "약어 풀어 읽기"
+  },
+  "wr_example_pronunciation": {
+    "message": "발음 바꾸기"
+  },
+  "wr_help_examples": {
+    "message": "예시"
+  },
+  "wr_help_order": {
+    "message": "처리 순서"
+  },
+  "wr_help_patterns": {
+    "message": "패턴 작성법"
+  },
+  "wr_help_matching": {
+    "message": "일치 방식"
+  },
+  "wr_existing_invalid": {
+    "message": "이 규칙은 잘못되었거나 중복되어 적용되지 않습니다. 수정하거나 삭제하세요."
+  },
+  "wr_remove": {
+    "message": "(비어 있음)"
+  },
+  "wr_delete": {
+    "message": "규칙 삭제"
+  },
+  "wr_edit": {
+    "message": "규칙 수정"
+  },
+  "wr_cancel": {
+    "message": "취소"
+  },
+  "wr_add": {
+    "message": "추가"
+  },
+  "wr_save": {
+    "message": "저장"
+  },
+  "wr_required": {
+    "message": "찾을 텍스트나 패턴을 입력하세요."
+  },
+  "wr_invalid": {
+    "message": "잘못된 정규식입니다. 패턴을 확인하세요."
+  },
+  "wr_duplicate": {
+    "message": "같은 유형과 검색어의 규칙이 이미 있습니다."
+  },
+  "wr_empty": {
+    "message": "찾은 텍스트를 지우려면 ‘바꿀 내용’을 비워 두세요."
+  },
+  "wr_retry": {
+    "message": "다시 시도"
+  },
+  "wr_undo": {
+    "message": "실행 취소"
+  },
+  "wr_deleted": {
+    "message": "규칙을 삭제했습니다."
+  },
+  "wr_regex": {
+    "message": "정규식"
+  },
+  "wr_text": {
+    "message": "텍스트"
+  },
+  "wr_actions": {
+    "message": "작업"
+  },
+  "wr_replace": {
+    "message": "바꿀 내용"
+  },
+  "wr_find": {
+    "message": "찾기"
+  },
+  "wr_type": {
+    "message": "유형"
   },
   "options_highlighting_reader": {
     "message": "읽기 모드로 표시"

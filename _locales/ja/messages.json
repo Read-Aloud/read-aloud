@@ -33,7 +33,7 @@
     "message": "追加の音声"
   },
   "options_enable_premium_voices": {
-    "message": "プレミアム音声を有効にする"
+    "message": "プレミアム音声を有効にする (残りのクレジット)..."
   },
   "options_premium_voices_enabled": {
     "message": "プレミアム音声が有効"
@@ -45,13 +45,16 @@
     "message": "カスタム音声を有効にする"
   },
   "options_enable_piper_voices": {
-    "message": "⚡ Piper音声を管理する"
+    "message": "Piper音声を管理する"
   },
   "options_enable_supertonic_voices": {
-    "message": "⚡ Supertonic音声を管理する"
+    "message": "Supertonic音声を管理する"
   },
   "options_enable_pockettts_voices": {
-    "message": "⚡ Pocket TTS音声を管理する"
+    "message": "Pocket TTS音声を管理する"
+  },
+  "options_enable_nghitts_voices": {
+    "message": "NghiTTS 音声をインストール..."
   },
   "options_rate_label": {
     "message": "スピード"
@@ -170,6 +173,27 @@
   "google_translate_keep_page_open": {
     "message": "Read Aloudは、テキスト読み上げにGoogle翻訳を使用しています。このタブは開いたままにしてください。"
   },
+  "advanced_word_replacements_title": {
+    "message": "単語の置換"
+  },
+  "advanced_word_replacements_help": {
+    "message": "単語の置換の使い方"
+  },
+  "advanced_word_replacements_saving": {
+    "message": "保存中…"
+  },
+  "advanced_word_replacements_saved": {
+    "message": "保存しました"
+  },
+  "advanced_word_replacements_save_failed": {
+    "message": "保存できませんでした"
+  },
+  "advanced_options_heading": {
+    "message": "詳細オプション"
+  },
+  "advanced_back_to_options": {
+    "message": "← オプションに戻る"
+  },
   "playback_status_detected_language": {
     "message": "検出された言語: $value$",
     "placeholders": {
@@ -265,6 +289,108 @@
   },
   "options_rate_information": {
     "message": "速度情報"
+  },
+  "wr_help_order_body": {
+    "message": "テキストのルールは 1 回の処理でまとめて適用され、より長い一致が優先されます。正規表現のルールはその後、上から順に適用されます。正規表現の置換では、キャプチャしたグループに $$1、$$2 などを使います。"
+  },
+  "wr_help_patterns_body": {
+    "message": "目的に合う JavaScript の正規表現を AI に作ってもらいましょう。前後のスラッシュやフラグは付けません。一致させたいテキストと残したいテキストの例を伝え、短いサンプルで試してください。"
+  },
+  "wr_help_matching_body": {
+    "message": "テキストは単語や語句全体に一致し、大文字と小文字を区別しません。正規表現はパターンに一致し、大文字と小文字を区別します。パターンは前後の /スラッシュ/ やフラグを付けずに入力します。"
+  },
+  "wr_example_capture": {
+    "message": "$$1 キログラム"
+  },
+  "wr_example_result": {
+    "message": "「5kg」を「5 キログラム」と読みます。"
+  },
+  "wr_example_empty": {
+    "message": "空欄のまま"
+  },
+  "wr_example_units": {
+    "message": "数字の後の単位を読み上げる"
+  },
+  "wr_example_references": {
+    "message": "[12] のような参照を削除する"
+  },
+  "wr_example_abbreviation": {
+    "message": "略語を展開する"
+  },
+  "wr_example_pronunciation": {
+    "message": "読み方を変える"
+  },
+  "wr_help_examples": {
+    "message": "例"
+  },
+  "wr_help_order": {
+    "message": "処理の順序"
+  },
+  "wr_help_patterns": {
+    "message": "パターンの書き方"
+  },
+  "wr_help_matching": {
+    "message": "一致の方法"
+  },
+  "wr_existing_invalid": {
+    "message": "このルールは無効か重複しているため、適用されません。編集または削除してください。"
+  },
+  "wr_remove": {
+    "message": "(空)"
+  },
+  "wr_delete": {
+    "message": "ルールを削除"
+  },
+  "wr_edit": {
+    "message": "ルールを編集"
+  },
+  "wr_cancel": {
+    "message": "取消"
+  },
+  "wr_add": {
+    "message": "追加"
+  },
+  "wr_save": {
+    "message": "保存"
+  },
+  "wr_required": {
+    "message": "検索するテキストまたはパターンを入力してください。"
+  },
+  "wr_invalid": {
+    "message": "正規表現が無効です。パターンを確認してください。"
+  },
+  "wr_duplicate": {
+    "message": "同じ種類と検索語のルールが既にあります。"
+  },
+  "wr_empty": {
+    "message": "見つかったテキストを削除するには「置換後」を空欄にします。"
+  },
+  "wr_retry": {
+    "message": "再試行"
+  },
+  "wr_undo": {
+    "message": "元に戻す"
+  },
+  "wr_deleted": {
+    "message": "ルールを削除しました。"
+  },
+  "wr_regex": {
+    "message": "正規表現"
+  },
+  "wr_text": {
+    "message": "テキスト"
+  },
+  "wr_actions": {
+    "message": "操作"
+  },
+  "wr_replace": {
+    "message": "置換後"
+  },
+  "wr_find": {
+    "message": "検索"
+  },
+  "wr_type": {
+    "message": "種類"
   },
   "options_highlighting_reader": {
     "message": "リーダーモードで表示"

@@ -33,25 +33,28 @@
     "message": "أصوات إضافية"
   },
   "options_enable_premium_voices": {
-    "message": "تفعيل الأصوات المميزة"
+    "message": "تمكين الأصوات المميزة (الرصيد المتبقي)..."
   },
   "options_premium_voices_enabled": {
     "message": "الأصوات المميزة مفعّلة"
   },
   "options_add_more_languages": {
-    "message": "➕ إضافة المزيد من اللغات..."
+    "message": "إضافة المزيد من اللغات..."
   },
   "options_enable_custom_voices": {
-    "message": "🧩 تفعيل الأصوات المخصصة..."
+    "message": "تفعيل الأصوات المخصصة..."
   },
   "options_enable_piper_voices": {
-    "message": "⚡ تثبيت أصوات Piper..."
+    "message": "تثبيت أصوات Piper..."
   },
   "options_enable_supertonic_voices": {
-    "message": "⚡ تثبيت أصوات Supertonic..."
+    "message": "تثبيت أصوات Supertonic..."
   },
   "options_enable_pockettts_voices": {
-    "message": "⚡ تثبيت أصوات Pocket TTS..."
+    "message": "تثبيت أصوات Pocket TTS..."
+  },
+  "options_enable_nghitts_voices": {
+    "message": "تثبيت أصوات NghiTTS..."
   },
   "options_rate_label": {
     "message": "السرعة"
@@ -170,6 +173,27 @@
   "google_translate_keep_page_open": {
     "message": "يستخدم Read Aloud ترجمة Google لتحويل النص إلى كلام. يرجى إبقاء علامة التبويب هذه مفتوحة."
   },
+  "advanced_word_replacements_title": {
+    "message": "استبدال الكلمات"
+  },
+  "advanced_word_replacements_help": {
+    "message": "كيفية استخدام استبدال الكلمات"
+  },
+  "advanced_word_replacements_saving": {
+    "message": "جارٍ الحفظ…"
+  },
+  "advanced_word_replacements_saved": {
+    "message": "تم الحفظ"
+  },
+  "advanced_word_replacements_save_failed": {
+    "message": "تعذّر الحفظ"
+  },
+  "advanced_options_heading": {
+    "message": "خيارات متقدمة"
+  },
+  "advanced_back_to_options": {
+    "message": "← العودة إلى الخيارات"
+  },
   "playback_status_detected_language": {
     "message": "اللغة المكتشفة: $value$",
     "placeholders": {
@@ -265,6 +289,108 @@
   },
   "options_rate_information": {
     "message": "معلومات السرعة"
+  },
+  "wr_help_order_body": {
+    "message": "تُطبَّق قواعد النص معًا في مرور واحد، وتكون الأولوية للتطابقات الأطول. ثم تُطبَّق قواعد Regex بالترتيب من الأعلى إلى الأسفل. استخدم $$1 و$$2 وهكذا في استبدالات Regex للمجموعات الملتقطة."
+  },
+  "wr_help_patterns_body": {
+    "message": "اطلب من الذكاء الاصطناعي نمط تعبير نمطي بلغة JavaScript يناسب حاجتك، دون شرطات مائلة أو علامات حوله. قدّم أمثلة على النص المطلوب مطابقته والنص المطلوب إبقاؤه، ثم جرّبه على مقطع قصير."
+  },
+  "wr_help_matching_body": {
+    "message": "يطابق النص كلمات أو عبارات كاملة دون التمييز بين الأحرف الكبيرة والصغيرة. ويطابق Regex الأنماط ويميّز بين الأحرف الكبيرة والصغيرة. أدخل الأنماط دون /شرطات مائلة/ أو علامات حولها."
+  },
+  "wr_example_capture": {
+    "message": "$$1 كيلوغرام"
+  },
+  "wr_example_result": {
+    "message": "يقرأ «5kg» على أنها «5 كيلوغرام»."
+  },
+  "wr_example_empty": {
+    "message": "اتركه فارغًا"
+  },
+  "wr_example_units": {
+    "message": "توسيع وحدة بعد رقم"
+  },
+  "wr_example_references": {
+    "message": "إزالة الإحالات مثل [12]"
+  },
+  "wr_example_abbreviation": {
+    "message": "توسيع اختصار"
+  },
+  "wr_example_pronunciation": {
+    "message": "تغيير النطق"
+  },
+  "wr_help_examples": {
+    "message": "أمثلة"
+  },
+  "wr_help_order": {
+    "message": "ترتيب المعالجة"
+  },
+  "wr_help_patterns": {
+    "message": "كتابة الأنماط"
+  },
+  "wr_help_matching": {
+    "message": "المطابقة"
+  },
+  "wr_existing_invalid": {
+    "message": "هذه القاعدة غير صالحة أو مكررة، لذا يتم تجاهلها. عدّلها أو احذفها."
+  },
+  "wr_remove": {
+    "message": "(فارغ)"
+  },
+  "wr_delete": {
+    "message": "حذف القاعدة"
+  },
+  "wr_edit": {
+    "message": "تعديل القاعدة"
+  },
+  "wr_cancel": {
+    "message": "إلغاء"
+  },
+  "wr_add": {
+    "message": "إضافة"
+  },
+  "wr_save": {
+    "message": "حفظ"
+  },
+  "wr_required": {
+    "message": "أدخل نصًا أو نمطًا للبحث عنه."
+  },
+  "wr_invalid": {
+    "message": "تعبير نمطي غير صالح. تحقق من النمط."
+  },
+  "wr_duplicate": {
+    "message": "توجد بالفعل قاعدة بنوع المطابقة نفسه والبحث نفسه."
+  },
+  "wr_empty": {
+    "message": "اترك «استبدال بـ» فارغًا لحذف النص المطابق."
+  },
+  "wr_retry": {
+    "message": "إعادة المحاولة"
+  },
+  "wr_undo": {
+    "message": "تراجع"
+  },
+  "wr_deleted": {
+    "message": "تم حذف القاعدة."
+  },
+  "wr_regex": {
+    "message": "Regex"
+  },
+  "wr_text": {
+    "message": "نص"
+  },
+  "wr_actions": {
+    "message": "الإجراءات"
+  },
+  "wr_replace": {
+    "message": "استبدال بـ"
+  },
+  "wr_find": {
+    "message": "بحث"
+  },
+  "wr_type": {
+    "message": "نوع المطابقة"
   },
   "options_highlighting_reader": {
     "message": "عرض في وضع القراءة"
