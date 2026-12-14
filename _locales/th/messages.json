@@ -33,25 +33,28 @@
     "message": "เสียงเพิ่มเติม"
   },
   "options_enable_premium_voices": {
-    "message": "เปิดใช้เสียงพรีเมียม"
+    "message": "เปิดใช้เสียงพรีเมียม (เครดิตที่เหลือ)..."
   },
   "options_premium_voices_enabled": {
     "message": "เสียงพรีเมียมถูกเปิดใช้งานแล้ว"
   },
   "options_add_more_languages": {
-    "message": "➕ เพิ่มภาษาอื่นๆ..."
+    "message": "เพิ่มภาษาอื่นๆ..."
   },
   "options_enable_custom_voices": {
-    "message": "🧩 เปิดใช้เสียงที่กำหนดเอง..."
+    "message": "เปิดใช้เสียงที่กำหนดเอง..."
   },
   "options_enable_piper_voices": {
-    "message": "⚡ ติดตั้งเสียง Piper..."
+    "message": "ติดตั้งเสียง Piper..."
   },
   "options_enable_supertonic_voices": {
-    "message": "⚡ ติดตั้งเสียง Supertonic..."
+    "message": "ติดตั้งเสียง Supertonic..."
   },
   "options_enable_pockettts_voices": {
-    "message": "⚡ ติดตั้งเสียง Pocket TTS..."
+    "message": "ติดตั้งเสียง Pocket TTS..."
+  },
+  "options_enable_nghitts_voices": {
+    "message": "ติดตั้งเสียง NghiTTS..."
   },
   "options_rate_label": {
     "message": "ความเร็ว"
@@ -170,6 +173,27 @@
   "google_translate_keep_page_open": {
     "message": "Read Aloud กำลังใช้ Google แปลภาษาสำหรับการแปลงข้อความเป็นเสียง กรุณาเปิดแท็บนี้ไว้"
   },
+  "advanced_word_replacements_title": {
+    "message": "การแทนที่คำ"
+  },
+  "advanced_word_replacements_help": {
+    "message": "วิธีใช้การแทนที่คำ"
+  },
+  "advanced_word_replacements_saving": {
+    "message": "กำลังบันทึก…"
+  },
+  "advanced_word_replacements_saved": {
+    "message": "บันทึกแล้ว"
+  },
+  "advanced_word_replacements_save_failed": {
+    "message": "บันทึกไม่สำเร็จ"
+  },
+  "advanced_options_heading": {
+    "message": "ตัวเลือกขั้นสูง"
+  },
+  "advanced_back_to_options": {
+    "message": "← กลับไปที่ตัวเลือก"
+  },
   "playback_status_detected_language": {
     "message": "ภาษาที่ตรวจพบ: $value$",
     "placeholders": {
@@ -265,6 +289,108 @@
   },
   "options_rate_information": {
     "message": "ข้อมูลความเร็ว"
+  },
+  "wr_help_order_body": {
+    "message": "กฎแบบข้อความจะใช้พร้อมกันในรอบเดียว โดยคำที่ตรงยาวกว่าจะได้ก่อน กฎ Regex จะใช้หลังจากนั้นตามลำดับจากบนลงล่าง ใช้ $$1, $$2 ฯลฯ ในการแทนที่แบบ Regex สำหรับกลุ่มที่จับไว้"
+  },
+  "wr_help_patterns_body": {
+    "message": "ขอให้ AI เขียนรูปแบบ regex ของ JavaScript สำหรับงานของคุณ โดยไม่มีเครื่องหมายทับหรือแฟล็กครอบ ให้ตัวอย่างข้อความที่ต้องการให้ตรงและข้อความที่ต้องการเก็บไว้ แล้วลองกับข้อความสั้นๆ"
+  },
+  "wr_help_matching_body": {
+    "message": "ข้อความจะจับคู่ทั้งคำหรือทั้งวลี โดยไม่สนตัวพิมพ์ใหญ่เล็ก Regex จะจับคู่ตามรูปแบบและแยกตัวพิมพ์ใหญ่เล็ก ป้อนรูปแบบโดยไม่มี /เครื่องหมายทับ/ หรือแฟล็กครอบ"
+  },
+  "wr_example_capture": {
+    "message": "$$1 กิโลกรัม"
+  },
+  "wr_example_result": {
+    "message": "อ่าน “5kg” เป็น “5 กิโลกรัม”"
+  },
+  "wr_example_empty": {
+    "message": "เว้นว่างไว้"
+  },
+  "wr_example_units": {
+    "message": "อ่านหน่วยหลังตัวเลขเต็ม"
+  },
+  "wr_example_references": {
+    "message": "ลบการอ้างอิงเช่น [12]"
+  },
+  "wr_example_abbreviation": {
+    "message": "อ่านคำย่อเต็ม"
+  },
+  "wr_example_pronunciation": {
+    "message": "เปลี่ยนการออกเสียง"
+  },
+  "wr_help_examples": {
+    "message": "ตัวอย่าง"
+  },
+  "wr_help_order": {
+    "message": "ลำดับการทำงาน"
+  },
+  "wr_help_patterns": {
+    "message": "การเขียนรูปแบบ"
+  },
+  "wr_help_matching": {
+    "message": "การจับคู่"
+  },
+  "wr_existing_invalid": {
+    "message": "กฎนี้ไม่ถูกต้องหรือซ้ำ จึงไม่ถูกใช้ โปรดแก้ไขหรือลบ"
+  },
+  "wr_remove": {
+    "message": "(ว่าง)"
+  },
+  "wr_delete": {
+    "message": "ลบกฎ"
+  },
+  "wr_edit": {
+    "message": "แก้ไขกฎ"
+  },
+  "wr_cancel": {
+    "message": "ยกเลิก"
+  },
+  "wr_add": {
+    "message": "เพิ่ม"
+  },
+  "wr_save": {
+    "message": "บันทึก"
+  },
+  "wr_required": {
+    "message": "ป้อนข้อความหรือรูปแบบที่จะค้นหา"
+  },
+  "wr_invalid": {
+    "message": "นิพจน์ทั่วไปไม่ถูกต้อง โปรดตรวจสอบรูปแบบ"
+  },
+  "wr_duplicate": {
+    "message": "มีกฎที่มีประเภทการจับคู่และคำค้นนี้อยู่แล้ว"
+  },
+  "wr_empty": {
+    "message": "เว้น “แทนที่ด้วย” ว่างไว้เพื่อลบข้อความที่ตรง"
+  },
+  "wr_retry": {
+    "message": "ลองอีกครั้ง"
+  },
+  "wr_undo": {
+    "message": "เลิกทำ"
+  },
+  "wr_deleted": {
+    "message": "ลบกฎแล้ว"
+  },
+  "wr_regex": {
+    "message": "Regex"
+  },
+  "wr_text": {
+    "message": "ข้อความ"
+  },
+  "wr_actions": {
+    "message": "การทำงาน"
+  },
+  "wr_replace": {
+    "message": "แทนที่ด้วย"
+  },
+  "wr_find": {
+    "message": "ค้นหา"
+  },
+  "wr_type": {
+    "message": "ประเภท"
   },
   "options_highlighting_reader": {
     "message": "แสดงในโหมดอ่าน"

@@ -17,6 +17,9 @@
   "options_voicegroup_offline": {
     "message": "Автономные голоса"
   },
+  "options_voicegroup_experimental": {
+    "message": "Экспериментальные AI-голоса"
+  },
   "options_voicegroup_googlecloud": {
     "message": "Голоса Google Cloud"
   },
@@ -30,25 +33,28 @@
     "message": "Дополнительные голоса"
   },
   "options_enable_premium_voices": {
-    "message": "Включить премиум-голоса"
+    "message": "Включить премиум-голоса (оставшиеся кредиты)..."
   },
   "options_premium_voices_enabled": {
     "message": "Премиум-голоса включены"
   },
   "options_add_more_languages": {
-    "message": "➕ Добавить больше языков"
+    "message": "Добавить больше языков"
   },
   "options_enable_custom_voices": {
-    "message": "🧩 Включить пользовательские голоса"
+    "message": "Включить пользовательские голоса"
   },
   "options_enable_piper_voices": {
-    "message": "⚡ Управление голосами Piper"
+    "message": "Управление голосами Piper"
   },
   "options_enable_supertonic_voices": {
-    "message": "⚡ Управление голосами Supertonic"
+    "message": "Управление голосами Supertonic"
   },
   "options_enable_pockettts_voices": {
-    "message": "⚡ Управление голосами Pocket TTS"
+    "message": "Управление голосами Pocket TTS"
+  },
+  "options_enable_nghitts_voices": {
+    "message": "Установить голоса NghiTTS..."
   },
   "options_rate_label": {
     "message": "Скорость"
@@ -167,6 +173,27 @@
   "google_translate_keep_page_open": {
     "message": "Read Aloud использует Google Translate для преобразования текста в речь.  Пожалуйста, держите эту вкладку открытой."
   },
+  "advanced_word_replacements_title": {
+    "message": "Замена слов"
+  },
+  "advanced_word_replacements_help": {
+    "message": "Как пользоваться заменой слов"
+  },
+  "advanced_word_replacements_saving": {
+    "message": "Сохранение…"
+  },
+  "advanced_word_replacements_saved": {
+    "message": "Сохранено"
+  },
+  "advanced_word_replacements_save_failed": {
+    "message": "Не удалось сохранить"
+  },
+  "advanced_options_heading": {
+    "message": "Дополнительные параметры"
+  },
+  "advanced_back_to_options": {
+    "message": "← Назад к параметрам"
+  },
   "playback_status_detected_language": {
     "message": "Определённый язык: $value$",
     "placeholders": {
@@ -262,6 +289,108 @@
   },
   "options_rate_information": {
     "message": "Информация о скорости"
+  },
+  "wr_help_order_body": {
+    "message": "Правила типа «Текст» применяются вместе за один проход, и более длинные совпадения имеют приоритет. Правила Regex применяются после них, сверху вниз. Для захваченных групп используйте в замене $$1, $$2 и т. д."
+  },
+  "wr_help_patterns_body": {
+    "message": "Попросите ИИ написать регулярное выражение JavaScript для вашей задачи, без обрамляющих косых черт и флагов. Приведите примеры текста, который нужно найти, и текста, который нужно оставить, а затем проверьте выражение на коротком отрывке."
+  },
+  "wr_help_matching_body": {
+    "message": "Текст ищет целые слова или фразы без учёта регистра. Regex (регулярное выражение) ищет по шаблону с учётом регистра. Вводите шаблоны без обрамляющих /косых черт/ и флагов."
+  },
+  "wr_example_capture": {
+    "message": "$$1 килограммов"
+  },
+  "wr_example_result": {
+    "message": "«5kg» читается как «5 килограммов»."
+  },
+  "wr_example_empty": {
+    "message": "Оставить пустым"
+  },
+  "wr_example_units": {
+    "message": "Раскрыть единицу измерения после числа"
+  },
+  "wr_example_references": {
+    "message": "Убрать ссылки вида [12]"
+  },
+  "wr_example_abbreviation": {
+    "message": "Раскрыть сокращение"
+  },
+  "wr_example_pronunciation": {
+    "message": "Изменить произношение"
+  },
+  "wr_help_examples": {
+    "message": "Примеры"
+  },
+  "wr_help_order": {
+    "message": "Порядок обработки"
+  },
+  "wr_help_patterns": {
+    "message": "Как писать шаблоны"
+  },
+  "wr_help_matching": {
+    "message": "Поиск совпадений"
+  },
+  "wr_existing_invalid": {
+    "message": "Это правило некорректно или повторяется, поэтому не применяется. Измените или удалите его."
+  },
+  "wr_remove": {
+    "message": "(пусто)"
+  },
+  "wr_delete": {
+    "message": "Удалить правило"
+  },
+  "wr_edit": {
+    "message": "Изменить правило"
+  },
+  "wr_cancel": {
+    "message": "Отмена"
+  },
+  "wr_add": {
+    "message": "Создать"
+  },
+  "wr_save": {
+    "message": "Готово"
+  },
+  "wr_required": {
+    "message": "Введите текст или шаблон для поиска."
+  },
+  "wr_invalid": {
+    "message": "Некорректное регулярное выражение. Проверьте шаблон."
+  },
+  "wr_duplicate": {
+    "message": "Правило с таким типом поиска и таким же значением «Найти» уже есть."
+  },
+  "wr_empty": {
+    "message": "Оставьте поле «Заменить на» пустым, чтобы удалить найденный текст."
+  },
+  "wr_retry": {
+    "message": "Повторить"
+  },
+  "wr_undo": {
+    "message": "Отменить"
+  },
+  "wr_deleted": {
+    "message": "Правило удалено."
+  },
+  "wr_regex": {
+    "message": "Regex"
+  },
+  "wr_text": {
+    "message": "Текст"
+  },
+  "wr_actions": {
+    "message": "Действия"
+  },
+  "wr_replace": {
+    "message": "Заменить на"
+  },
+  "wr_find": {
+    "message": "Найти"
+  },
+  "wr_type": {
+    "message": "Тип поиска"
   },
   "options_highlighting_reader": {
     "message": "Показать в режиме чтения"

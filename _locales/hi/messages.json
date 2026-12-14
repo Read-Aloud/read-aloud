@@ -33,25 +33,28 @@
     "message": "अतिरिक्त आवाज़ें"
   },
   "options_enable_premium_voices": {
-    "message": "प्रीमियम आवाज़ें सक्षम करें"
+    "message": "प्रीमियम आवाज़ें सक्षम करें (बचे हुए क्रेडिट)..."
   },
   "options_premium_voices_enabled": {
     "message": "प्रीमियम आवाज़ें सक्षम हैं"
   },
   "options_add_more_languages": {
-    "message": "➕ और भाषाएँ जोड़ें..."
+    "message": "और भाषाएँ जोड़ें..."
   },
   "options_enable_custom_voices": {
-    "message": "🧩 कस्टम आवाज़ें सक्षम करें..."
+    "message": "कस्टम आवाज़ें सक्षम करें..."
   },
   "options_enable_piper_voices": {
-    "message": "⚡ Piper आवाज़ें इंस्टॉल करें..."
+    "message": "Piper आवाज़ें इंस्टॉल करें..."
   },
   "options_enable_supertonic_voices": {
-    "message": "⚡ Supertonic आवाज़ें इंस्टॉल करें..."
+    "message": "Supertonic आवाज़ें इंस्टॉल करें..."
   },
   "options_enable_pockettts_voices": {
-    "message": "⚡ Pocket TTS आवाज़ें इंस्टॉल करें..."
+    "message": "Pocket TTS आवाज़ें इंस्टॉल करें..."
+  },
+  "options_enable_nghitts_voices": {
+    "message": "NghiTTS आवाज़ें इंस्टॉल करें..."
   },
   "options_rate_label": {
     "message": "गति"
@@ -170,6 +173,27 @@
   "google_translate_keep_page_open": {
     "message": "Read Aloud टेक्स्ट-टू-स्पीच के लिए Google Translate का उपयोग कर रहा है। कृपया इस टैब को खुला रखें।"
   },
+  "advanced_word_replacements_title": {
+    "message": "शब्द बदलाव"
+  },
+  "advanced_word_replacements_help": {
+    "message": "शब्द बदलाव का उपयोग कैसे करें"
+  },
+  "advanced_word_replacements_saving": {
+    "message": "सहेजा जा रहा है…"
+  },
+  "advanced_word_replacements_saved": {
+    "message": "सहेजा गया"
+  },
+  "advanced_word_replacements_save_failed": {
+    "message": "सहेजा नहीं जा सका"
+  },
+  "advanced_options_heading": {
+    "message": "उन्नत विकल्प"
+  },
+  "advanced_back_to_options": {
+    "message": "← विकल्पों पर वापस जाएँ"
+  },
   "playback_status_detected_language": {
     "message": "पहचानी गई भाषा: $value$",
     "placeholders": {
@@ -265,6 +289,108 @@
   },
   "options_rate_information": {
     "message": "गति की जानकारी"
+  },
+  "wr_help_order_body": {
+    "message": "टेक्स्ट नियम एक ही बार में साथ लागू होते हैं, और लंबे मिलानों को प्राथमिकता मिलती है। Regex नियम उसके बाद ऊपर से नीचे लागू होते हैं। कैप्चर किए गए समूहों के लिए Regex बदलाव में $$1, $$2 आदि का उपयोग करें।"
+  },
+  "wr_help_patterns_body": {
+    "message": "अपनी ज़रूरत के लिए AI से JavaScript regex पैटर्न लिखवाएँ, आसपास के स्लैश या फ़्लैग के बिना। मिलाने वाले और छोड़ने वाले टेक्स्ट के उदाहरण दें, फिर इसे एक छोटे अंश पर आज़माएँ।"
+  },
+  "wr_help_matching_body": {
+    "message": "टेक्स्ट पूरे शब्दों या वाक्यांशों से मिलान करता है और बड़े-छोटे अक्षरों का भेद नहीं करता। Regex पैटर्न से मिलान करता है और बड़े-छोटे अक्षरों का भेद करता है। पैटर्न आसपास के /स्लैश/ या फ़्लैग के बिना लिखें।"
+  },
+  "wr_example_capture": {
+    "message": "$$1 किलोग्राम"
+  },
+  "wr_example_result": {
+    "message": "“5kg” को “5 किलोग्राम” पढ़ता है।"
+  },
+  "wr_example_empty": {
+    "message": "खाली छोड़ें"
+  },
+  "wr_example_units": {
+    "message": "संख्या के बाद की इकाई पूरी पढ़ें"
+  },
+  "wr_example_references": {
+    "message": "[12] जैसे संदर्भ हटाएँ"
+  },
+  "wr_example_abbreviation": {
+    "message": "संक्षिप्त रूप पूरा पढ़ें"
+  },
+  "wr_example_pronunciation": {
+    "message": "उच्चारण बदलें"
+  },
+  "wr_help_examples": {
+    "message": "उदाहरण"
+  },
+  "wr_help_order": {
+    "message": "लागू होने का क्रम"
+  },
+  "wr_help_patterns": {
+    "message": "पैटर्न लिखना"
+  },
+  "wr_help_matching": {
+    "message": "मिलान"
+  },
+  "wr_existing_invalid": {
+    "message": "यह नियम अमान्य या दोहराया गया है, इसलिए लागू नहीं होता। इसे बदलें या हटाएँ।"
+  },
+  "wr_remove": {
+    "message": "(खाली)"
+  },
+  "wr_delete": {
+    "message": "नियम हटाएँ"
+  },
+  "wr_edit": {
+    "message": "नियम बदलें"
+  },
+  "wr_cancel": {
+    "message": "रद्द करें"
+  },
+  "wr_add": {
+    "message": "जोड़ें"
+  },
+  "wr_save": {
+    "message": "सहेजें"
+  },
+  "wr_required": {
+    "message": "खोजने के लिए टेक्स्ट या पैटर्न दर्ज करें।"
+  },
+  "wr_invalid": {
+    "message": "अमान्य रेगुलर एक्सप्रेशन। पैटर्न जाँचें।"
+  },
+  "wr_duplicate": {
+    "message": "इसी मिलान प्रकार और खोज वाला नियम पहले से मौजूद है।"
+  },
+  "wr_empty": {
+    "message": "मिले हुए टेक्स्ट को हटाने के लिए “इससे बदलें” खाली छोड़ें।"
+  },
+  "wr_retry": {
+    "message": "फिर कोशिश करें"
+  },
+  "wr_undo": {
+    "message": "पूर्ववत करें"
+  },
+  "wr_deleted": {
+    "message": "नियम हटाया गया।"
+  },
+  "wr_regex": {
+    "message": "Regex"
+  },
+  "wr_text": {
+    "message": "टेक्स्ट"
+  },
+  "wr_actions": {
+    "message": "कार्रवाइयाँ"
+  },
+  "wr_replace": {
+    "message": "इससे बदलें"
+  },
+  "wr_find": {
+    "message": "खोजें"
+  },
+  "wr_type": {
+    "message": "प्रकार"
   },
   "options_highlighting_reader": {
     "message": "रीडर मोड में दिखाएँ"

@@ -33,25 +33,28 @@
     "message": "Ytterligare röster"
   },
   "options_enable_premium_voices": {
-    "message": "Aktivera premiumröster"
+    "message": "Aktivera premiumröster (återstående krediter)..."
   },
   "options_premium_voices_enabled": {
     "message": "Premiumröster är aktiverade"
   },
   "options_add_more_languages": {
-    "message": "➕ Lägg till fler språk..."
+    "message": "Lägg till fler språk..."
   },
   "options_enable_custom_voices": {
-    "message": "🧩 Aktivera anpassade röster..."
+    "message": "Aktivera anpassade röster..."
   },
   "options_enable_piper_voices": {
-    "message": "⚡ Installera Piper-röster..."
+    "message": "Installera Piper-röster..."
   },
   "options_enable_supertonic_voices": {
-    "message": "⚡ Installera Supertonic-röster..."
+    "message": "Installera Supertonic-röster..."
   },
   "options_enable_pockettts_voices": {
-    "message": "⚡ Installera Pocket-TTS-röster..."
+    "message": "Installera Pocket-TTS-röster..."
+  },
+  "options_enable_nghitts_voices": {
+    "message": "Installera NghiTTS-röster..."
   },
   "options_rate_label": {
     "message": "Hastighet"
@@ -170,6 +173,27 @@
   "google_translate_keep_page_open": {
     "message": "Read Aloud använder Google Översätt för text till tal. Håll denna flik öppen."
   },
+  "advanced_word_replacements_title": {
+    "message": "Ordersättningar"
+  },
+  "advanced_word_replacements_help": {
+    "message": "Så använder du ordersättningar"
+  },
+  "advanced_word_replacements_saving": {
+    "message": "Sparar…"
+  },
+  "advanced_word_replacements_saved": {
+    "message": "Sparat"
+  },
+  "advanced_word_replacements_save_failed": {
+    "message": "Kunde inte spara"
+  },
+  "advanced_options_heading": {
+    "message": "Avancerade alternativ"
+  },
+  "advanced_back_to_options": {
+    "message": "← Tillbaka till alternativ"
+  },
   "playback_status_detected_language": {
     "message": "Identifierat språk: $value$",
     "placeholders": {
@@ -265,6 +289,108 @@
   },
   "options_rate_information": {
     "message": "Hastighetsinformation"
+  },
+  "wr_help_order_body": {
+    "message": "Textregler tillämpas tillsammans i ett svep, och längre träffar går före. Regex-regler tillämpas efteråt, uppifrån och ned. Använd $$1, $$2 osv. i Regex-ersättningar för fångade grupper."
+  },
+  "wr_help_patterns_body": {
+    "message": "Be en AI om ett JavaScript-regexmönster för ditt behov, utan omgivande snedstreck eller flaggor. Ge exempel på text som ska hittas och text som ska behållas, och testa det sedan på ett kort utdrag."
+  },
+  "wr_help_matching_body": {
+    "message": "Text hittar hela ord eller fraser utan att skilja på stora och små bokstäver. Regex hittar mönster och skiljer på stora och små bokstäver. Ange mönster utan omgivande /snedstreck/ eller flaggor."
+  },
+  "wr_example_capture": {
+    "message": "$$1 kilogram"
+  },
+  "wr_example_result": {
+    "message": "Läser ”5kg” som ”5 kilogram”."
+  },
+  "wr_example_empty": {
+    "message": "Lämna tomt"
+  },
+  "wr_example_units": {
+    "message": "Skriv ut en enhet efter ett tal"
+  },
+  "wr_example_references": {
+    "message": "Ta bort hänvisningar som [12]"
+  },
+  "wr_example_abbreviation": {
+    "message": "Skriv ut en förkortning"
+  },
+  "wr_example_pronunciation": {
+    "message": "Ändra uttalet"
+  },
+  "wr_help_examples": {
+    "message": "Exempel"
+  },
+  "wr_help_order": {
+    "message": "Ordning"
+  },
+  "wr_help_patterns": {
+    "message": "Skriva mönster"
+  },
+  "wr_help_matching": {
+    "message": "Träffar"
+  },
+  "wr_existing_invalid": {
+    "message": "Den här regeln är ogiltig eller finns redan och ignoreras. Redigera eller ta bort den."
+  },
+  "wr_remove": {
+    "message": "(tomt)"
+  },
+  "wr_delete": {
+    "message": "Ta bort regel"
+  },
+  "wr_edit": {
+    "message": "Redigera regel"
+  },
+  "wr_cancel": {
+    "message": "Avbryt"
+  },
+  "wr_add": {
+    "message": "Lägg till"
+  },
+  "wr_save": {
+    "message": "Spara"
+  },
+  "wr_required": {
+    "message": "Ange text eller ett mönster att söka efter."
+  },
+  "wr_invalid": {
+    "message": "Ogiltigt reguljärt uttryck. Kontrollera mönstret."
+  },
+  "wr_duplicate": {
+    "message": "Det finns redan en regel med den här typen och sökningen."
+  },
+  "wr_empty": {
+    "message": "Lämna ”Ersätt med” tomt för att ta bort den hittade texten."
+  },
+  "wr_retry": {
+    "message": "Försök igen"
+  },
+  "wr_undo": {
+    "message": "Ångra"
+  },
+  "wr_deleted": {
+    "message": "Regeln har tagits bort."
+  },
+  "wr_regex": {
+    "message": "Regex"
+  },
+  "wr_text": {
+    "message": "Text"
+  },
+  "wr_actions": {
+    "message": "Åtgärder"
+  },
+  "wr_replace": {
+    "message": "Ersätt med"
+  },
+  "wr_find": {
+    "message": "Sök"
+  },
+  "wr_type": {
+    "message": "Typ"
   },
   "options_highlighting_reader": {
     "message": "Visa i läsläge"
