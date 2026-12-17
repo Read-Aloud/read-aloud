@@ -1,0 +1,42 @@
+const assert = require('node:assert/strict')
+const {test} = require('node:test')
+const {readFileSync} = require('node:fs')
+const vm = require('node:vm')
+
+// Load the extension's browser script without invoking Speech or its engines.
+const context = vm.createContext({})
+vm.runInContext(readFileSync(require.resolve('../js/speech.js'), 'utf8'), context)
+const clean = context.cleanTextForSpeech
+
+test('soft hyphens, word joiners and BOMs are removed from words', () => {
+  assert.equal(clean('pre­req­ui­sites'), 'prerequisites')
+  assert.equal(clean('Beau­tiful Racket'), 'Beautiful Racket')
+  assert.equal(clean('﻿word⁠joined'), 'wordjoined')
+})
+
+test('zero-width space, ZWNJ and ZWJ are kept', () => {
+  const thai = 'ภาษาไทย​ง่าย'
+  const persian = 'می‌خواهم'
+  const family = '👨‍👩‍👧'
+  assert.equal(clean(thai), thai)
+  assert.equal(clean(persian), persian)
+  assert.equal(clean(family), family)
+})
+
+test('styled letters read as plain letters', () => {
+  assert.equal(clean('𝒂𝒓𝒆 𝒏𝒐𝒕 𝒄𝒂𝒖𝒔𝒊𝒏𝒈 𝒕𝒉𝒆 𝒔𝒍𝒊𝒈𝒉𝒕𝒆𝒔𝒕 𝒉𝒂𝒓𝒎'), 'are not causing the slightest harm')
+  assert.equal(clean('𝐁𝐨𝐥𝐝 𝟏𝟐𝟑 𝔉𝔯𝔞𝔨𝔱𝔲𝔯 𝕯𝖔𝖚𝖇𝖑𝖊 𝚖𝚘𝚗𝚘'), 'Bold 123 Fraktur Double mono')
+  assert.equal(clean('𝛼 + 𝜷'), 'α + β')
+})
+
+test('letters filling the gaps of the styled alphabets are included', () => {
+  // Italic text uses the Planck constant sign for h, script and double-struck text use Letterlike Symbols
+  assert.equal(clean('𝑇ℎ𝑒 𝑜𝑡ℎ𝑒𝑟'), 'The other')
+  assert.equal(clean('ℬℯ𝓁𝓁ℴ'), 'Bello')
+  assert.equal(clean('ℂ ℍ ℕ ℙ ℚ ℝ ℤ'), 'C H N P Q R Z')
+})
+
+test('other compatibility characters are left alone', () => {
+  const text = '你好！真的？ x² … ﬁne № 5 ™ ½ ℓ'
+  assert.equal(clean(text), text)
+})
