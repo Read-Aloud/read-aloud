@@ -144,6 +144,36 @@ function cleanTextForSpeech(text) {
     .replace(STYLED_LETTERS, character => character.normalize("NFKC"))
 }
 
+function createWordReplacer(rules) {
+  const regexRules = rules.filter(rule => rule.pattern)
+  const replaceLiteralWords = createLiteralWordReplacer(rules.filter(rule => !rule.pattern))
+  return text => {
+    text = replaceLiteralWords(text)
+    for (const rule of regexRules) text = text.replace(rule.pattern, rule.to)
+    return text
+  }
+}
+
+function createLiteralWordReplacer(rules) {
+  if (!rules.length) return text => text
+  const lookup = Object.create(null)
+  rules.forEach(rule => lookup[rule.from.toLowerCase()] = rule.to)
+
+  const sources = rules
+    .map(rule => rule.from)
+    .sort((a, b) => b.length - a.length)
+    .map(from => from.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))
+
+  const pattern = new RegExp(
+    "(^|[^\\p{L}\\p{N}_])(" + sources.join("|") + ")(?=$|[^\\p{L}\\p{N}_])",
+    "giu"
+  )
+  return text => text.replace(pattern, (match, prefix, source) => {
+    const key = source.toLowerCase()
+    return prefix + (key in lookup ? lookup[key] : source)
+  })
+}
+
 function Doc(source, onEnd) {
   var info;
   var currentIndex;
@@ -197,14 +227,12 @@ function Doc(source, onEnd) {
     }
     if (page.length) {
       const settings = await getSettings()
-      const sourceTexts = page.map(preprocess)
-      // Match user rules against the original symbols before folding styled letters.
       const {rules} = parseWordReplacements(settings.wordReplacements)
-      const replaced = rules.length ? sourceTexts.map(createWordReplacer(rules)) : sourceTexts
-      const texts = replaced.map(cleanTextForSpeech).filter(text => text.trim())
+      const replaceWords = rules.length ? createWordReplacer(rules) : null
+      const texts = page.map(text => preprocess(text, replaceWords)).filter(text => text.trim())
       if (texts.length) {
         foundText = true
-        return read(texts, sourceTexts, settings, rewinded)
+        return read(texts, page, settings, rewinded)
       }
     }
     currentIndex++
@@ -237,9 +265,12 @@ function Doc(source, onEnd) {
     return activeSpeech.play();
   }
 
-  function preprocess(text) {
+  function preprocess(text, replaceWords) {
     text = truncateRepeatedChars(text, 3)
-    return text.replace(/https?:\/\/\S+/g, "HTTP URL.")
+    text = text.replace(/https?:\/\/\S+/g, "HTTP URL.")
+    // Match user rules against the original symbols before folding styled letters.
+    if (replaceWords) text = replaceWords(text)
+    return cleanTextForSpeech(text)
   }
 
   function detectLanguage(texts) {
@@ -259,7 +290,7 @@ function Doc(source, onEnd) {
     }
 
     function combineTexts(output, texts) {
-      for (var i=0; i<texts.length && output.length<minChars; i++) output += (cleanTextForSpeech(texts[i]) + " ");
+      for (var i=0; i<texts.length && output.length<minChars; i++) output += (preprocess(texts[i]) + " ");
       return output;
     }
     function accumulateMore(output, index) {

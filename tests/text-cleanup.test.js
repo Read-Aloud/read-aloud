@@ -44,15 +44,14 @@ test('other compatibility characters are left alone', () => {
 
 const defaults = readFileSync(require.resolve('../js/defaults.js'), 'utf8')
 vm.runInContext(defaults.slice(defaults.indexOf('function normalizeWordReplacements('), defaults.indexOf('function escapeHtml(')), context)
-vm.runInContext(readFileSync(require.resolve('../js/speech.js'), 'utf8'), context)
 
-function makeDoc(pages, spoken, wordReplacements = '') {
+function makeDoc(pages, spoken, wordReplacements = '', detectLanguage) {
   const sandbox = vm.createContext({
     rxjs: require('../js/rxjs.umd.min.js'),
     wait: async () => {},
     truncateRepeatedChars: text => text,
     parseWordReplacements: context.parseWordReplacements,
-    createWordReplacer: context.createWordReplacer,
+    brapi: {i18n: {detectLanguage}},
     getSettings: async () => ({wordReplacements}),
     getSetting: async () => 1,
     defaults: {pitch: 1, volume: 1},
@@ -64,7 +63,7 @@ function makeDoc(pages, spoken, wordReplacements = '') {
   })
   script.runInContext(sandbox)
   return new sandbox.Doc({
-    ready: Promise.resolve({detectedLang: 'en'}),
+    ready: Promise.resolve(detectLanguage ? {} : {detectedLang: 'en'}),
     getCurrentIndex: async () => 0,
     getTexts: async index => pages[index] || null,
   })
@@ -92,4 +91,18 @@ test('skip pages emptied by replacements and subsequent cleanup', async () => {
   const spoken = []
   await makeDoc([['skip\u00ad'], ['next']], spoken, '/skip/ =').play()
   assert.deepEqual(spoken, ['next'])
+})
+
+test('language detection preprocesses source text without custom replacements', async () => {
+  const spoken = []
+  const paragraph = 'ℝ pre\u00adview https://example.org'
+  const page = Array(20).fill(paragraph)
+  let sample
+  const doc = makeDoc([page], spoken, 'ℝ = real numbers', (text, done) => {
+    sample = text
+    done({languages: [{language: 'en', percentage: 100}]})
+  })
+  await doc.play()
+  assert.match(sample, /^(R preview HTTP URL\. )+$/)
+  assert.deepEqual(spoken, Array(20).fill('real numbers preview HTTP URL.'))
 })
