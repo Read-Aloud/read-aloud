@@ -5,7 +5,6 @@ function Speech(texts, options) {
   options.rate = rate * rateAdjustment
   this.rate$ = options.rate$ = new rxjs.BehaviorSubject(options.rate)
 
-  texts = texts.map(cleanTextForSpeech)
   const wordReplacements = parseWordReplacements(options.wordReplacements).rules
   if (wordReplacements.length) {
     const replaceWords = createWordReplacer(wordReplacements)
@@ -660,23 +659,6 @@ function EastAsianPunctuator() {
     }
     return result;
   }
-}
-
-// Invisible characters that only control line breaking or joining, which some voices pronounce or stop on mid-word:
-// soft hyphen, word joiner and zero-width no-break space (BOM). Zero-width space, ZWNJ and ZWJ are kept, as they
-// separate words in Thai and Khmer, join Persian and Indic text, and make up emoji sequences.
-const INVISIBLE_FORMAT_CHARS = /[\u00AD\u2060\uFEFF]/g
-
-// Styled letters and digits ("fancy text": bold, italic, script, double-struck...) from the Mathematical Alphanumeric
-// Symbols block, and the Letterlike Symbols that fill its gaps (such as the italic h), which voices skip or spell out.
-// NFKC turns them into the plain characters; it is applied to them only, as on the whole text it would also change
-// full-width punctuation, superscripts and the ellipsis.
-const STYLED_LETTERS = /[\u{1D400}-\u{1D7FF}\u2102\u210A-\u210E\u2110-\u2112\u2115\u2119-\u211D\u2124\u2128\u212C\u212D\u212F-\u2131\u2133\u2134]/gu
-
-function cleanTextForSpeech(text) {
-  return text
-    .replace(INVISIBLE_FORMAT_CHARS, "")
-    .replace(STYLED_LETTERS, character => character.normalize("NFKC"))
 }
 
 function createWordReplacer(rules) {

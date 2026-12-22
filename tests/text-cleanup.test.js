@@ -4,8 +4,9 @@ const {readFileSync} = require('node:fs')
 const vm = require('node:vm')
 
 // Load the extension's browser script without invoking Speech or its engines.
+const script = new vm.Script(readFileSync(require.resolve('../js/document.js'), 'utf8'))
 const context = vm.createContext({})
-vm.runInContext(readFileSync(require.resolve('../js/speech.js'), 'utf8'), context)
+script.runInContext(context)
 const clean = context.cleanTextForSpeech
 
 test('soft hyphens, word joiners and BOMs are removed from words', () => {
@@ -39,4 +40,37 @@ test('letters filling the gaps of the styled alphabets are included', () => {
 test('other compatibility characters are left alone', () => {
   const text = '你好！真的？ x² … ﬁne № 5 ™ ½ ℓ'
   assert.equal(clean(text), text)
+})
+
+function makeDoc(pages, spoken) {
+  const sandbox = vm.createContext({
+    rxjs: require('../js/rxjs.umd.min.js'),
+    wait: async () => {},
+    truncateRepeatedChars: text => text,
+    getSettings: async () => ({}),
+    getSetting: async () => 1,
+    defaults: {pitch: 1, volume: 1},
+    config: {langMap: {}},
+    getSpeechVoice: async () => ({}),
+    Speech: function(texts) {
+      this.play = () => spoken.push(...texts)
+    },
+  })
+  script.runInContext(sandbox)
+  return new sandbox.Doc({
+    ready: Promise.resolve({detectedLang: 'en'}),
+    getCurrentIndex: async () => 0,
+    getTexts: async index => pages[index] || null,
+  })
+}
+
+test('playback skips pages and paragraphs emptied by cleanup', async () => {
+  const spoken = []
+  const doc = makeDoc([['\u00ad', ' \u2060 '], ['\ufeff', 'pre\u00adview']], spoken)
+  await doc.play()
+  assert.deepEqual(spoken, ['preview'])
+})
+
+test('a document emptied by cleanup reports no text', async () => {
+  await assert.rejects(makeDoc([['\u00ad']], []).play(), /error_no_text/)
 })
