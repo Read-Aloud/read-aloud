@@ -42,12 +42,18 @@ test('other compatibility characters are left alone', () => {
   assert.equal(clean(text), text)
 })
 
-function makeDoc(pages, spoken) {
+const defaults = readFileSync(require.resolve('../js/defaults.js'), 'utf8')
+vm.runInContext(defaults.slice(defaults.indexOf('function normalizeWordReplacements('), defaults.indexOf('function escapeHtml(')), context)
+vm.runInContext(readFileSync(require.resolve('../js/speech.js'), 'utf8'), context)
+
+function makeDoc(pages, spoken, wordReplacements = '') {
   const sandbox = vm.createContext({
     rxjs: require('../js/rxjs.umd.min.js'),
     wait: async () => {},
     truncateRepeatedChars: text => text,
-    getSettings: async () => ({}),
+    parseWordReplacements: context.parseWordReplacements,
+    createWordReplacer: context.createWordReplacer,
+    getSettings: async () => ({wordReplacements}),
     getSetting: async () => 1,
     defaults: {pitch: 1, volume: 1},
     config: {langMap: {}},
@@ -73,4 +79,17 @@ test('playback skips pages and paragraphs emptied by cleanup', async () => {
 
 test('a document emptied by cleanup reports no text', async () => {
   await assert.rejects(makeDoc([['\u00ad']], []).play(), /error_no_text/)
+})
+
+test('custom rules match original symbols once before cleanup', async () => {
+  const spoken = []
+  const rules = 'ℝ = real numbers\nR = letter\nhello = hi\n/x/ = 𝐁'
+  await makeDoc([['ℝ R 𝐡𝐞𝐥𝐥𝐨 x']], spoken, rules).play()
+  assert.deepEqual(spoken, ['real numbers letter hello B'])
+})
+
+test('skip pages emptied by replacements and subsequent cleanup', async () => {
+  const spoken = []
+  await makeDoc([['skip\u00ad'], ['next']], spoken, '/skip/ =').play()
+  assert.deepEqual(spoken, ['next'])
 })

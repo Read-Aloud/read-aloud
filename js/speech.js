@@ -5,11 +5,6 @@ function Speech(texts, options) {
   options.rate = rate * rateAdjustment
   this.rate$ = options.rate$ = new rxjs.BehaviorSubject(options.rate)
 
-  const wordReplacements = parseWordReplacements(options.wordReplacements).rules
-  if (wordReplacements.length) {
-    const replaceWords = createWordReplacer(wordReplacements)
-    texts = texts.map(replaceWords)
-  }
   for (var i=0; i<texts.length; i++) if (/[\w)]$/.test(texts[i])) texts[i] += '.';
   if (texts.length) texts = getChunks(texts.join("\n\n"));
 

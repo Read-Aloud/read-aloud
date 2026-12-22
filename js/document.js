@@ -190,33 +190,35 @@ function Doc(source, onEnd) {
   async function readCurrent(rewinded) {
     const page = await source.getTexts(currentIndex).catch(err => null)
     await wait(playbackState, "resumed")
-    if (page) {
-      // Skip pages emptied by cleanup before Speech builds an empty playlist.
-      const texts = page.map(cleanTextForSpeech).filter(text => text.trim())
-      if (texts.length) {
-        foundText = true;
-        return read(texts, rewinded);
-      }
-      else {
-        currentIndex++;
-        return readCurrent();
-      }
-    }
-    else {
+    if (!page) {
       if (!foundText) throw new Error(JSON.stringify({code: "error_no_text"}))
       if (onEnd) onEnd()
+      return
     }
+    if (page.length) {
+      const settings = await getSettings()
+      const sourceTexts = page.map(preprocess)
+      // Match user rules against the original symbols before folding styled letters.
+      const {rules} = parseWordReplacements(settings.wordReplacements)
+      const replaced = rules.length ? sourceTexts.map(createWordReplacer(rules)) : sourceTexts
+      const texts = replaced.map(cleanTextForSpeech).filter(text => text.trim())
+      if (texts.length) {
+        foundText = true
+        return read(texts, sourceTexts, settings, rewinded)
+      }
+    }
+    currentIndex++
+    return readCurrent()
   }
 
-  async function read(texts, rewinded) {
-    texts = texts.map(preprocess)
+  async function read(texts, sourceTexts, settings, rewinded) {
     if (info.detectedLang == null) {
-      const lang = await detectLanguage(texts)
+      const lang = await detectLanguage(sourceTexts)
       await wait(playbackState, "resumed")
       info.detectedLang = lang || "";
     }
     if (activeSpeech) return;
-    activeSpeech = await getSpeech(texts);
+    activeSpeech = await getSpeech(texts, settings);
     await wait(playbackState, "resumed")
     activeSpeech.onEnd = function(err) {
       if (err) {
@@ -257,14 +259,14 @@ function Doc(source, onEnd) {
     }
 
     function combineTexts(output, texts) {
-      for (var i=0; i<texts.length && output.length<minChars; i++) output += (texts[i] + " ");
+      for (var i=0; i<texts.length && output.length<minChars; i++) output += (cleanTextForSpeech(texts[i]) + " ");
       return output;
     }
     function accumulateMore(output, index) {
       return source.getTexts(index, true)
         .then(function(texts) {
           if (!texts) return output;
-          output = combineTexts(output, texts.map(cleanTextForSpeech));
+          output = combineTexts(output, texts);
           return output.length<minChars && index-currentIndex<maxPages ? accumulateMore(output, index+1) : output;
         })
     }
@@ -329,8 +331,7 @@ function Doc(source, onEnd) {
     }
   }
 
-  async function getSpeech(texts) {
-    const settings = await getSettings()
+  async function getSpeech(texts, settings) {
     settings.rate = await getSetting("rate" + (settings.voiceName || ""))
     var lang = (!info.detectedLang || info.lang && info.lang.startsWith(info.detectedLang)) ? info.lang : info.detectedLang;
     console.log("Declared", info.lang, "- Detected", info.detectedLang, "- Chosen", lang)
@@ -338,7 +339,6 @@ function Doc(source, onEnd) {
       rate: settings.rate || defaults.rate,
       pitch: settings.pitch || defaults.pitch,
       volume: settings.volume || defaults.volume,
-      wordReplacements: settings.wordReplacements,
       lang: config.langMap[lang] || lang || 'en-US',
     }
     const voice = await getSpeechVoice(settings.voiceName, options.lang)
