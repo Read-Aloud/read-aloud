@@ -156,10 +156,26 @@ var readAloudDoc = new function() {
   function addNumbering() {
     var children = $(this).children();
     var text = children.length ? getInnerText(children.get(0)) : null;
-    if (text && !text.match(/^[(]?(\d|[a-zA-Z][).])/))
+    if (text && !text.match(/^[(]?(\d|[a-zA-Z][).])/)) {
+      var numbers = getItemNumbers(this, children.get());
       children.each(function(index) {
-        $("<span>").addClass("read-aloud-numbering").text((index +1) + ". ").prependTo(this);
+        $("<span>").addClass("read-aloud-numbering").text(numbers[index] + ". ").prependTo(this);
       })
+    }
+  }
+
+  //numbered lists don't always count up from 1, e.g. <ol start="4">, <ol reversed>, <li value="7">
+  function getItemNumbers(list, items) {
+    if (!/^ol$/i.test(list.tagName)) return items.map(function(item, index) {return index +1});
+    var step = list.reversed ? -1 : 1;
+    var next = parseInt(list.getAttribute("start"));
+    if (isNaN(next)) next = list.reversed ? items.length : 1;
+    return items.map(function(item) {
+      var value = parseInt(item.getAttribute("value"));
+      var number = isNaN(value) ? next : value;
+      next = number + step;
+      return number;
+    })
   }
 
   function dontRead() {
