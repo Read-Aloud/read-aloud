@@ -64,6 +64,7 @@ var readAloudDoc = new function() {
         console.log("Trimmed", head, tail);
       }
     }
+    else textBlocks = addShortLines(textBlocks);
 
     //mark the elements to be read
     var toRead = [];
@@ -123,9 +124,85 @@ var readAloudDoc = new function() {
     };
     var textBlocks = [];
     walk.call(document.body);
-    return textBlocks.filter(function(elem) {
-      return $(elem).is(":visible") && $(elem).offset().left >= 0;
-    })
+    return textBlocks.filter(isOnPage);
+  }
+
+  function isOnPage(elem) {
+    return $(elem).is(":visible") && $(elem).offset().left >= 0;
+  }
+
+  //If one <p> is long enough, all the ones next to it are read, however short. Do the same if each paragraph is in its
+  //own <div>: read the short lines next to them that have the same tag and classes.
+  function addShortLines(textBlocks) {
+    var hasBlock = new Set();
+    textBlocks.forEach(function(elem) {
+      while (elem) {
+        hasBlock.add(elem);
+        elem = elem.parentNode || elem.host || elem.defaultView && elem.defaultView.frameElement;
+      }
+    });
+
+    //the outermost element around a block that has no other text
+    var hasOneLine = new Map();
+    var getLine = function(block) {
+      var line = block;
+      for (var parent = line.parentElement; parent; parent = line.parentElement) {
+        if (!hasOneLine.has(parent)) hasOneLine.set(parent, countLines(parent) == 1);
+        if (!hasOneLine.get(parent)) break;
+        line = parent;
+      }
+      return line;
+    };
+    var countLines = function(elem) {
+      var count = 0;
+      someChildNodes(elem, function(node) {
+        if (node.nodeType == 3 ? node.nodeValue.trim() : hasBlock.has(node) || node.nodeType == 1 && getInnerText(node)) count++;
+        return count > 1;
+      });
+      return count;
+    };
+
+    //one <div> with a long text can be anything, two of the same kind are paragraphs
+    var lines = textBlocks.map(getLine);
+    var kinds = new Map();
+    lines.filter(isSingleLine).forEach(function(line) {
+      if (!kinds.has(line.parentNode)) kinds.set(line.parentNode, []);
+      kinds.get(line.parentNode).push(getKind(line));
+    });
+    var isParagraph = function(elem) {
+      var kind = getKind(elem), siblings = kinds.get(elem.parentNode) || [];
+      return siblings.indexOf(kind) != siblings.lastIndexOf(kind);
+    };
+    var isShortLine = function(elem) {
+      return isParagraph(elem) && isOnPage(elem) && !dontRead.call(elem) && !$(elem).css("display").startsWith("inline")
+        && hasText(elem) && isSingleLine(elem);
+    };
+
+    var result = new Set();
+    lines.forEach(function(line, index) {
+      var before = [], after = [], elem = line;
+      while ((elem = elem.previousElementSibling) && !hasBlock.has(elem)) before.unshift(elem);
+      elem = line;
+      while ((elem = elem.nextElementSibling) && !hasBlock.has(elem)) after.push(elem);
+      before.filter(isShortLine).concat(textBlocks[index], after.filter(isShortLine)).forEach(result.add, result);
+    });
+    return Array.from(result);
+  }
+
+  function getKind(elem) {
+    var classes = Array.from(elem.classList).filter(function(name) {return name != "read-aloud"});
+    return [elem.tagName].concat(classes).join(".");
+  }
+
+  function isSingleLine(elem) {
+    return !getInnerText(elem).includes("\n");
+  }
+
+  //links and captions don't count, and neither do the separators between links
+  function hasText(elem) {
+    return $(elem).is(":visible") && !$(elem).is("a[href], figure, " + self.ignoreTags) && someChildNodes(elem, function(node) {
+      return node.nodeType == 3 ? /[\p{L}\p{N}]/u.test(node.nodeValue) : node.nodeType == 1 && hasText(node);
+    });
   }
 
   function Gaussian() {
