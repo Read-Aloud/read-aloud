@@ -191,7 +191,7 @@ var readAloudDoc = new function() {
 
   function getKind(elem) {
     var classes = Array.from(elem.classList).filter(function(name) {return name != "read-aloud"});
-    return [elem.tagName].concat(classes).join(".");
+    return [elem.tagName].concat(classes.sort()).join(".");
   }
 
   function isSingleLine(elem) {

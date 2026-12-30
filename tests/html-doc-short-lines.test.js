@@ -90,9 +90,9 @@ test('the order is kept around a frame or a shadow root that has text', () => {
   }
 })
 
-test('the class added when the page was read before makes no difference', () => {
-  const [a, b] = [h('div.text.read-aloud', long(1)), h('div.text', long(2))]
-  h('body', h('div', a, h('div.text', 'He ran.'), b))
+test('the class added when the page was read before and the order of the classes make no difference', () => {
+  const [a, b] = [h('div.text.wide.read-aloud', long(1)), h('div.text.wide', long(2))]
+  h('body', h('div', a, h('div.wide.text', 'He ran.'), b))
   assert.deepEqual(read([a, b]), [long(1), 'He ran.', long(2)])
 })
 
