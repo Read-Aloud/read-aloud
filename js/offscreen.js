@@ -25,6 +25,7 @@
       current$.value.playbackState$.next("resumed")
       return true
     }
+    openMediaSession(options.title, method => sendToPlayer({method}))
     current$.next({
       id,
       url,
@@ -51,7 +52,7 @@
   }
 
   // Register only after state and the audio subscription are initialized.
-  registerMessageListener("offscreen", {ping: () => true, play, pause, stop, setRate})
+  registerMessageListener("offscreen", {ping: () => true, play, pause, stop, setRate, closeMediaSession})
 
   async function sendToPlayer(message) {
     message.dest = "player"

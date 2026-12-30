@@ -390,7 +390,18 @@ function closeDoc() {
     activeDoc.close();
     activeDoc = null;
     idleSubject.next(true)
+    releaseMediaSession()
   }
+}
+
+// Set once the current document has played audio of ours, as opposed to speech by the browser's own voices
+var hasMediaSession = false
+
+function releaseMediaSession() {
+  if (!hasMediaSession) return
+  hasMediaSession = false
+  if (brapi.offscreen) queueOffscreenCommand(() => sendToOffscreen({method: "closeMediaSession"})).catch(() => {})
+  else closeMediaSession()
 }
 
 function forward() {
@@ -440,9 +451,12 @@ function playAudio(urlPromise, options, playbackState$) {
     : activeDoc ? activeDoc.getActiveSpeech() : Promise.resolve(null)).pipe(
     rxjs.switchMap(speech => {
       const rate$ = speech?.rate$ || rxjs.of(options.rate || 1)
+      audioOptions.title = activeDoc && activeDoc.getTitle()
+      hasMediaSession = true
       if (brapi.offscreen) {
         return playAudioOffscreen(urlPromise, audioOptions, playbackState$, rate$)
       } else {
+        openMediaSession(audioOptions.title, method => messageHandlers[method]())
         return playAudioHere(requestAudioPlaybackPermission().then(() => urlPromise), audioOptions, playbackState$, rate$)
       }
     })

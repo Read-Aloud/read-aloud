@@ -917,6 +917,59 @@ function truncateRepeatedChars(text, max) {
   return result
 }
 
+// Actions of the system's media controls (media keys, headset buttons, the OS media panel) and the player methods
+// they call. Without handlers the browser would pause the audio element itself, unknown to the player.
+const MEDIA_SESSION_ACTIONS = {
+  play: "resume",
+  pause: "pause",
+  stop: "stop",
+  previoustrack: "rewind",
+  nexttrack: "forward",
+}
+
+// To be called in the document that plays the audio. Sentences are separate audio files, so the session stays open
+// between them, until closeMediaSession().
+function openMediaSession(title, invokePlayer) {
+  const session = navigator.mediaSession
+  if (!session) return
+  title = title || "Read Aloud"
+  if (!session.metadata || session.metadata.title != title) {
+    session.metadata = new MediaMetadata({
+      title,
+      artist: "Read Aloud",
+      artwork: [{src: brapi.runtime.getURL("img/icon.png")}]
+    })
+  }
+  for (const action in MEDIA_SESSION_ACTIONS) {
+    setMediaSessionHandler(action, () => {
+      Promise.resolve()
+        .then(() => invokePlayer(MEDIA_SESSION_ACTIONS[action]))
+        .catch(console.error)
+    })
+  }
+}
+
+function closeMediaSession() {
+  const session = navigator.mediaSession
+  if (!session) return
+  session.metadata = null
+  session.playbackState = "none"
+  for (const action in MEDIA_SESSION_ACTIONS) setMediaSessionHandler(action, null)
+}
+
+function setMediaSessionHandler(action, handler) {
+  try {
+    navigator.mediaSession.setActionHandler(action, handler)
+  }
+  catch (err) {
+    // The browser doesn't know this action
+  }
+}
+
+function setMediaSessionState(state) {
+  if (navigator.mediaSession) navigator.mediaSession.playbackState = state
+}
+
 function playAudioHere(urlPromise, options, playbackState$, rate$ = rxjs.of(options.rate || 1)) {
   const audio = getSingletonAudio()
   const silenceTrack = getSilenceTrack()
@@ -948,6 +1001,7 @@ function playAudioHere(urlPromise, options, playbackState$, rate$ = rxjs.of(opti
         ),
         playbackState$.pipe(
           rxjs.distinctUntilChanged(),
+          rxjs.tap(state => setMediaSessionState(state == "resumed" ? "playing" : "paused")),
           rxjs.switchMap(state =>
             rxjs.iif(
               () => state == "resumed",

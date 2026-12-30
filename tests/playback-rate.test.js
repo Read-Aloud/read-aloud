@@ -144,8 +144,9 @@ test('audio routing uses the active speech rate for remote sentence audio and bo
     const rate$ = new rxjs.BehaviorSubject(1.9)
     let received
     const play = (...args) => {received = args; return rxjs.of('started')}
-    const context = vm.createContext({rxjs, activeDoc: {getActiveSpeech: async () => ({rate$})},
+    const context = vm.createContext({rxjs, activeDoc: {getActiveSpeech: async () => ({rate$}), getTitle: () => null},
       brapi: {offscreen}, playAudioHere: play, playAudioOffscreen: play,
+      openMediaSession() {},
       requestAudioPlaybackPermission: async () => {},
     })
     const code = source('player')
@@ -159,7 +160,7 @@ test('cloud audio binds its speech rate during construction, before the document
   const rxjs = require('../js/rxjs.umd.min.js')
   const rate$ = new rxjs.BehaviorSubject(1.4)
   let received
-  const context = vm.createContext({rxjs, activeDoc: {getActiveSpeech: async () => null},
+  const context = vm.createContext({rxjs, activeDoc: {getActiveSpeech: async () => null, getTitle: () => null},
     brapi: {offscreen: true}, playAudioOffscreen: (...args) => {received = args; return rxjs.of('started')},
   })
   const code = source('player')
@@ -178,6 +179,7 @@ test('offscreen speed commands affect only their audio session and never resume 
   vm.runInNewContext(source('offscreen'), {rxjs, console,
     registerMessageListener: (_, h) => handlers = h,
     playAudioHere: (_, options, state, rate) => {currentRate$ = rate; state$ = state; return rxjs.NEVER},
+    openMediaSession() {}, closeMediaSession() {},
     brapi: {runtime: {sendMessage: async () => {}}},
   })
   handlers.play('url', {rate: 1}, 'one')

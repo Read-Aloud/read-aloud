@@ -32,7 +32,12 @@ function TabSource() {
       if (uri.startsWith("contentscript:")) {
         const tabId = Number(uri.substr(14))
         sendToSource = sendToContentScript.bind(null, tabId)
-        return sendToSource({method: "getDocumentInfo"})
+        return Promise.all([
+          sendToSource({method: "getDocumentInfo"}),
+          brapi.tabs.get(tabId).catch(() => null)
+        ])
+          // The title is shown in the system's media controls: keep that of a private tab out of them
+          .then(([info, tab]) => tab && !tab.incognito ? info : {...info, title: null})
       }
       else if (uri.startsWith("epubreader:")) {
         const extensionId = uri.substr(11)
@@ -194,6 +199,7 @@ function Doc(source, onEnd) {
   this.pause = pause;
   this.getState = getState;
   this.getActiveSpeech = getActiveSpeech;
+  this.getTitle = () => info && info.title;
   this.forward = forward;
   this.rewind = rewind;
   this.seek = seek;

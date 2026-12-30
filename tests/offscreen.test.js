@@ -82,6 +82,7 @@ function offscreenFixture() {
     rxjs, console, errorToJson: e => ({message:e.message}),
     registerMessageListener: (_, h) => handlers = h,
     playAudioHere: (_, options, state) => {starts++; state.subscribe(x => states.push(x)); return rxjs.NEVER},
+    openMediaSession() {}, closeMediaSession() {},
     brapi: {runtime: {sendMessage: async event => events.push(event)}}
   })
   return {get handlers() {return handlers}, starts: () => starts, states}
