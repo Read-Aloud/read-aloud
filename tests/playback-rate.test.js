@@ -111,9 +111,9 @@ test('native and Google network voices reject live rate changes without restarti
 test('audio rate changes apply without seeking, playing, or resuming the audio element', () => {
   const rxjs = require('../js/rxjs.umd.min.js')
   const audio = {currentTime: 12, play() {throw new Error('must stay paused')}, pause() {}}
-  const context = vm.createContext({rxjs, getSingletonAudio: () => audio, getSilenceTrack: () => ({start() {}, stop() {}})})
+  const context = vm.createContext({rxjs, getSingletonAudio: () => audio})
   const defaults = source('defaults')
-  vm.runInContext(defaults.slice(defaults.indexOf('function playAudio('), defaults.indexOf('function makeSilenceTrack(')), context)
+  vm.runInContext(defaults.slice(defaults.indexOf('function playAudio('), defaults.indexOf('function escapeXml(')), context)
   const rate$ = new rxjs.BehaviorSubject(1)
   const playback = context.playAudio(rxjs.of('audio-url'), {rate: 1, rateAdjust: 1.1}, new rxjs.BehaviorSubject('paused'), rate$).subscribe()
   rate$.next(1.8)
@@ -386,9 +386,9 @@ test('Firefox cloud audio uses the owning speech rate without an active-document
   const rxjs = require('../js/rxjs.umd.min.js')
   const audio = {}
   const rate$ = new rxjs.BehaviorSubject(1.4)
-  const context = vm.createContext({rxjs, getSingletonAudio: () => audio, getSilenceTrack: () => ({})})
+  const context = vm.createContext({rxjs, getSingletonAudio: () => audio})
   const code = source('defaults')
-  vm.runInContext(code.slice(code.indexOf('function playAudio('), code.indexOf('function makeSilenceTrack(')), context)
+  vm.runInContext(code.slice(code.indexOf('function playAudio('), code.indexOf('function escapeXml(')), context)
   const subscription = context.playAudio(rxjs.of('url'), {rate: 1, rate$}, rxjs.of('paused')).subscribe()
   assert.equal(audio.playbackRate, 1.4)
   rate$.next(2)

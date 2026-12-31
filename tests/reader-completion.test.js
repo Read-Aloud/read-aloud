@@ -34,7 +34,7 @@ test('player records natural completion, resets on start/stop, and ignores stale
   const context = vm.createContext({
     activeDoc: null, playbackCompleted: false,
     Doc: function(_, end) {this.end = end; this.close = this.stop = () => {}; docs.push(this)},
-    handleError() {}, silenceLoop: {play: async () => {}, pause() {}}, cancelStartup() {},
+    handleError() {}, cancelStartup() {},
   })
   vm.runInContext(source.slice(source.indexOf('function openDoc('), source.indexOf('function forward(')), context)
   vm.runInContext(source.slice(source.indexOf('function stop()'), source.indexOf('function stop()') + source.slice(source.indexOf('function stop()')).indexOf('\n}') + 2), context)
