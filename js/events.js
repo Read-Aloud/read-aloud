@@ -2,8 +2,6 @@
 var activeDoc;
 var playbackError = null;
 var playbackCompleted = false;
-var silenceLoop = new Audio("sound/silence.opus");
-silenceLoop.loop = true;
 const pdfViewerCheckIn$ = new rxjs.Subject()
 
 const audioPlayer = immediate(() => {
@@ -529,7 +527,7 @@ async function startTab(task) {
     openDoc(source, err => { if (err) playbackError = err })
     task.source = null
     doc = task.doc = activeDoc
-    await doc.play()
+    await playWithKeepAlive(doc)
     check()
     if (fallback) await openPopupWindow(tab.id)
   }
@@ -555,7 +553,7 @@ function resume() {
 }
 
 function playDocument(doc) {
-  return doc.play().catch(err => {
+  return playWithKeepAlive(doc).catch(err => {
     if (err.name == "CancellationException" || activeDoc !== doc) return
     playbackError = err
     handleError(err)
@@ -593,6 +591,7 @@ async function setRate(rate) {
 }
 
 function pause() {
+  stopAudioKeepAlive()
   if (activeDoc) return activeDoc.pause();
   else return Promise.resolve();
 }
@@ -618,14 +617,56 @@ function openDoc(source, onEnd) {
     if (typeof onEnd == "function") onEnd(err)
   })
   activeDoc = doc
-  silenceLoop.play().catch(console.error)
 }
 
 function closeDoc() {
   if (activeDoc) {
     activeDoc.close();
     activeDoc = null;
-    silenceLoop.pause();
+    stopAudioKeepAlive()
+  }
+}
+
+// Keep Bluetooth audio active between utterances. Loop decoded samples so
+// Firefox never has to seek the media decoder back to the start (#522).
+var keepAliveContext, silenceBuffer
+
+function playWithKeepAlive(doc) {
+  if (!keepAliveContext) startAudioKeepAlive()
+  return doc.play()
+}
+
+async function startAudioKeepAlive() {
+  let context
+  try {
+    context = keepAliveContext = new AudioContext()
+    if (!silenceBuffer) {
+      silenceBuffer = fetch("sound/silence.opus")
+        .then(response => response.arrayBuffer())
+        .then(data => context.decodeAudioData(data))
+        .catch(err => {
+          silenceBuffer = null
+          throw err
+        })
+    }
+    const [buffer] = await Promise.all([silenceBuffer, context.resume()])
+    if (context !== keepAliveContext) return
+    const source = context.createBufferSource()
+    source.buffer = buffer
+    source.loop = true
+    source.connect(context.destination)
+    source.start()
+  }
+  catch (err) {
+    if (context === keepAliveContext) stopAudioKeepAlive()
+    console.warn("Cannot keep Bluetooth audio active", err)
+  }
+}
+
+function stopAudioKeepAlive() {
+  if (keepAliveContext) {
+    keepAliveContext.close().catch(console.warn)
+    keepAliveContext = null
   }
 }
 

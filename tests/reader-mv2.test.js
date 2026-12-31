@@ -21,7 +21,6 @@ function fixture({ready = async () => {}, play = async () => {}, overlay = async
     showReader: async tab => {calls.push(['overlay', tab.id]); await overlay(tab)},
     openPopupWindow: async id => calls.push(['fallback', id]),
     handleError() {}, errorToJson: err => ({message: err.message}),
-    silenceLoop: {play: async () => {}, pause() {}},
     TabSource: function(id) {
       this.id = id
       this.ready = ready(id)
@@ -249,3 +248,74 @@ for (const readyState of ['loading', 'complete']) {
     await promise
   })
 }
+
+function bluetoothFixture() {
+  const f = fixture()
+  const contexts = []
+  const buffer = {}
+  const decode = deferred()
+  let decodes = 0
+  f.context.fetch = async url => {
+    assert.equal(url, 'sound/silence.opus')
+    return {arrayBuffer: async () => new ArrayBuffer(1)}
+  }
+  f.context.AudioContext = class {
+    constructor() { contexts.push(this) }
+    destination = {}
+    decodeAudioData() { decodes++; return decode.promise }
+    createBufferSource() {
+      return this.source = {
+        connect(target) { this.target = target },
+        start() { this.started = true },
+      }
+    }
+    async resume() { this.running = true }
+    async close() { this.running = false }
+  }
+  return {...f, contexts, buffer, decode, decodes: () => decodes}
+}
+
+test('Bluetooth keep-alive loops one decoded buffer and closes on pause, stop and completion', async () => {
+  const {context, docs, contexts, buffer, decode, decodes} = bluetoothFixture()
+  decode.resolve(buffer)
+  await context.playTab(2)
+  await context.resume()
+  await tick()
+  assert.equal(contexts.length, 1)
+  const first = contexts[0]
+  assert.equal(first.source.buffer, buffer)
+  assert.equal(first.source.loop, true)
+  assert.equal(first.source.target, first.destination)
+  assert.ok(first.source.started && first.running)
+  await context.pause()
+  assert.equal(first.running, false)
+  await context.resume()
+  await tick()
+  assert.equal(contexts[1].source.buffer, buffer)
+  assert.equal(decodes(), 1)
+  await context.stop()
+  assert.equal(contexts[1].running, false)
+  await context.playTab(2)
+  docs.at(-1).end()
+  assert.equal(contexts[2].running, false)
+})
+
+test('late decoding only starts the current Bluetooth source', async () => {
+  const {context, contexts, decode, buffer} = bluetoothFixture()
+  await context.playTab(2)
+  await context.pause()
+  await context.resume()
+  decode.resolve(buffer)
+  await tick()
+  assert.equal(contexts[0].source, undefined)
+  assert.ok(contexts[1].source.started)
+})
+
+test('decode failure closes the context without interrupting speech', async () => {
+  const {context, calls, contexts, decode} = bluetoothFixture()
+  await context.playTab(2)
+  decode.reject(new Error('decode failed'))
+  await tick()
+  assert.equal(contexts[0].running, false)
+  assert.deepEqual(calls.at(-1), ['play', 2])
+})

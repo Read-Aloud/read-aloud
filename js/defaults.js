@@ -406,8 +406,6 @@ var getSingletonAudio = lazy(() => {
   return audio
 })
 
-var getSilenceTrack = lazy(() => makeSilenceTrack())
-
 // Only extension pages inherit the Options theme; content scripts must not
 // restyle the article or wait for an already-fired DOMContentLoaded event.
 if (location.protocol == "moz-extension:") immediate(async () => {
@@ -1240,40 +1238,6 @@ function getHotkeySettingsUrl() {
   return brapi.runtime.getURL("shortcuts.html")
 }
 
-function StateMachine(states) {
-  if (!states.IDLE) throw new Error("Missing IDLE state");
-  var currentStateName = "IDLE";
-  var lock = 0;
-  this.trigger = function(eventName) {
-    var args = Array.prototype.slice.call(arguments, 1);
-    if (lock) throw new Error("Cannot trigger an event while inside an event handler");
-    lock++;
-    try {
-      var currentState = states[currentStateName];
-      if (currentState[eventName]) {
-        var nextStateName = (typeof currentState[eventName] == "string") ? currentState[eventName] : currentState[eventName].apply(currentState, args);
-        if (nextStateName) {
-          if (typeof nextStateName == "string") {
-            if (states[nextStateName]) {
-              currentStateName = nextStateName;
-              if (states[currentStateName].onTransitionIn) states[currentStateName].onTransitionIn();
-            }
-            else throw new Error("Unknown next-state " + nextStateName);
-          }
-          else throw new Error("Event handler must return next-state's name or null to stay in same state");
-        }
-      }
-      else throw new Error("No handler '" + eventName + "' in state " + currentStateName);
-    }
-    finally {
-      lock--;
-    }
-  }
-  this.getState = function() {
-    return currentStateName;
-  }
-}
-
 function getAuthToken(opts) {
   if (!opts) opts = {};
   return getSettings(["authToken"])
@@ -1811,7 +1775,6 @@ function repeat(opt) {
 
 function playAudio(urlPromise, options, playbackState$, rate$ = options.rate$ || rxjs.of(options.rate || 1)) {
   const audio = getSingletonAudio()
-  const silenceTrack = getSilenceTrack()
   return rxjs.from(urlPromise).pipe(
     rxjs.exhaustMap(url =>
       new rxjs.Observable(observer => {
@@ -1846,7 +1809,6 @@ function playAudio(urlPromise, options, playbackState$, rate$ = options.rate$ ||
               rxjs.defer(async () => {
                 try {
                   await audio.play()
-                  silenceTrack.start()
                 } catch (err) {
                   if (err instanceof DOMException) throw new Error(err.name || err.message)
                   else throw err
@@ -1855,7 +1817,6 @@ function playAudio(urlPromise, options, playbackState$, rate$ = options.rate$ ||
                 rxjs.exhaustMap(() => rxjs.NEVER),
                 rxjs.finalize(() => {
                   audio.pause()
-                  silenceTrack.stop()
                 })
               ),
               rxjs.EMPTY
@@ -1866,48 +1827,6 @@ function playAudio(urlPromise, options, playbackState$, rate$ = options.rate$ ||
     ),
     rxjs.takeWhile(event => event.type != "end", true)
   )
-}
-
-function makeSilenceTrack() {
-  const audio = new Audio("sound/silence.opus")
-  audio.loop = true
-  const stateMachine = new StateMachine({
-    IDLE: {
-      start() {
-        audio.play().catch(console.error)
-        return "PLAYING"
-      },
-      stop() {}
-    },
-    PLAYING: {
-      start() {},
-      stop() {
-        return "STOPPING"
-      }
-    },
-    STOPPING: {
-      onTransitionIn() {
-        this.timer = setTimeout(() => stateMachine.trigger("onStop"), 15*1000)
-      },
-      onStop() {
-        audio.pause()
-        return "IDLE"
-      },
-      start() {
-        clearTimeout(this.timer)
-        return "PLAYING"
-      },
-      stop() {}
-    }
-  })
-  return {
-    start() {
-      stateMachine.trigger("start")
-    },
-    stop() {
-      stateMachine.trigger("stop")
-    }
-  }
 }
 
 function escapeXml(unsafe) {
