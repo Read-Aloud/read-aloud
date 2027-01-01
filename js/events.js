@@ -209,6 +209,62 @@ const pocketTtsHost = immediate(() => {
 })
 
 
+/**
+ * NeuTTS
+ */
+const neuttsHost = immediate(() => {
+  const tabSubject = new rxjs.BehaviorSubject(null)
+  return {
+    setTab(tab) {
+      const prevTab = tabSubject.getValue()
+      if (prevTab && prevTab.id != tab.id) closeStaleEngineTab(prevTab, "neutts-host")
+      tabSubject.next(tab)
+    },
+    isSuperseded(tab) {
+      const currentTab = tabSubject.getValue()
+      return currentTab != null && currentTab.id != tab.id
+    },
+    async ready({requestFocus}) {
+      if (requestFocus) {
+        const windows = brapi.extension.getViews({type: "popup"})
+        for (const w of windows) w.close()
+      }
+      try {
+        const tab = tabSubject.getValue()
+        if (!tab) throw "Absent"
+        const status = await this.sendRequest("areYouThere")
+        if (status != true) throw "Absent"
+        if (requestFocus) {
+          await Promise.all([
+            chrome.windows.update(tab.windowId, {focused: true}),
+            chrome.tabs.update(tab.id, {active: true})
+          ])
+        }
+      }
+      catch (err) {
+        const staleTab = tabSubject.getValue()
+        if (staleTab) closeStaleEngineTab(staleTab, "neutts-host")
+        tabSubject.next(null)
+        await brapi.tabs.create({url: "https://neutts.ttstool.com/", pinned: true, active: requestFocus})
+        await rxjs.firstValueFrom(tabSubject.pipe(rxjs.filter(x => x)))
+      }
+    },
+    async sendRequest(method, args) {
+      const tab = tabSubject.getValue()
+      const {error, result} = await brapi.tabs.sendMessage(tab.id, {
+        to: "neutts-host",
+        type: "request",
+        id: String(Math.random()),
+        method,
+        args
+      })
+      return error ? Promise.reject(error) : result
+    },
+    eventSubject: new rxjs.Subject()
+  }
+})
+
+
 const nghiTtsHost = immediate(() => {
   const tabSubject = new rxjs.BehaviorSubject(null)
   return {
@@ -284,6 +340,7 @@ const engineHosts = {
   piper: piperHost,
   supertonic: supertonicHost,
   pockettts: pocketTtsHost,
+  neutts: neuttsHost,
   nghitts: nghiTtsHost,
 }
 
@@ -357,6 +414,15 @@ var handlers = {
   },
   onPocketTtsEvent(event) {
     pocketTtsHost.eventSubject.next(event)
+  },
+  manageNeuttsVoices() {
+    return neuttsHost.ready({requestFocus: true})
+  },
+  neuttsServiceReady() {
+    neuttsHost.setTab(this.sender.tab)
+  },
+  onNeuttsEvent(event) {
+    neuttsHost.eventSubject.next(event)
   },
   manageNghiTtsVoices() {
     return nghiTtsHost.ready({requestFocus: true})

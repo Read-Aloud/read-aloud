@@ -53,6 +53,9 @@
   "options_enable_pockettts_voices": {
     "message": "Pocket-TTS-Stimmen installieren..."
   },
+  "options_enable_neutts_voices": {
+    "message": "NeuTTS-Stimmen installieren..."
+  },
   "options_enable_nghitts_voices": {
     "message": "NghiTTS-Stimmen installieren..."
   },

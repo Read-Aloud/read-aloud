@@ -53,6 +53,9 @@
   "options_enable_pockettts_voices": {
     "message": "Installer Pocket-TTS-stemmer..."
   },
+  "options_enable_neutts_voices": {
+    "message": "Installer NeuTTS-stemmer..."
+  },
   "options_enable_nghitts_voices": {
     "message": "Installer NghiTTS-stemmer..."
   },

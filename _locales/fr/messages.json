@@ -53,6 +53,9 @@
   "options_enable_pockettts_voices": {
     "message": "Installer les voix Pocket TTS..."
   },
+  "options_enable_neutts_voices": {
+    "message": "Installer les voix NeuTTS..."
+  },
   "options_enable_nghitts_voices": {
     "message": "Installer les voix NghiTTS..."
   },
