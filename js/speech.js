@@ -5,17 +5,12 @@ function Speech(texts, options) {
   options.rate = rate * rateAdjustment
   this.rate$ = options.rate$ = new rxjs.BehaviorSubject(options.rate)
 
-  const wordReplacements = parseWordReplacements(options.wordReplacements).rules
-  if (wordReplacements.length) {
-    const replaceWords = createWordReplacer(wordReplacements)
-    texts = texts.map(replaceWords)
-  }
   for (var i=0; i<texts.length; i++) if (/[\w)]$/.test(texts[i])) texts[i] += '.';
   if (texts.length) texts = getChunks(texts.join("\n\n"));
 
   const engine = pickEngine()
   const canChangeRate = engine.stop == null || engine === piperTtsEngine
-    || engine === supertonicTtsEngine || engine === pocketTtsEngine
+    || engine === supertonicTtsEngine || engine === pocketTtsEngine || engine === neuttsEngine
   const statusId = crypto.randomUUID()
   let navigationRevision = 0
   let enginePlaybackState
@@ -50,6 +45,7 @@ function Speech(texts, options) {
     if (isPiperVoice(options.voice)) return piperTtsEngine;
     if (isSupertonicVoice(options.voice)) return supertonicTtsEngine;
     if (isPocketTtsVoice(options.voice)) return pocketTtsEngine;
+    if (isNeuttsVoice(options.voice)) return neuttsEngine;
     if (isNghiTtsVoice(options.voice)) return nghiTtsEngine;
     if (isAzure(options.voice)) return azureTtsEngine;
     if (isOpenai(options.voice)) return openaiTtsEngine;
@@ -88,7 +84,7 @@ function Speech(texts, options) {
       // Translate's jQ1olc RPC returns no audio above 200 characters in our
       // ASCII boundary probe (2026-10-10); see docs/tts-limit-verification.md.
       if (isGoogleTranslate(options.voice)) return new CharBreaker(200, punctuator).breakText(text);
-      else if (isPiperVoice(options.voice) || isSupertonicVoice(options.voice) || isPocketTtsVoice(options.voice) || isNghiTtsVoice(options.voice)) return [text];
+      else if (isPiperVoice(options.voice) || isSupertonicVoice(options.voice) || isPocketTtsVoice(options.voice) || isNeuttsVoice(options.voice) || isNghiTtsVoice(options.voice)) return [text];
       // Prefer 750-character synthesis chunks; combine small paragraphs up to
       // 200 characters to reduce request overhead while retaining boundaries.
       else return new CharBreaker(750, punctuator, 200).breakText(text);
@@ -123,6 +119,7 @@ function Speech(texts, options) {
           case piperTtsEngine: return 'Piper'
           case supertonicTtsEngine: return 'Supertonic'
           case pocketTtsEngine: return 'PocketTTS'
+          case neuttsEngine: return 'NeuTTS'
           case nghiTtsEngine: return 'NghiTTS'
         }
       })
@@ -659,34 +656,4 @@ function EastAsianPunctuator() {
     }
     return result;
   }
-}
-
-function createWordReplacer(rules) {
-  const regexRules = rules.filter(rule => rule.pattern)
-  const replaceLiteralWords = createLiteralWordReplacer(rules.filter(rule => !rule.pattern))
-  return text => {
-    text = replaceLiteralWords(text)
-    for (const rule of regexRules) text = text.replace(rule.pattern, rule.to)
-    return text
-  }
-}
-
-function createLiteralWordReplacer(rules) {
-  if (!rules.length) return text => text
-  const lookup = Object.create(null)
-  rules.forEach(rule => lookup[rule.from.toLowerCase()] = rule.to)
-
-  const sources = rules
-    .map(rule => rule.from)
-    .sort((a, b) => b.length - a.length)
-    .map(from => from.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))
-
-  const pattern = new RegExp(
-    "(^|[^\\p{L}\\p{N}_])(" + sources.join("|") + ")(?=$|[^\\p{L}\\p{N}_])",
-    "giu"
-  )
-  return text => text.replace(pattern, (match, prefix, source) => {
-    const key = source.toLowerCase()
-    return prefix + (key in lookup ? lookup[key] : source)
-  })
 }

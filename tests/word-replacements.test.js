@@ -5,7 +5,7 @@ const vm = require('node:vm')
 const context = vm.createContext({})
 const defaults = readFileSync(require.resolve('../js/defaults.js'), 'utf8')
 vm.runInContext(defaults.slice(defaults.indexOf('function normalizeWordReplacements('), defaults.indexOf('function escapeHtml(')), context)
-vm.runInContext(readFileSync(require.resolve('../js/speech.js'), 'utf8'), context)
+vm.runInContext(readFileSync(require.resolve('../js/document.js'), 'utf8'), context)
 const parse = context.parseWordReplacements
 const replace = rules => context.createWordReplacer(parse(rules).rules)
 

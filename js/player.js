@@ -88,6 +88,31 @@ const pocketTtsDispatcher = makeDispatcher("pocket-host", {
 })
 
 
+const neuttsSubject = new rxjs.Subject()
+const neutts$ = rxjs.defer(() => {
+  createNeuttsFrame()
+  return neuttsSubject
+}).pipe(
+  rxjs.shareReplay({bufferSize: 1, refCount: false}),
+  rxjs.tap(raiseNeuttsFrame)
+)
+const neuttsCallbacks = new rxjs.Subject()
+const neuttsDispatcher = makeDispatcher("neutts-host", {
+  advertiseVoices({voices}, sender) {
+    updateSettings({neuttsVoices: voices})
+    neuttsSubject.next(sender)
+  },
+  onStart: args => neuttsCallbacks.next({type: "start", ...args}),
+  onSentence: args => neuttsCallbacks.next({type: "sentence", ...args}),
+  onParagraph: args => neuttsCallbacks.next({type: "paragraph", ...args}),
+  onEnd: args => neuttsCallbacks.next({type: "end", ...args}),
+  onError: args => neuttsCallbacks.next({type: "error", ...args}),
+  audioPlay: args => audioPlayer.play(args.src, args.rate, args.volume),
+  audioPause: () => audioPlayer.pause(),
+  audioResume: () => audioPlayer.resume(),
+})
+
+
 const nghiTtsSubject = new rxjs.Subject()
 const nghiTtsObservable = rxjs.defer(() => {
   createNghiTtsFrame()
@@ -182,6 +207,14 @@ window.addEventListener("message", event => {
     }
   }, send)
 
+  neuttsDispatcher.dispatch(event.data, {
+    sendRequest(method, args) {
+      const id = String(Math.random())
+      send({from: "neutts-host", to: "neutts-service", type: "request", id, method, args})
+      return neuttsDispatcher.waitForResponse(id)
+    }
+  }, send)
+
   nghiTtsDispatcher.dispatch(event.data, {
     sendRequest(method, args) {
       const id = String(Math.random())
@@ -208,12 +241,13 @@ if (queryString.has("autoclose")) {
     piperSubject.pipe(rxjs.startWith(null)),
     supertonicSubject.pipe(rxjs.startWith(null)),
     pocketTtsSubject.pipe(rxjs.startWith(null)),
+    neuttsSubject.pipe(rxjs.startWith(null)),
     nghiTtsSubject.pipe(rxjs.startWith(null))
   ).pipe(
-    rxjs.switchMap(([isIdle, piper, supertonic, pocketTts, nghiTts]) =>
+    rxjs.switchMap(([isIdle, piper, supertonic, pocketTts, neutts, nghiTts]) =>
       rxjs.iif(
         () => isIdle,
-        rxjs.timer(queryString.get("autoclose") == "long" || piper || supertonic || pocketTts || nghiTts ? 15*60*1000 : 5*60*1000),
+        rxjs.timer(queryString.get("autoclose") == "long" || piper || supertonic || pocketTts || neutts || nghiTts ? 15*60*1000 : 5*60*1000),
         rxjs.EMPTY
       )
     )
@@ -239,6 +273,7 @@ var messageHandlers = {
   managePiperVoices,
   manageSupertonicVoices,
   managePocketTtsVoices,
+  manageNeuttsVoices,
   manageNghiTtsVoices,
   getLastUrl: () => lastUrlPromise,
 }
@@ -693,6 +728,41 @@ function createPocketTtsFrame() {
 function raisePocketTtsFrame() {
   const maxZ = $('iframe').get().reduce((max, f) => Math.max(max, Number(f.style.zIndex) || 0), 0)
   $('#pockettts-frame').css('z-index', maxZ + 1)
+}
+
+function manageNeuttsVoices() {
+  if (isEmbedded) {
+    return "POPOUT"
+  } else {
+    rxjs.firstValueFrom(neutts$)
+      .catch(console.error)
+    brapi.tabs.getCurrent()
+      .then(tab => Promise.all([
+        brapi.windows.update(tab.windowId, {focused: true}),
+        brapi.tabs.update(tab.id, {active: true})
+      ]))
+      .catch(console.error)
+    return "OK"
+  }
+}
+
+function createNeuttsFrame() {
+  const f = document.createElement("iframe")
+  f.id = "neutts-frame"
+  f.src = "https://neutts.ttstool.com/"
+  f.allow = "cross-origin-isolated"
+  f.style.position = "absolute"
+  f.style.left =
+  f.style.top = "0"
+  f.style.width =
+  f.style.height = "100%"
+  f.style.borderWidth = "0"
+  document.body.appendChild(f)
+}
+
+function raiseNeuttsFrame() {
+  const maxZ = $('iframe').get().reduce((max, f) => Math.max(max, Number(f.style.zIndex) || 0), 0)
+  $('#neutts-frame').css('z-index', maxZ + 1)
 }
 
 function manageNghiTtsVoices() {

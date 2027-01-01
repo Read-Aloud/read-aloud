@@ -160,6 +160,7 @@ const voices$ = rxjs.combineLatest({
   piperVoices: observeSetting("piperVoices"),
   supertonicVoices: observeSetting("supertonicVoices"),
   pocketTtsVoices: observeSetting("pocketTtsVoices"),
+  neuttsVoices: observeSetting("neuttsVoices"),
   nghiTtsVoices: observeSetting("nghiTtsVoices"),
   authToken: observeSetting("authToken"),
   ttsVoicesChanged: brapi.tts?.onVoicesChanged
@@ -173,6 +174,7 @@ const voices$ = rxjs.combineLatest({
     phoneTtsEngine.getVoices(),
     settings.supertonicVoices || [],
     settings.pocketTtsVoices || [],
+    settings.neuttsVoices || [],
     settings.piperVoices || [],
     settings.nghiTtsVoices || [],
     settings.openaiCreds ? openaiTtsEngine.getVoices() : [],
@@ -282,6 +284,10 @@ function isSupertonicVoice(voice) {
 
 function isPocketTtsVoice(voice) {
   return /^PocketTTS /.test(voice.voiceName)
+}
+
+function isNeuttsVoice(voice) {
+  return /^NeuTTS /.test(voice.voiceName)
 }
 
 function isNghiTtsVoice(voice) {

@@ -4,7 +4,7 @@ const fs = require('node:fs')
 const vm = require('node:vm')
 const rxjs = require('../js/rxjs.umd.min.js')
 const managerSource = fs.readFileSync('js/offscreen-manager.js', 'utf8')
-function fixture({existing = false, detection = 'hasDocument'} = {}) {
+function fixture({existing = false, detection = 'hasDocument', timeout = 15} = {}) {
   let present = existing, creates = 0, pings = 0
   const api = {runtime: {getURL: path => 'extension://' + path, sendMessage: async () => {pings++; return present}}, offscreen: {
     createDocument: async () => {creates++; present = true}
@@ -17,7 +17,7 @@ function fixture({existing = false, detection = 'hasDocument'} = {}) {
   }
   const context = vm.createContext({setTimeout, clearTimeout, console})
   vm.runInContext(managerSource, context)
-  return {api, clients, ensure: context.makeOffscreenManager(api, clients, {timeout: 15, pollInterval: 1}),
+  return {api, clients, ensure: context.makeOffscreenManager(api, clients, {timeout, pollInterval: 1}),
     counts: () => ({creates, pings}), setPresent: value => present = value}
 }
 for (const detection of ['hasDocument', 'getContexts', 'clients']) {
@@ -47,7 +47,8 @@ test('creation race with another owner reuses its ready document', async () => {
   assert.equal(await f.ensure(), true)
 })
 test('waits for listener readiness after existence becomes visible', async () => {
-  const f = fixture({existing: true})
+  // Two poll delays can exceed 15 ms on Windows. This test checks retries, not timer precision.
+  const f = fixture({existing: true, timeout: 1000})
   let calls = 0
   f.api.runtime.sendMessage = async () => ++calls > 2
   await f.ensure()
