@@ -149,6 +149,9 @@
   "options_enable_pockettts_voices": {
     "message": "Встановити голоси Pocket TTS..."
   },
+  "options_enable_neutts_voices": {
+    "message": "Встановити голоси NeuTTS..."
+  },
   "options_enable_natural_voices": {
     "message": "Увімкнути голоси Google Natural..."
   },

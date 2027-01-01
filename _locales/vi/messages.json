@@ -149,6 +149,9 @@
   "options_enable_pockettts_voices": {
     "message": "Cài đặt giọng Pocket TTS..."
   },
+  "options_enable_neutts_voices": {
+    "message": "Cài đặt giọng NeuTTS..."
+  },
   "options_enable_natural_voices": {
     "message": "Bật giọng Google Natural..."
   },

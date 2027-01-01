@@ -149,6 +149,9 @@
   "options_enable_pockettts_voices": {
     "message": "تثبيت أصوات Pocket TTS..."
   },
+  "options_enable_neutts_voices": {
+    "message": "تثبيت أصوات NeuTTS..."
+  },
   "options_enable_natural_voices": {
     "message": "تمكين أصوات Google Natural..."
   },

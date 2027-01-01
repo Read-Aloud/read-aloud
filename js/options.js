@@ -85,6 +85,7 @@
           else if (voiceName == "@piper") bgPageInvoke("managePiperVoices").catch(console.error)
           else if (voiceName == "@supertonic") bgPageInvoke("manageSupertonicVoices").catch(console.error)
           else if (voiceName == "@pockettts") bgPageInvoke("managePocketTtsVoices").catch(console.error)
+          else if (voiceName == "@neutts") bgPageInvoke("manageNeuttsVoices").catch(console.error)
           else if (voiceName == "@nghitts") bgPageInvoke("manageNghiTtsVoices").catch(console.error)
           else updateSettings({voiceName})
         });
@@ -357,6 +358,7 @@
           || isPiperVoice(voice)
           || isSupertonicVoice(voice)
           || isPocketTtsVoice(voice)
+          || isNeuttsVoice(voice)
           || isNghiTtsVoice(voice)
           || isOpenai(voice)
       });
@@ -369,7 +371,7 @@
         standard: [],
       },
       voices.groupBy(function(voice) {
-        if (isPiperVoice(voice) || isSupertonicVoice(voice) || isPocketTtsVoice(voice) || isNghiTtsVoice(voice)) return "experimental"
+        if (isPiperVoice(voice) || isSupertonicVoice(voice) || isPocketTtsVoice(voice) || isNeuttsVoice(voice) || isNghiTtsVoice(voice)) return "experimental"
         if (isOfflineVoice(voice)) return "offline"
         if (isPremiumVoice(voice)) return "premium";
         return "standard"
@@ -416,6 +418,12 @@
       $("<option>")
         .val("@pockettts")
         .text("⚡ " + (brapi.i18n.getMessage("options_enable_pockettts_voices") || "Install Pocket TTS voices..."))
+        .appendTo(experimental)
+    }
+    if (!selectedLangs || ['en', 'fr', 'de', 'es', 'pt', 'it', 'ko', 'zh'].some(lang => selectedLangs.includes(lang))) {
+      $("<option>")
+        .val("@neutts")
+        .text("⚡ " + (brapi.i18n.getMessage("options_enable_neutts_voices") || "Install NeuTTS voices..."))
         .appendTo(experimental)
     }
     if (!selectedLangs || selectedLangs.includes('vi')) {

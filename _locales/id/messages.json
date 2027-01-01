@@ -149,6 +149,9 @@
   "options_enable_pockettts_voices": {
     "message": "Instal suara Pocket TTS..."
   },
+  "options_enable_neutts_voices": {
+    "message": "Instal suara NeuTTS..."
+  },
   "options_enable_natural_voices": {
     "message": "Aktifkan suara Google Natural..."
   },

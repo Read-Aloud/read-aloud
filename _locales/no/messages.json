@@ -149,6 +149,9 @@
   "options_enable_pockettts_voices": {
     "message": "Installer Pocket-TTS-stemmer..."
   },
+  "options_enable_neutts_voices": {
+    "message": "Installer NeuTTS-stemmer..."
+  },
   "options_enable_natural_voices": {
     "message": "Aktiver Google Natural-stemmer..."
   },

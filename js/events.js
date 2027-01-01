@@ -41,6 +41,7 @@ var handlers = {
   managePiperVoices,
   manageSupertonicVoices,
   managePocketTtsVoices,
+  manageNeuttsVoices,
   manageNghiTtsVoices,
   activateReader,
   openPopupWindow,
@@ -459,6 +460,15 @@ async function managePocketTtsVoices() {
   }
 }
 
+async function manageNeuttsVoices() {
+  const result = await sendToPlayer({method: "manageNeuttsVoices"}).catch(err => false)
+  if (result != "OK") {
+    if (result == "POPOUT") await sendToPlayer({method: "close"})
+    await injectPlayer()
+    await sendToPlayer({method: "manageNeuttsVoices"})
+  }
+}
+
 async function manageNghiTtsVoices() {
   const result = await sendToPlayer({method: "manageNghiTtsVoices"}).catch(err => false)
   if (result != "OK") {
@@ -520,13 +530,14 @@ function injectPlayer(tab) {
 }
 
 async function createPlayer(tab) {
-  const settings = await getSettings(["useEmbeddedPlayer", "piperVoices", "supertonicVoices", "pocketTtsVoices", "nghiTtsVoices"])
+  const settings = await getSettings(["useEmbeddedPlayer", "piperVoices", "supertonicVoices", "pocketTtsVoices", "neuttsVoices", "nghiTtsVoices"])
   const promise = new Promise(f => handlers.playerCheckIn = f)
   if (tab && settings.useEmbeddedPlayer
     //don't use embedded player if there are hosted tool voices installed
     && (settings.piperVoices || []).length == 0
     && (settings.supertonicVoices || []).length == 0
     && (settings.pocketTtsVoices || []).length == 0
+    && (settings.neuttsVoices || []).length == 0
     && (settings.nghiTtsVoices || []).length == 0
   ) {
     try {
