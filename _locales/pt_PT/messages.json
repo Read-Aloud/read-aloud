@@ -1,0 +1,473 @@
+{
+  "extension_name": {
+    "message": "Read Aloud: leitor de texto em voz alta"
+  },
+  "extension_short_name": {
+    "message": "Read Aloud"
+  },
+  "extension_description": {
+    "message": "Lê em voz alta o artigo da página web atual com um clique, através de síntese de voz (TTS). Suporta mais de 40 idiomas."
+  },
+  "options_heading": {
+    "message": "Opções"
+  },
+  "options_voice_label": {
+    "message": "Voz"
+  },
+  "options_voicegroup_offline": {
+    "message": "Vozes offline"
+  },
+  "options_voicegroup_experimental": {
+    "message": "Vozes de IA experimentais"
+  },
+  "options_voicegroup_googlecloud": {
+    "message": "Vozes do Google Cloud"
+  },
+  "options_voicegroup_standard": {
+    "message": "Vozes padrão"
+  },
+  "options_voicegroup_premium": {
+    "message": "Vozes premium (requer compra)"
+  },
+  "options_voicegroup_additional": {
+    "message": "Vozes adicionais"
+  },
+  "options_premium_voices_enabled": {
+    "message": "As vozes premium estão ativadas"
+  },
+  "options_add_more_languages": {
+    "message": "Adicionar mais idiomas..."
+  },
+  "options_enable_custom_voices": {
+    "message": "Ativar vozes personalizadas..."
+  },
+  "options_enable_piper_voices": {
+    "message": "Instalar vozes Piper..."
+  },
+  "options_enable_supertonic_voices": {
+    "message": "Instalar vozes Supertonic..."
+  },
+  "options_enable_pockettts_voices": {
+    "message": "Instalar vozes Pocket TTS..."
+  },
+  "options_enable_neutts_voices": {
+    "message": "Instalar vozes NeuTTS..."
+  },
+  "options_enable_nghitts_voices": {
+    "message": "Instalar vozes NghiTTS..."
+  },
+  "options_rate_label": {
+    "message": "Velocidade"
+  },
+  "options_rate_warning": {
+    "message": "Nota: algumas vozes podem não funcionar a uma velocidade alta."
+  },
+  "options_pitch_label": {
+    "message": "Tom"
+  },
+  "options_volume_label": {
+    "message": "Volume"
+  },
+  "options_show_highlighting": {
+    "message": "Realce do texto"
+  },
+  "options_highlighting_off": {
+    "message": "Desligar"
+  },
+  "options_highlighting_popup": {
+    "message": "Mostrar na janela pop-up"
+  },
+  "options_highlighting_window": {
+    "message": "Mostrar numa janela separada"
+  },
+  "options_hotkeys_link": {
+    "message": "Editar atalhos de teclado"
+  },
+  "options_save_button": {
+    "message": "Guardar"
+  },
+  "options_test_button": {
+    "message": "Testar"
+  },
+  "options_stop_button": {
+    "message": "Parar"
+  },
+  "options_reset_button": {
+    "message": "Repor"
+  },
+  "options_success_status": {
+    "message": "Alterações guardadas."
+  },
+  "options_logged_in_as": {
+    "message": "Sessão iniciada como"
+  },
+  "options_account_button": {
+    "message": "Conta"
+  },
+  "options_logout_button": {
+    "message": "Terminar sessão"
+  },
+  "options_enable_premium_voices": {
+    "message": "Ativar vozes premium (créditos existentes)..."
+  },
+  "context_read_selection": {
+    "message": "Ler em voz alta o texto selecionado"
+  },
+  "error_no_text": {
+    "message": "Não foi encontrado nenhum texto para ler. Experimenta selecionar primeiro o texto que queres ler"
+  },
+  "error_no_voice": {
+    "message": "Idioma não suportado '{lang}'"
+  },
+  "error_upload_pdf": {
+    "message": "Usa o formulário para carregar o teu ficheiro PDF e ouvi-lo em voz alta"
+  },
+  "error_ajax_pdf": {
+    "message": "Guarda este ficheiro PDF no teu computador e abre-o neste [visualizador de PDF](open-pdf-viewer) para o ouvires em voz alta"
+  },
+  "error_page_unreadable": {
+    "message": "Não é possível ler este site em voz alta"
+  },
+  "error_reader_mode": {
+    "message": "Inicia o Read Aloud *antes* de entrar no modo de leitura"
+  },
+  "error_file_access": {
+    "message": "Não é possível aceder ao ficheiro local. Se for um ficheiro PDF, abre-o no [visualizador de PDF](open-pdf-viewer) para o ler em voz alta"
+  },
+  "error_add_permissions": {
+    "message": "Tens de dar ao Read Aloud [permissões](request-permissions) adicionais para este site"
+  },
+  "error_login_required": {
+    "message": "[Inicia sessão](sign-in) para usares as vozes premium"
+  },
+  "error_voice_unavailable": {
+    "message": "Voz indisponível, escolhe outra"
+  },
+  "error_payment_required": {
+    "message": "Os teus créditos de vozes premium acabaram. As vozes premium já não são vendidas, por isso o Read Aloud vai escolher outra voz."
+  },
+  "error_wavenet_auth_required": {
+    "message": "Tens de dar [permissões](auth-wavenet) adicionais para ativar as vozes Google Wavenet"
+  },
+  "error_user_gesture_required": {
+    "message": "Clica [aqui](user-gesture) para iniciar"
+  },
+  "error_phone_not_connected": {
+    "message": "Telemóvel não ligado. [Ligar](connect-phone)"
+  },
+  "error_phone_disconnected": {
+    "message": "Telemóvel desligado ({reason}). [Voltar a ligar](connect-phone)"
+  },
+  "error_chatgpt": {
+    "message": "Clica no ícone do altifalante ao lado de cada resposta para a ouvires em voz alta"
+  },
+  "languages_heading": {
+    "message": "Opções de idioma"
+  },
+  "languages_back_button": {
+    "message": "Voltar às opções"
+  },
+  "google_translate_request_permission": {
+    "message": "O Read Aloud gostaria de usar o Google Tradutor para a síntese de voz."
+  },
+  "google_translate_allow_button": {
+    "message": "Permitir"
+  },
+  "google_translate_keep_page_open": {
+    "message": "O Read Aloud está a usar o Google Tradutor para a síntese de voz.  Mantém este separador aberto."
+  },
+  "advanced_word_replacements_title": {
+    "message": "Substituições de palavras"
+  },
+  "advanced_word_replacements_help": {
+    "message": "Como usar as substituições de palavras"
+  },
+  "advanced_word_replacements_saving": {
+    "message": "A guardar…"
+  },
+  "advanced_word_replacements_saved": {
+    "message": "Guardado"
+  },
+  "advanced_word_replacements_save_failed": {
+    "message": "Não foi possível guardar"
+  },
+  "advanced_options_heading": {
+    "message": "Opções avançadas"
+  },
+  "advanced_back_to_options": {
+    "message": "← Voltar às opções"
+  },
+  "playback_status_detected_language": {
+    "message": "Idioma detetado: $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "playback_status_reading_language": {
+    "message": "Idioma de leitura: $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "playback_status_voice": {
+    "message": "Voz: $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "playback_status_processing": {
+    "message": "Processamento: $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "playback_status_offline": {
+    "message": "Offline"
+  },
+  "playback_status_cloud": {
+    "message": "Nuvem"
+  },
+  "playback_status_preparing_voice": {
+    "message": "A preparar a voz…"
+  },
+  "playback_status_less_than_minute": {
+    "message": "Menos de 1 min"
+  },
+  "playback_status_minutes_left": {
+    "message": "Faltam ~$value$ min",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "playback_status_loading": {
+    "message": "A carregar…"
+  },
+  "playback_status_loading_engine": {
+    "message": "A carregar $value$…",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "playback_status_paused": {
+    "message": "Em pausa"
+  },
+  "playback_status_unavailable": {
+    "message": "Indisponível"
+  },
+  "playback_status_reading_controls": {
+    "message": "Controlos de leitura"
+  },
+  "playback_status_report_issue": {
+    "message": "Comunicar um problema"
+  },
+  "playback_status_smaller_text": {
+    "message": "Diminuir o tamanho do texto"
+  },
+  "playback_status_larger_text": {
+    "message": "Aumentar o tamanho do texto"
+  },
+  "playback_status_smaller_popup": {
+    "message": "Reduzir a janela pop-up"
+  },
+  "playback_status_larger_popup": {
+    "message": "Aumentar a janela pop-up"
+  },
+  "playback_status_toggle_dark_mode": {
+    "message": "Alternar o modo escuro"
+  },
+  "options_voice_information": {
+    "message": "Informações da voz"
+  },
+  "options_rate_information": {
+    "message": "Informações sobre a velocidade"
+  },
+  "wr_help_order_body": {
+    "message": "As regras de texto simples são aplicadas todas juntas numa só passagem, dando prioridade às correspondências mais longas. As regras regex são aplicadas depois, de cima para baixo. Usa $$1, $$2, etc. nas substituições regex para os grupos capturados."
+  },
+  "wr_help_patterns_body": {
+    "message": "Pede a uma IA um padrão regex de JavaScript para o teu caso, sem barras nem flags à volta. Dá exemplos de texto a encontrar e de texto a manter e depois experimenta-o num pequeno excerto."
+  },
+  "wr_help_matching_body": {
+    "message": "O texto simples encontra palavras ou frases inteiras, sem distinguir maiúsculas de minúsculas. O regex encontra padrões e distingue maiúsculas de minúsculas. Escreve os padrões sem /barras/ nem flags à volta."
+  },
+  "wr_example_capture": {
+    "message": "$$1 quilogramas"
+  },
+  "wr_example_result": {
+    "message": "Lê “5kg” como “5 quilogramas”."
+  },
+  "wr_example_empty": {
+    "message": "Deixar em branco"
+  },
+  "wr_example_units": {
+    "message": "Escrever por extenso uma unidade depois de um número"
+  },
+  "wr_example_references": {
+    "message": "Remover referências como [12]"
+  },
+  "wr_example_abbreviation": {
+    "message": "Escrever uma abreviatura por extenso"
+  },
+  "wr_example_pronunciation": {
+    "message": "Mudar a pronúncia"
+  },
+  "wr_help_examples": {
+    "message": "Exemplos"
+  },
+  "wr_help_order": {
+    "message": "Ordem de aplicação"
+  },
+  "wr_help_patterns": {
+    "message": "Escrever padrões"
+  },
+  "wr_help_matching": {
+    "message": "Correspondência"
+  },
+  "wr_existing_invalid": {
+    "message": "Esta regra é inválida ou repetida e está a ser ignorada. Edita-a ou elimina-a."
+  },
+  "wr_remove": {
+    "message": "(vazio)"
+  },
+  "wr_delete": {
+    "message": "Eliminar regra"
+  },
+  "wr_edit": {
+    "message": "Editar regra"
+  },
+  "wr_cancel": {
+    "message": "Cancelar"
+  },
+  "wr_add": {
+    "message": "Adicionar"
+  },
+  "wr_save": {
+    "message": "Guardar"
+  },
+  "wr_required": {
+    "message": "Introduz um texto ou um padrão a encontrar."
+  },
+  "wr_invalid": {
+    "message": "Expressão regular inválida. Verifica o padrão."
+  },
+  "wr_duplicate": {
+    "message": "Já existe uma regra com este tipo de correspondência e esta pesquisa."
+  },
+  "wr_empty": {
+    "message": "Deixa “Substituir por” em branco para remover o texto encontrado."
+  },
+  "wr_retry": {
+    "message": "Tentar novamente"
+  },
+  "wr_undo": {
+    "message": "Anular"
+  },
+  "wr_deleted": {
+    "message": "Regra eliminada."
+  },
+  "wr_regex": {
+    "message": "Regex"
+  },
+  "wr_text": {
+    "message": "Texto simples"
+  },
+  "wr_actions": {
+    "message": "Ações"
+  },
+  "wr_replace": {
+    "message": "Substituir por"
+  },
+  "wr_find": {
+    "message": "Encontrar"
+  },
+  "wr_type": {
+    "message": "Tipo de correspondência"
+  },
+  "options_highlighting_reader": {
+    "message": "Mostrar no modo de leitura"
+  },
+  "reader_play": {
+    "message": "Reproduzir"
+  },
+  "reader_pause": {
+    "message": "Pausa"
+  },
+  "reader_stop": {
+    "message": "Parar"
+  },
+  "reader_forward": {
+    "message": "Avançar"
+  },
+  "reader_rewind": {
+    "message": "Recuar"
+  },
+  "reader_settings": {
+    "message": "Definições"
+  },
+  "reader_display_settings": {
+    "message": "Definições de apresentação"
+  },
+  "reader_expand": {
+    "message": "Expandir"
+  },
+  "reader_close": {
+    "message": "Fechar"
+  },
+  "reader_text_size": {
+    "message": "Tamanho do texto"
+  },
+  "reader_size_small": {
+    "message": "Pequeno"
+  },
+  "reader_size_medium": {
+    "message": "Médio"
+  },
+  "reader_size_large": {
+    "message": "Grande"
+  },
+  "reader_typography": {
+    "message": "Tipografia"
+  },
+  "reader_serif": {
+    "message": "Serifa"
+  },
+  "reader_sans": {
+    "message": "Sem serifa"
+  },
+  "reader_theme": {
+    "message": "Tema"
+  },
+  "reader_theme_light": {
+    "message": "Claro"
+  },
+  "reader_theme_dark": {
+    "message": "Escuro"
+  },
+  "reader_by": {
+    "message": "Por $author$",
+    "placeholders": {
+      "author": {
+        "content": "$1",
+        "example": "Jane Doe"
+      }
+    }
+  },
+  "playback_status_slower": {
+    "message": "Mais lento"
+  },
+  "playback_status_faster": {
+    "message": "Mais rápido"
+  }
+}
