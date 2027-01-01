@@ -149,6 +149,9 @@
   "options_enable_pockettts_voices": {
     "message": "Installera Pocket-TTS-röster..."
   },
+  "options_enable_neutts_voices": {
+    "message": "Installera NeuTTS-röster..."
+  },
   "options_enable_natural_voices": {
     "message": "Aktivera Google Natural-röster..."
   },

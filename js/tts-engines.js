@@ -11,6 +11,7 @@ var azureTtsEngine = new AzureTtsEngine();
 const piperTtsEngine = new PiperTtsEngine()
 const supertonicTtsEngine = new SupertonicTtsEngine()
 const pocketTtsEngine = new PocketTtsEngine()
+const neuttsEngine = new NeuttsEngine()
 const nghiTtsEngine = new NghiTtsEngine()
 
 
@@ -94,7 +95,7 @@ function BrowserTtsEngine() {
   this.getVoices = async function() {
     const voices = await new Promise(f => brapi.tts.getVoices(f)) || []
     return voices
-      .filter(voice => !isPiperVoice(voice) && !isSupertonicVoice(voice) && !isPocketTtsVoice(voice))
+      .filter(voice => !isPiperVoice(voice) && !isSupertonicVoice(voice) && !isPocketTtsVoice(voice) && !isNeuttsVoice(voice))
   }
 }
 
@@ -1323,6 +1324,90 @@ function PocketTtsEngine() {
       }),
       rxjs.ignoreElements(),
       rxjs.mergeWith(pocketTtsCallbacks),
+      rxjs.map(event => {
+        if (event.type == "error") throw event.error
+        return event
+      }),
+      rxjs.takeWhile(event => event.type != "end")
+    )
+    .subscribe({
+      next(event) {
+        if (event.type == "start") isSpeaking = true
+        onEvent(event)
+      },
+      complete() {
+        onEvent({type: "end"})
+      },
+      error(err) {
+        if (err.name != "interrupted") onEvent({type: "error", error: err})
+      }
+    })
+    .add(() => {
+      isSpeaking = false
+      control = null
+    })
+  }
+  this.isSpeaking = function(callback) {
+    callback(isSpeaking)
+  }
+  this.pause = function() {
+    control?.next("pause")
+  }
+  this.resume = function() {
+    control?.next("resume")
+  }
+  this.stop = function() {
+    control?.next("stop")
+  }
+  this.forward = function() {
+    control?.next("forward")
+  }
+  this.rewind = function() {
+    control?.next("rewind")
+  }
+  this.seek = function(index) {
+    control?.next({type: "seek", index})
+  }
+}
+
+
+function NeuttsEngine() {
+  let control = null
+  let isSpeaking = false
+  this.speak = function(utterance, options, onEvent) {
+    const neuttsPromise = rxjs.firstValueFrom(neutts$)
+    control = new rxjs.Subject()
+    control.pipe(
+      rxjs.startWith("speak"),
+      rxjs.concatMap(async cmd => {
+        const neutts = await neuttsPromise
+        switch (typeof cmd == "string" ? cmd : cmd.type) {
+          case "speak":
+            return neutts.sendRequest("speak", {
+              utterance,
+              voiceName: options.voice.voiceName,
+              pitch: options.pitch,
+              rate: options.rate,
+              volume: options.volume,
+              externalPlayback: true,
+            })
+          case "pause":
+            return neutts.sendRequest("pause")
+          case "resume":
+            return neutts.sendRequest("resume")
+          case "stop":
+            return neutts.sendRequest("stop")
+              .then(() => Promise.reject({name: "interrupted", message: "Playback interrupted"}))
+          case "forward":
+            return neutts.sendRequest("forward")
+          case "rewind":
+            return neutts.sendRequest("rewind")
+          case "seek":
+            return neutts.sendRequest("seek", {index: cmd.index})
+        }
+      }),
+      rxjs.ignoreElements(),
+      rxjs.mergeWith(neuttsCallbacks),
       rxjs.map(event => {
         if (event.type == "error") throw event.error
         return event

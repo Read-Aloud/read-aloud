@@ -149,6 +149,9 @@
   "options_enable_pockettts_voices": {
     "message": "Pocket TTS音声をインストール..."
   },
+  "options_enable_neutts_voices": {
+    "message": "NeuTTS音声をインストール..."
+  },
   "options_enable_natural_voices": {
     "message": "Google Natural 音声を有効にする..."
   },

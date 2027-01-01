@@ -149,6 +149,9 @@
   "options_enable_pockettts_voices": {
     "message": "Насб кардани овозҳои Pocket TTS..."
   },
+  "options_enable_neutts_voices": {
+    "message": "Насб кардани овозҳои NeuTTS..."
+  },
   "options_enable_natural_voices": {
     "message": "Фаъол кардани овозҳои Google Natural..."
   },
