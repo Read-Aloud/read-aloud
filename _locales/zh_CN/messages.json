@@ -53,6 +53,9 @@
   "options_enable_pockettts_voices": {
     "message": "管理Pocket TTS语音"
   },
+  "options_enable_neutts_voices": {
+    "message": "管理NeuTTS语音"
+  },
   "options_enable_nghitts_voices": {
     "message": "安装 NghiTTS 语音..."
   },

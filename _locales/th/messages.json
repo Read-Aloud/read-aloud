@@ -53,6 +53,9 @@
   "options_enable_pockettts_voices": {
     "message": "ติดตั้งเสียง Pocket TTS..."
   },
+  "options_enable_neutts_voices": {
+    "message": "ติดตั้งเสียง NeuTTS..."
+  },
   "options_enable_nghitts_voices": {
     "message": "ติดตั้งเสียง NghiTTS..."
   },

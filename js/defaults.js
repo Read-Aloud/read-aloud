@@ -518,6 +518,7 @@ const voices$ = rxjs.combineLatest({
   piperVoices: observeSetting("piperVoices"),
   supertonicVoices: observeSetting("supertonicVoices"),
   pocketTtsVoices: observeSetting("pocketTtsVoices"),
+  neuttsVoices: observeSetting("neuttsVoices"),
   nghiTtsVoices: observeSetting("nghiTtsVoices"),
   authToken: observeSetting("authToken"),
   useSpeechDispatcher: observeSetting("useSpeechDispatcher"),
@@ -541,6 +542,7 @@ const voices$ = rxjs.combineLatest({
     settings.piperVoices || [],
     settings.supertonicVoices || [],
     settings.pocketTtsVoices || [],
+    settings.neuttsVoices || [],
     settings.nghiTtsVoices || [],
   ])),
   rxjs.map(arr => arr.flat()),
@@ -610,6 +612,10 @@ function isSupertonicVoice(voice) {
 
 function isPocketTtsVoice(voice) {
   return /^PocketTTS /.test(voice.voiceName)
+}
+
+function isNeuttsVoice(voice) {
+  return /^NeuTTS /.test(voice.voiceName)
 }
 
 function isNghiTtsVoice(voice) {

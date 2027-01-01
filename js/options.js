@@ -106,6 +106,7 @@ Promise.all([
       else if (voiceName == "@piper") bgPageInvoke("managePiperVoices")
       else if (voiceName == "@supertonic") bgPageInvoke("manageSupertonicVoices")
       else if (voiceName == "@pockettts") bgPageInvoke("managePocketTtsVoices")
+      else if (voiceName == "@neutts") bgPageInvoke("manageNeuttsVoices")
       else if (voiceName == "@nghitts") bgPageInvoke("manageNghiTtsVoices")
       else saveSettings({voiceName: voiceName});
     });
@@ -239,6 +240,7 @@ function populateVoices(allVoices, settings, acceptLangs) {
           || isPiperVoice(voice)
           || isSupertonicVoice(voice)
           || isPocketTtsVoice(voice)
+          || isNeuttsVoice(voice)
           || isNghiTtsVoice(voice)
           || isOpenai(voice)
     });
@@ -253,7 +255,7 @@ function populateVoices(allVoices, settings, acceptLangs) {
     },
     voices.groupBy(function(voice) {
       if (isGoogleWavenet(voice)) return "googlecloud"
-      if (isPiperVoice(voice) || isSupertonicVoice(voice) || isPocketTtsVoice(voice) || isNghiTtsVoice(voice)) return "experimental"
+      if (isPiperVoice(voice) || isSupertonicVoice(voice) || isPocketTtsVoice(voice) || isNeuttsVoice(voice) || isNghiTtsVoice(voice)) return "experimental"
       if (isOfflineVoice(voice)) return "offline"
       if (isPremiumVoice(voice)) return "premium";
       else return "standard";
@@ -295,6 +297,13 @@ function populateVoices(allVoices, settings, acceptLangs) {
     $("<option>")
       .val("@pockettts")
       .text("⚡ " + (brapi.i18n.getMessage("options_enable_pockettts_voices") || "Install Pocket TTS voices..."))
+      .appendTo(experimental)
+  }
+
+  if (!selectedLangs || ['en', 'fr', 'de', 'es', 'pt', 'it', 'ko', 'zh'].some(lang => selectedLangs.includes(lang))) {
+    $("<option>")
+      .val("@neutts")
+      .text("⚡ " + (brapi.i18n.getMessage("options_enable_neutts_voices") || "Install NeuTTS voices..."))
       .appendTo(experimental)
   }
 

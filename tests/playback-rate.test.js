@@ -50,7 +50,7 @@ function speechFixture({native = false, google = false, kind, texts = ['First se
     parseWordReplacements: () => ({rules: []}),
     isGoogleNetworkVoice: () => google,
     isPiperVoice: () => kind ? kind === 'piper' : !native, isSupertonicVoice: () => kind === 'supertonic',
-    isPocketTtsVoice: () => kind === 'pocket', isNghiTtsVoice: () => kind === 'nghi',
+    isPocketTtsVoice: () => kind === 'pocket', isNeuttsVoice: () => kind === 'neutts', isNghiTtsVoice: () => kind === 'nghi',
     isAzure: () => false, isOpenai: () => kind === 'audio', isUseMyPhone: () => kind === 'phone',
     isGoogleTranslate: () => false, isAmazonPolly: () => false,
     isGoogleWavenet: () => false, isIbmWatson: () => false,
@@ -58,7 +58,7 @@ function speechFixture({native = false, google = false, kind, texts = ['First se
     isOfflineVoice: () => native && !google, isChromeOSNative: () => false,
     getVoiceLanguages: () => ['en'], immediate: fn => fn(),
     piperTtsEngine: kind ? (kind === 'piper' ? engine : {}) : (native ? {} : engine), browserTtsEngine: engine,
-    supertonicTtsEngine: kind === 'supertonic' ? engine : {}, pocketTtsEngine: kind === 'pocket' ? engine : {},
+    supertonicTtsEngine: kind === 'supertonic' ? engine : {}, pocketTtsEngine: kind === 'pocket' ? engine : {}, neuttsEngine: kind === 'neutts' ? engine : {},
     nghiTtsEngine: kind === 'nghi' ? engine : {}, phoneTtsEngine: engine, openaiTtsEngine: engine,
     TimeoutTtsEngine: function() {return engine},
   })
@@ -85,7 +85,7 @@ test('streamed speech changes speed without restarting or losing sentence positi
 })
 
 test('live speed capability follows the resolved audio backend, not native/cloud labels', () => {
-  for (const [kind, expected] of [['audio', true], ['piper', true], ['supertonic', true], ['pocket', true], ['phone', false], ['nghi', false]]) {
+  for (const [kind, expected] of [['audio', true], ['piper', true], ['supertonic', true], ['pocket', true], ['neutts', true], ['phone', false], ['nghi', false]]) {
     const {speech} = speechFixture({kind})
     assert.equal(speech.getInfo().canChangeRate, expected, kind)
     speech.stop()

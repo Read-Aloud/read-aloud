@@ -77,6 +77,17 @@
       ]
     },
     {
+      "matches": [
+        "https://neutts.ttstool.com/"
+      ],
+      "run_at": "document_start",
+      "js": [
+        "js/rxjs.umd.min.js",
+        "js/messaging.js",
+        "js/neutts.js"
+      ]
+    },
+    {
       "matches": ["https://nghitts.ttstool.com/*"],
       "run_at": "document_start",
       "js": [

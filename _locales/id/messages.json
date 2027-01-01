@@ -53,6 +53,9 @@
   "options_enable_pockettts_voices": {
     "message": "Instal suara Pocket TTS..."
   },
+  "options_enable_neutts_voices": {
+    "message": "Instal suara NeuTTS..."
+  },
   "options_enable_nghitts_voices": {
     "message": "Instal suara NghiTTS..."
   },

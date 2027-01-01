@@ -53,6 +53,9 @@
   "options_enable_pockettts_voices": {
     "message": "Управление голосами Pocket TTS"
   },
+  "options_enable_neutts_voices": {
+    "message": "Управление голосами NeuTTS"
+  },
   "options_enable_nghitts_voices": {
     "message": "Установить голоса NghiTTS..."
   },

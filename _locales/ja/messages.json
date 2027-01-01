@@ -53,6 +53,9 @@
   "options_enable_pockettts_voices": {
     "message": "Pocket TTS音声を管理する"
   },
+  "options_enable_neutts_voices": {
+    "message": "NeuTTS音声を管理する"
+  },
   "options_enable_nghitts_voices": {
     "message": "NghiTTS 音声をインストール..."
   },
