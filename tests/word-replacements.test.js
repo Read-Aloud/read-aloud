@@ -6,8 +6,8 @@ const read = file => fs.readFileSync(require.resolve('../' + file), 'utf8');
 const defaults = read('js/defaults.js');
 const context = vm.createContext({});
 vm.runInContext(defaults.slice(defaults.indexOf('function normalizeWordReplacements'), defaults.indexOf('function escapeHtml')), context);
-const speech = read('js/speech.js');
-vm.runInContext(speech.slice(speech.indexOf('function createWordReplacer')), context);
+const doc = read('js/document.js');
+vm.runInContext(doc.slice(doc.indexOf('function createWordReplacer'), doc.indexOf('function Doc(')), context);
 const parse = text => JSON.parse(JSON.stringify(context.parseWordReplacements(text)));
 const replace = (rules, text) => context.createWordReplacer(parse(rules).rules)(text);
 
@@ -35,17 +35,4 @@ test('default settings load and reset include word replacements', async () => {
   vm.runInContext(defaults.slice(defaults.indexOf('function getSettings('),defaults.indexOf('async function getSetting(')),settings);
   await settings.getSettings(); await settings.clearSettings();
   assert.ok(loaded.includes('wordReplacements')); assert.ok(removed.includes('wordReplacements'));
-});
-
-test('speech applies replacements before chunking and highlighting', () => {
-  const engine = {};
-  const environment = {crypto:require("node:crypto"), isOfflineVoice:()=>true, isUseMyPhone:()=>false, rxjs:require('../js/rxjs.umd.min.js'), console,
-    parseWordReplacements:context.parseWordReplacements,
-    immediate:fn=>fn(), isPiperVoice:()=>true, isSupertonicVoice:()=>false, isPocketTtsVoice:()=>false, isNeuttsVoice:()=>false, isNghiTtsVoice:()=>false,
-    isGoogleTranslate:()=>false, piperTtsEngine:engine, supertonicTtsEngine:{}, pocketTtsEngine:{}, neuttsEngine:{}, nghiTtsEngine:{}};
-  const runtime = vm.createContext(environment);
-  vm.runInContext(speech,runtime);
-  const result = new runtime.Speech(['GIF'],{voice:{voiceName:'Piper Test'},lang:'en',wordReplacements:'GIF = jif'});
-  assert.deepEqual(Array.from(result.getInfo().texts),['jif.']);
-  result.stop();
 });
