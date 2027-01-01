@@ -60,6 +60,19 @@ async function init() {
   $("#btnSettings").click(onSettings);
   $("#btnForward").click(onForward);
   $("#btnRewind").click(onRewind);
+  const searchPlaceholder = brapi.i18n.getMessage("popup_search_placeholder") || "Search text..."
+  const searchButtonLabel = brapi.i18n.getMessage("popup_search_button") || "Search"
+  $("#search-input").attr({placeholder: searchPlaceholder, "aria-label": searchPlaceholder})
+  $("#btnSearch").text(searchButtonLabel)
+  $("#btnSearch").click(onSearch);
+  $("#search-input").on("keydown", function(e) {
+    if (e.key == "Enter") {
+      e.preventDefault();
+      onSearch();
+    }
+  }).on("input", function() {
+    if (!this.value.trim()) clearSearchMatches();
+  });
   document.getElementById("playback-rate").addEventListener("change", onPlaybackRateChange)
   document.getElementById("playback-rate").addEventListener("input", () => {playbackRateReconciliation = null; updatePlaybackRateStepper()})
   document.getElementById("playback-rate").addEventListener("keydown", onPlaybackRateKeydown)
@@ -97,20 +110,28 @@ async function init() {
     controlsToggle.setAttribute("aria-expanded", String(!toolbar.hidden))
   })
 
+  let statusRaf = 0
   new ResizeObserver(entries => {
-    const controls = entries[0].target
-    const height = controls.hidden ? 0 : controls.getBoundingClientRect().height
-      + parseFloat(getComputedStyle(controls).marginTop)
-    document.body.style.setProperty("--playback-status-height", `${height}px`)
+    cancelAnimationFrame(statusRaf)
+    statusRaf = requestAnimationFrame(() => {
+      const controls = entries[0].target
+      const height = controls.hidden ? 0 : controls.getBoundingClientRect().height
+        + parseFloat(getComputedStyle(controls).marginTop)
+      document.body.style.setProperty("--playback-status-height", `${height}px`)
+    })
   }).observe(document.getElementById("reading-controls"));
   const footer = document.getElementById("footer")
   // Return the former always-visible footer line to the reading pane.
   document.body.style.setProperty("--footer-line-height", getComputedStyle(footer).lineHeight)
+  let footerRaf = 0
   new ResizeObserver(() => {
-    const style = getComputedStyle(footer)
-    const height = style.display === "none" ? 0 : footer.getBoundingClientRect().height
-      + parseFloat(style.marginTop)
-    document.body.style.setProperty("--announcement-height", `${height}px`)
+    cancelAnimationFrame(footerRaf)
+    footerRaf = requestAnimationFrame(() => {
+      const style = getComputedStyle(footer)
+      const height = style.display === "none" ? 0 : footer.getBoundingClientRect().height
+        + parseFloat(style.marginTop)
+      document.body.style.setProperty("--announcement-height", `${height}px`)
+    })
   }).observe(footer)
   refreshSize();
   checkAnnouncements();
@@ -323,6 +344,7 @@ function updateHighlighting(speech) {
     || elem.data("texts").length != speech.texts.length
     || elem.data("texts").some((text,i) => text != speech.texts[i])
   ) {
+    clearSearchMatches();
     elem.css("direction", speech.isRTL ? "rtl" : "")
       .data({texts: speech.texts, position: null})
       .empty()
@@ -447,6 +469,47 @@ function onRewind() {
 function onSeek(n) {
   bgPageInvoke("seek", [n])
     .catch(handleError)
+}
+
+var searchState = null;
+
+function clearSearchMatches() {
+  searchState = null;
+  $("#highlight > span.search-match").removeClass("search-match search-current");
+}
+
+function onSearch() {
+  const query = $("#search-input").val().trim();
+  if (!query) {
+    clearSearchMatches();
+    return;
+  }
+  const elem = $("#highlight");
+  const texts = elem.data("texts");
+  if (!texts || !texts.length) return;
+
+  const lowerQuery = query.toLowerCase();
+  if (searchState && searchState.query === lowerQuery && searchState.matches.length) {
+    searchState.cursor = (searchState.cursor + 1) % searchState.matches.length;
+  } else {
+    const matches = [];
+    for (let i = 0; i < texts.length; i++) {
+      if (texts[i].toLowerCase().includes(lowerQuery)) matches.push(i);
+    }
+    searchState = {query: lowerQuery, matches, cursor: 0};
+  }
+
+  const children = elem.children();
+  children.removeClass("search-match search-current");
+  if (!searchState.matches.length) return;
+
+  for (const idx of searchState.matches) {
+    children.eq(idx).addClass("search-match");
+  }
+  const targetIndex = searchState.matches[searchState.cursor];
+  const targetChild = children.eq(targetIndex).addClass("search-current");
+  scrollIntoView(targetChild, elem);
+  onSeek(targetIndex);
 }
 
 function changeFontSize(delta) {
