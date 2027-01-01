@@ -4,12 +4,6 @@ function Speech(texts, options) {
   options.rate = rate
   this.rate$ = options.rate$ = new rxjs.BehaviorSubject(options.rate)
 
-  texts = texts.map(cleanTextForSpeech)
-  const wordReplacements = parseWordReplacements(options.wordReplacements).rules
-  if (wordReplacements.length) {
-    const replaceWords = createWordReplacer(wordReplacements)
-    texts = texts.map(replaceWords)
-  }
   for (var i=0; i<texts.length; i++) if (/[\w)]$/.test(texts[i])) texts[i] += '.';
   if (texts.length) texts = getChunks(texts.join("\n\n"));
 
@@ -643,51 +637,4 @@ function EastAsianPunctuator() {
     }
     return result;
   }
-}
-
-// Invisible characters that only control line breaking or joining, which some voices pronounce or stop on mid-word:
-// soft hyphen, word joiner and zero-width no-break space (BOM). Zero-width space, ZWNJ and ZWJ are kept, as they
-// separate words in Thai and Khmer, join Persian and Indic text, and make up emoji sequences.
-const INVISIBLE_FORMAT_CHARS = /[\u00AD\u2060\uFEFF]/g
-
-// Styled letters and digits ("fancy text": bold, italic, script, double-struck...) from the Mathematical Alphanumeric
-// Symbols block, and the Letterlike Symbols that fill its gaps (such as the italic h), which voices skip or spell out.
-// NFKC turns them into the plain characters; it is applied to them only, as on the whole text it would also change
-// full-width punctuation, superscripts and the ellipsis.
-const STYLED_LETTERS = /[\u{1D400}-\u{1D7FF}\u2102\u210A-\u210E\u2110-\u2112\u2115\u2119-\u211D\u2124\u2128\u212C\u212D\u212F-\u2131\u2133\u2134]/gu
-
-function cleanTextForSpeech(text) {
-  return text
-    .replace(INVISIBLE_FORMAT_CHARS, "")
-    .replace(STYLED_LETTERS, character => character.normalize("NFKC"))
-}
-
-function createWordReplacer(rules) {
-  const regexRules = rules.filter(rule => rule.pattern)
-  const replaceLiteralWords = createLiteralWordReplacer(rules.filter(rule => !rule.pattern))
-  return text => {
-    text = replaceLiteralWords(text)
-    for (const rule of regexRules) text = text.replace(rule.pattern, rule.to)
-    return text
-  }
-}
-
-function createLiteralWordReplacer(rules) {
-  if (!rules.length) return text => text
-  const lookup = Object.create(null)
-  rules.forEach(rule => lookup[rule.from.toLowerCase()] = rule.to)
-
-  const sources = rules
-    .map(rule => rule.from)
-    .sort((a, b) => b.length - a.length)
-    .map(from => from.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))
-
-  const pattern = new RegExp(
-    "(^|[^\\p{L}\\p{N}_])(" + sources.join("|") + ")(?=$|[^\\p{L}\\p{N}_])",
-    "giu"
-  )
-  return text => text.replace(pattern, (match, prefix, source) => {
-    const key = source.toLowerCase()
-    return prefix + (key in lookup ? lookup[key] : source)
-  })
 }

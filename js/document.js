@@ -489,6 +489,58 @@ function TabSource(tabId) {
 }
 
 
+// Invisible characters that only control line breaking or joining, which some voices pronounce or stop on mid-word:
+// soft hyphen, word joiner and zero-width no-break space (BOM). Zero-width space, ZWNJ and ZWJ are kept, as they
+// separate words in Thai and Khmer, join Persian and Indic text, and make up emoji sequences.
+const INVISIBLE_FORMAT_CHARS = /[\u00AD\u2060\uFEFF]/g
+
+// Styled letters and digits ("fancy text": bold, italic, script, double-struck...) from the Mathematical Alphanumeric
+// Symbols block, and the Letterlike Symbols that fill its gaps (such as the italic h), which voices skip or spell out.
+// NFKC turns them into the plain characters; it is applied to them only, as on the whole text it would also change
+// full-width punctuation, superscripts and the ellipsis.
+const STYLED_LETTERS = /[\u{1D400}-\u{1D7FF}\u2102\u210A-\u210E\u2110-\u2112\u2115\u2119-\u211D\u2124\u2128\u212C\u212D\u212F-\u2131\u2133\u2134]/gu
+
+// A URL ends at whitespace. In Chinese, Japanese, Thai, Lao, Khmer and Burmese, which put no spaces between words, it
+// also ends where the surrounding text goes on: "请访问https://example.com，然后点击下载". The two ranges are CJK
+// punctuation with kana, and full-width forms such as the comma and brackets.
+const SPOKEN_URLS = /https?:\/\/[^\s\u3000-\u30FF\uFF00-\uFFEF\p{Script=Han}\p{Script=Thai}\p{Script=Lao}\p{Script=Khmer}\p{Script=Myanmar}]+/gu
+
+function cleanTextForSpeech(text) {
+  return text
+    .replace(INVISIBLE_FORMAT_CHARS, "")
+    .replace(STYLED_LETTERS, character => character.normalize("NFKC"))
+}
+
+function createWordReplacer(rules) {
+  const regexRules = rules.filter(rule => rule.pattern)
+  const replaceLiteralWords = createLiteralWordReplacer(rules.filter(rule => !rule.pattern))
+  return text => {
+    text = replaceLiteralWords(text)
+    for (const rule of regexRules) text = text.replace(rule.pattern, rule.to)
+    return text
+  }
+}
+
+function createLiteralWordReplacer(rules) {
+  if (!rules.length) return text => text
+  const lookup = Object.create(null)
+  rules.forEach(rule => lookup[rule.from.toLowerCase()] = rule.to)
+
+  const sources = rules
+    .map(rule => rule.from)
+    .sort((a, b) => b.length - a.length)
+    .map(from => from.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))
+
+  const pattern = new RegExp(
+    "(^|[^\\p{L}\\p{N}_])(" + sources.join("|") + ")(?=$|[^\\p{L}\\p{N}_])",
+    "giu"
+  )
+  return text => text.replace(pattern, (match, prefix, source) => {
+    const key = source.toLowerCase()
+    return prefix + (key in lookup ? lookup[key] : source)
+  })
+}
+
 function Doc(source, onEnd) {
   var closed = false;
   function checkOpen() {
@@ -543,34 +595,40 @@ function Doc(source, onEnd) {
       .catch(function() {
         return null;
       })
-      .then(function(texts) {
+      .then(function(page) {
         checkOpen();
-        if (texts) {
-          if (texts.length) {
-            foundText = true;
-            return read(texts);
-          }
-          else {
-            currentIndex++;
-            return readCurrent();
-          }
-        }
-        else {
+        if (!page) {
           if (!foundText) throw new Error(JSON.stringify({code: "error_no_text"}))
           if (onEnd) onEnd()
+          return
         }
+        if (!page.length) return next()
+        return getSettings()
+          .then(function(settings) {
+            checkOpen();
+            const {rules} = parseWordReplacements(settings.wordReplacements)
+            const replaceWords = rules.length ? createWordReplacer(rules) : null
+            // Skip paragraphs and pages emptied by replacements and cleanup before Speech builds an empty playlist.
+            const texts = page.map(text => preprocess(text, replaceWords)).filter(text => text.trim())
+            if (!texts.length) return next()
+            foundText = true;
+            return read(texts, page, settings);
+          })
       })
-    function read(texts) {
-      texts = texts.map(preprocess)
+    function next() {
+      currentIndex++;
+      return readCurrent();
+    }
+    function read(texts, sourceTexts, settings) {
       return Promise.resolve()
         .then(function() {
           if (info.detectedLang == null)
-            return detectLanguage(texts)
+            return detectLanguage(sourceTexts)
               .then(function(lang) {
                 info.detectedLang = lang || "";
               })
         })
-        .then(() => { checkOpen(); return getSpeech(texts) })
+        .then(() => { checkOpen(); return getSpeech(texts, settings) })
         .then(function(speech) {
           checkOpen();
           if (activeSpeech) return;
@@ -593,10 +651,14 @@ function Doc(source, onEnd) {
           return activeSpeech.play();
         })
     }
-    function preprocess(text) {
-      text = truncateRepeatedChars(text, 3)
-      return text.replace(/https?:\/\/\S+/g, "HTTP URL.")
-    }
+  }
+
+  function preprocess(text, replaceWords) {
+    text = truncateRepeatedChars(text, 3)
+    text = text.replace(SPOKEN_URLS, "HTTP URL.")
+    // Match user rules against the original symbols before folding styled letters.
+    if (replaceWords) text = replaceWords(text)
+    return cleanTextForSpeech(text)
   }
 
   function detectLanguage(texts) {
@@ -616,7 +678,7 @@ function Doc(source, onEnd) {
     }
 
     function combineTexts(output, texts) {
-      for (var i=0; i<texts.length && output.length<minChars; i++) output += (texts[i] + " ");
+      for (var i=0; i<texts.length && output.length<minChars; i++) output += (preprocess(texts[i]) + " ");
       return output;
     }
     function accumulateMore(output, index) {
@@ -678,8 +740,8 @@ function Doc(source, onEnd) {
         })
   }
 
-  function getSpeech(texts) {
-    return getSettings()
+  function getSpeech(texts, settings) {
+    return Promise.resolve(settings)
       .then(function(settings) {
         console.log("Declared", info.lang)
         console.log("Detected", info.detectedLang)
@@ -689,7 +751,6 @@ function Doc(source, onEnd) {
           rate: settings.rate || defaults.rate,
           pitch: settings.pitch || defaults.pitch,
           volume: settings.volume || defaults.volume,
-          wordReplacements: settings.wordReplacements,
           lang: config.langMap[lang] || lang || 'en-US',
         }
         return getSpeechVoice(settings.voiceName, options.lang)

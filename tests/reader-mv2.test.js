@@ -172,10 +172,10 @@ function documentFixture({sourceReady = Promise.resolve({lang: 'en', detectedLan
   const context = vm.createContext({
     console: {log() {}}, brapi: {storage: {local: {set: async () => {}}}},
     getSettings: async () => ({}), defaults: {rate: 1, pitch: 1, volume: 1}, config: {langMap: {}},
-    truncateRepeatedChars: text => text, getSpeechVoice: () => voiceReady,
+    truncateRepeatedChars: text => text, getSpeechVoice: () => voiceReady, parseWordReplacements: () => ({rules: []}),
     Speech: function() {this.play = () => calls.push('play'); this.stop = () => calls.push('stop')},
   })
-  vm.runInContext(documentScript.slice(documentScript.indexOf('function Doc(')), context)
+  vm.runInContext(documentScript.slice(documentScript.indexOf('const INVISIBLE_FORMAT_CHARS')), context)
   return {doc: new context.Doc(source, () => {}), calls}
 }
 for (const stage of ['source', 'voice']) {
